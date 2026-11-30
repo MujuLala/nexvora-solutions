@@ -1,0 +1,235 @@
+/**
+ * Editable site content: pure data + helpers, safe to import from server and client code.
+ * Defaults here equal the copy that was hard-coded before; the dashboard (Content / SEO / Branding)
+ * stores overrides in .data/site.json and the site reads them through getSiteConfig().
+ *
+ * Heading mini-markup (used by <Heading>): one line per row, *word* = accent, ~word~ = muted.
+ */
+import { SITE } from "./site";
+
+export type FieldKind = "heading" | "text" | "line";
+export type Field = { key: string; page: string; label: string; kind: FieldKind; def: string };
+
+const F = (page: string, key: string, label: string, kind: FieldKind, def: string): Field => ({ key: `${page}.${key}`, page, label, kind, def });
+
+export const PAGE_LABELS: Record<string, string> = {
+  home: "Homepage",
+  services: "Services page",
+  portfolio: "Portfolio page",
+  about: "About page",
+  contact: "Contact page",
+  quote: "Get a quote page",
+  footer: "Footer & menu",
+};
+
+export const FIELDS: Field[] = [
+  /* homepage */
+  F("home", "hero.title", "Hero headline", "heading", "We build digital\nexperiences that *move*\n~businesses forward.~"),
+  F("home", "hero.sub", "Hero paragraph", "text", "Nexvora Solutions is a Lahore-based web development, web app and digital marketing agency. We design, build and grow websites, CMS platforms and Meta Ads campaigns for brands that refuse to stand still."),
+  F("home", "hero.cta", "Hero main button", "line", "Start a project"),
+  F("home", "services.title", "Services headline", "heading", "Six disciplines.\n~One obsession:~\nyour *growth.*"),
+  F("home", "services.sub", "Services paragraph", "text", "Web development, web apps, CMS, digital marketing, UI/UX and SEO under one roof in Lahore. One team, one plan, one accountable partner."),
+  F("home", "cms.title", "CMS headline", "heading", "Every CMS.\nOne *expert* team."),
+  F("home", "cms.sub", "CMS paragraph", "text", "WordPress, Shopify, Webflow, Strapi and more. Our Lahore developers build, migrate and manage the platform your team can run without us."),
+  F("home", "work.title", "Case studies headline", "heading", "Case studies\nthat *refuse* to blend in"),
+  F("home", "work.cta", "Case studies button", "line", "View all work"),
+  F("home", "why.title", "Why us headline", "heading", "More than\ndigital services.\n~A~ *partner* ~in your progress.~"),
+  F("home", "why.sub", "Why us paragraph", "text", "We are a small senior team in Lahore that treats your business like our own. We plan before we build, show our work as we go, and stay close after launch, so what we make keeps earning its place long after the first release."),
+  F("home", "process.title", "Process headline", "heading", "From first call\nto *compound*\n~growth.~"),
+  F("home", "process.sub", "Process paragraph", "text", "Five clear steps. No black boxes. You see real progress every week and always know what happens next."),
+  F("home", "stack.title", "Tools headline", "heading", "Modern tools.\n*Zero* ~compromise.~"),
+  F("home", "stack.sub", "Tools paragraph", "text", "We pick the stack for your goals, then master it. These are the tools we reach for every day."),
+  F("home", "faq.title", "FAQ headline", "heading", "Questions,\n*answered.*"),
+
+  /* services */
+  F("services", "hero.title", "Page headline", "heading", "Our Services"),
+  F("services", "hero.sub", "Page intro", "text", "We craft digital experiences that move businesses forward — from hand-coded websites to full-scale web applications, campaigns, and everything in between."),
+  F("services", "cta.title", "Bottom call-to-action", "heading", "Ready to get\n*started?*"),
+  F("services", "cta.button", "Bottom button", "line", "Get a Free Quote"),
+
+  /* portfolio */
+  F("portfolio", "hero.label", "Small label", "line", "Portfolio"),
+  F("portfolio", "hero.title", "Page headline", "heading", "Selected work\n*& case studies.*"),
+  F("portfolio", "hero.sub", "Page intro", "text", "A look at the kind of products, stores and campaigns we design, build and grow. Open any project for the full story."),
+  F("portfolio", "cta.title", "Bottom call-to-action", "heading", "Your project\ncould be *next.*"),
+  F("portfolio", "cta.button", "Bottom button", "line", "Start a project"),
+
+  /* about */
+  F("about", "hero.label", "Small label", "line", "About Nexvora"),
+  F("about", "hero.title", "Page headline", "heading", "We are\n*Nexvora.*"),
+  F("about", "hero.sub", "Page intro", "text", "A creative technology studio building digital experiences that move businesses forward. We combine design rigour, engineering precision, and growth thinking to deliver work that lasts."),
+  F("about", "mission.title", "Mission headline", "heading", "Our mission is to level\nthe playing field —\n~giving brands of all sizes access~\n~to world-class digital experiences.~"),
+  F("about", "mission.sub", "Mission paragraph", "text", "For too long, premium digital work has been the exclusive domain of enterprise budgets. We built Nexvora to change that — bringing the same craft, rigour, and strategic thinking to ambitious founders, growing businesses, and bold brands that deserve better."),
+  F("about", "values.title", "Values headline", "heading", "Values that\nguide every decision."),
+  F("about", "studio.title", "Studio headline", "heading", "Lean team.\n*Big output.*"),
+  F("about", "studio.p1", "Studio paragraph 1", "text", "A lean team of designers, developers and marketers who refuse to settle for average. No layers of management, no account handlers, no handoffs to juniors — just senior people doing the work."),
+  F("about", "studio.p2", "Studio paragraph 2", "text", "We're small by design. It means every client gets our full attention, faster decisions, and a team that's genuinely invested in the outcome. When you work with Nexvora, you're working directly with the people building your product."),
+  F("about", "cta.title", "Bottom call-to-action", "heading", "Let's build\n*something great.*"),
+  F("about", "cta.button", "Bottom button", "line", "Work with us"),
+
+  /* contact */
+  F("contact", "hero.label", "Small label", "line", "Contact"),
+  F("contact", "hero.title", "Page headline", "heading", "Let's talk\n*about it.*"),
+  F("contact", "hero.sub", "Page intro", "text", "Questions, ideas or a full brief: send it over. Prefer to talk? Call or WhatsApp us any working day."),
+
+  /* quote */
+  F("quote", "hero.label", "Small label", "line", "Start a project"),
+  F("quote", "hero.title", "Page headline", "heading", "Let's build *something great*"),
+  F("quote", "hero.sub", "Page intro", "text", "Tell us about your company and goals. We'll craft a tailored proposal within 48 hours."),
+
+  /* footer */
+  F("footer", "cta.title", "Top call-to-action", "heading", "Have a project in mind? *Let's talk.*"),
+  F("footer", "tagline", "Footer tagline", "heading", "Websites, software and growth, *built in Lahore for what's next.*"),
+  F("footer", "copyright", "Copyright line (year is added automatically)", "line", "Nexvora Solutions, Lahore. All rights reserved."),
+];
+
+export const FIELD_MAP: Record<string, Field> = Object.fromEntries(FIELDS.map((f) => [f.key, f]));
+
+/* ───────── navigation ───────── */
+export type NavLink = { label: string; href: string; mega?: boolean };
+export const DEFAULT_NAV: NavLink[] = [
+  { label: "Services", href: "/services", mega: true },
+  { label: "Portfolio", href: "/portfolio" },
+  { label: "Process", href: "/#process" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+export const DEFAULT_FOOTER_LINKS: NavLink[] = [{ label: "Get a Quote", href: "/get-quote" }];
+
+/* ───────── SEO ───────── */
+export type PageSeo = { title: string; description: string; ogImage: string; noindex: boolean };
+export const SEO_PAGES: { key: string; label: string; path: string }[] = [
+  { key: "home", label: "Homepage", path: "/" },
+  { key: "services", label: "Services", path: "/services" },
+  { key: "portfolio", label: "Portfolio", path: "/portfolio" },
+  { key: "about", label: "About", path: "/about" },
+  { key: "contact", label: "Contact", path: "/contact" },
+  { key: "quote", label: "Get a quote", path: "/get-quote" },
+];
+export const SEO_DEFAULTS: Record<string, PageSeo> = {
+  home: {
+    title: "Nexvora Solutions | Web Development & Digital Marketing Agency in Lahore",
+    description: "Nexvora Solutions is a Lahore-based creative technology studio. Custom websites, web apps, CMS development, Meta Ads, UI/UX design and SEO for brands that want to grow. Call +92 311 1141995.",
+    ogImage: "",
+    noindex: false,
+  },
+  services: {
+    title: "Web Development, CMS, Marketing & SEO Services in Lahore",
+    description: "Web development, web applications, CMS development, digital marketing, UI/UX design and SEO from Nexvora Solutions in Lahore, Pakistan.",
+    ogImage: "",
+    noindex: false,
+  },
+  portfolio: {
+    title: "Portfolio & Case Studies",
+    description: "Case studies from Nexvora Solutions, Lahore: SaaS platforms, e-commerce storefronts, CMS websites and Meta Ads campaigns designed, built and grown for ambitious brands.",
+    ogImage: "",
+    noindex: false,
+  },
+  about: {
+    title: "About Nexvora Solutions, Web & Marketing Studio in Lahore",
+    description: "Nexvora is a lean creative technology studio in Lahore building websites, web apps and growth campaigns that move businesses forward.",
+    ogImage: "",
+    noindex: false,
+  },
+  contact: {
+    title: "Contact Us, Lahore Head Office",
+    description: `Contact Nexvora Solutions in Lahore, Pakistan. Call or WhatsApp ${SITE.phoneDisplay} or send us your project details. We reply within one working day.`,
+    ogImage: "",
+    noindex: false,
+  },
+  quote: {
+    title: "Get a Free Quote",
+    description: `Tell us about your project and get a tailored proposal from our Lahore team within 48 hours. Call ${SITE.phoneDisplay}.`,
+    ogImage: "",
+    noindex: false,
+  },
+};
+
+export type SiteConfig = {
+  /** "" = the built-in SVG wordmark */
+  logoUrl: string;
+  faviconUrl: string;
+  business: { phone: string; phoneDisplay: string; whatsapp: string; email: string; address: string };
+  nav: NavLink[];
+  footerLinks: NavLink[];
+  text: Record<string, string>;
+  seo: {
+    siteName: string;
+    titleTemplate: string;
+    defaultOgImage: string;
+    twitterHandle: string;
+    keywords: string;
+    sameAs: string[];
+    priceRange: string;
+    /** extra JSON-LD pasted from the dashboard, added to every page */
+    customSchema: string;
+    pages: Record<string, PageSeo>;
+  };
+  /** FAQ items (also emitted as FAQPage schema on the homepage) */
+  faqs: { q: string; a: string }[];
+};
+
+export const DEFAULT_SITE_CONFIG: SiteConfig = {
+  logoUrl: "",
+  faviconUrl: "",
+  business: { phone: SITE.phone, phoneDisplay: SITE.phoneDisplay, whatsapp: SITE.whatsapp, email: SITE.email, address: "Nexvora Solutions\nLahore, Punjab, Pakistan" },
+  nav: DEFAULT_NAV,
+  footerLinks: DEFAULT_FOOTER_LINKS,
+  text: {},
+  seo: {
+    siteName: SITE.name,
+    titleTemplate: "%s | Nexvora Solutions, Lahore",
+    defaultOgImage: "",
+    twitterHandle: "",
+    keywords:
+      "web development company in Lahore, web design Lahore, digital marketing agency Lahore, SEO services Lahore, CMS development Pakistan, WordPress developers Lahore, Meta Ads agency Pakistan, UI UX design Lahore, Nexvora Solutions",
+    sameAs: [],
+    priceRange: "$$",
+    customSchema: "",
+    pages: SEO_DEFAULTS,
+  },
+  faqs: [],
+};
+
+/** Merge saved (possibly partial / old) config over the defaults. */
+export function mergeSiteConfig(saved: Partial<SiteConfig> | null | undefined): SiteConfig {
+  const s = saved ?? {};
+  const d = DEFAULT_SITE_CONFIG;
+  const pages: Record<string, PageSeo> = {};
+  for (const k of Object.keys(SEO_DEFAULTS)) pages[k] = { ...SEO_DEFAULTS[k]!, ...(s.seo?.pages?.[k] ?? {}) };
+  return {
+    logoUrl: s.logoUrl ?? d.logoUrl,
+    faviconUrl: s.faviconUrl ?? d.faviconUrl,
+    business: { ...d.business, ...(s.business ?? {}) },
+    nav: s.nav?.length ? s.nav : d.nav,
+    footerLinks: s.footerLinks ?? d.footerLinks,
+    text: s.text ?? {},
+    seo: { ...d.seo, ...(s.seo ?? {}), pages },
+    faqs: s.faqs ?? [],
+  };
+}
+
+/** Text for a key: dashboard override if set, otherwise the built-in default. */
+export function textOf(cfg: Pick<SiteConfig, "text">, key: string): string {
+  const v = cfg.text[key];
+  if (typeof v === "string" && v.trim()) return v;
+  return FIELD_MAP[key]?.def ?? "";
+}
+
+export type HeadingPart = { text: string; tone: "plain" | "accent" | "muted" };
+/** "*a* ~b~ c" → parts. */
+export function parseLine(line: string): HeadingPart[] {
+  const parts: HeadingPart[] = [];
+  const re = /(\*[^*]+\*|~[^~]+~)/g;
+  let last = 0;
+  for (const m of line.matchAll(re)) {
+    if (m.index! > last) parts.push({ text: line.slice(last, m.index), tone: "plain" });
+    const tok = m[0];
+    parts.push({ text: tok.slice(1, -1), tone: tok[0] === "*" ? "accent" : "muted" });
+    last = m.index! + tok.length;
+  }
+  if (last < line.length) parts.push({ text: line.slice(last), tone: "plain" });
+  return parts;
+}
+/** Heading markup stripped to plain text (for meta tags, aria labels). */
+export const plain = (s: string) => s.replace(/[*~]/g, "").replace(/\n/g, " ");
