@@ -29,10 +29,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const bare = pathname.startsWith("/admin");
+  // the dashboard and the TailorX product pages bring their own chrome (no Nexvora header, footer, agent or curtain)
+  const bare = pathname.startsWith("/admin") || pathname.startsWith("/tailorx");
   const edit = useEditMode(); // true inside the Visual editor preview
   // the intro curtain shows on every full page load (not on in-app navigation)
-  const [loading, setLoading] = useState(!pathname.startsWith("/admin"));
+  const [loading, setLoading] = useState(!bare);
   const loadingRef = useRef(loading);
   loadingRef.current = loading;
 
