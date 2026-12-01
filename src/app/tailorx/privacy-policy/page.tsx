@@ -72,10 +72,10 @@ export default function TailorXPrivacyPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: C.muted }}>
                 On this page
               </p>
-              <ul className="mt-4 space-y-1.5 border-l text-sm" style={{ borderColor: C.border }}>
+              <ul className="mt-4 space-y-1 text-sm">
                 {list.map((s) => (
                   <li key={s.title}>
-                    <a href={`#${slug(s.title)}`} className="-ml-px block border-l-2 border-transparent py-1 pl-4 transition-colors hover:border-current" style={{ color: C.inkSoft }}>
+                    <a href={`#${slug(s.title)}`} className="block rounded-lg px-3 py-1.5 transition-colors hover:bg-white" style={{ color: C.inkSoft }}>
                       {s.title}
                     </a>
                   </li>
@@ -86,7 +86,7 @@ export default function TailorXPrivacyPage() {
 
           <article className="rounded-3xl bg-white p-6 sm:p-10">
             {list.map((s, i) => (
-              <section key={s.title} id={slug(s.title)} className={`scroll-mt-24 ${i ? "mt-9 border-t pt-9" : ""}`} style={{ borderColor: C.paperDeep }}>
+              <section key={s.title} id={slug(s.title)} className={`scroll-mt-24 ${i ? "mt-10" : ""}`}>
                 <h2 className="flex items-center gap-3 text-xl font-bold tracking-tight">
                   <span className="h-[3px] w-5 rounded-full" style={{ background: C.primaryLight }} />
                   {s.title}
@@ -108,7 +108,7 @@ export default function TailorXPrivacyPage() {
                 <a href={`mailto:${TX.email}?subject=TailorX%20privacy`} className="inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold text-white" style={{ background: C.primary }}>
                   <Mail className="size-4" /> {TX.email}
                 </a>
-                <a href={TX.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-xl border px-5 text-sm font-semibold" style={{ borderColor: C.border, color: C.primary }}>
+                <a href={TX.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 text-sm font-semibold" style={{ color: C.primary }}>
                   <MessageCircle className="size-4" /> WhatsApp
                 </a>
               </div>

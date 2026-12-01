@@ -1,19 +1,14 @@
 import type { Metadata } from "next";
-import {
-  ArrowUpRight,
-  Check,
-  ChevronDown,
-  FileText,
-  Globe2,
-  Languages,
-  Ruler,
-  ShieldCheck,
-  ShoppingBag,
-  Users,
-  Wallet,
-} from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, FileText, FileX2, KeyRound, Languages, Lock, MailCheck, NotebookPen, Palette, Play, Scissors, Server, ShieldCheck, Shirt, Store, Trash2, X } from "lucide-react";
 import { JsonLd } from "@/components/site/JsonLd";
+import { Line } from "@/components/site/Line";
 import { TxVideo } from "@/components/tailorx/TxVideo";
+import { TxMotion } from "@/components/tailorx/TxMotion";
+import { PdfStudio } from "@/components/tailorx/PdfStudio";
+import { TxPricing } from "@/components/tailorx/TxPricing";
+import { AppScene, AtelierScene, LanguageScene, SecureScene } from "@/components/tailorx/Scenes";
+import { SpotClients, SpotHisaab, SpotMeasure, SpotOrders, SpotPanel, SpotPdf } from "@/components/tailorx/Spots";
 import { SITE } from "@/lib/site";
 import { TX, txDownloadUrl } from "@/lib/tailorx";
 
@@ -31,37 +26,41 @@ export const metadata: Metadata = {
 };
 
 const C = TX.colors;
+const HERO = C.hero;
 
-const FEATURES = [
-  { icon: Users, title: "Clients & families", text: "Every client with their family members, phone number and full order history in one place." },
-  { icon: Ruler, title: "Measurements", text: "Ready forms for shalwar kameez, suits, kurta, sherwani, coat and more. Add your own fields and notes." },
-  { icon: ShoppingBag, title: "Orders with many suits", text: "One order, several suits: each with its own person, garment, styles, stitching instructions and delivery date." },
-  { icon: FileText, title: "PDF job sheets & invoices", text: "Clean PDFs with a structure drawing for the karigar and an invoice for the client. Share on WhatsApp or print." },
-  { icon: Wallet, title: "Staff hisaab", text: "Daily work, dehari and expenses for every employee, with the weekly amount to pay worked out for you." },
-  { icon: Languages, title: "Your language", text: "Use the app in English, Urdu, Hindi, Arabic, Bangla or Turkish. Prices show in your own currency." },
+const GARMENTS = ["Shalwar Kameez", "Women's Suit", "Kurta", "Sherwani", "Waistcoat", "Coat / Blazer", "Pants", "Kids", "Custom"];
+
+const STEPS = [
+  { src: "/tailorx/screen-clients.webp", title: "Add the client", text: "Name, mobile number and family members. Find anyone again in seconds." },
+  { src: "/tailorx/screen-measure.webp", title: "Save the measurements", text: "Ready fields for every garment, plus your own fields and notes." },
+  { src: "/tailorx/screen-invoice.webp", title: "Book the order, share the PDF", text: "Job sheet for the karigar, invoice for the client, on WhatsApp in one tap." },
 ];
 
-const SCREENS = [
-  { src: "/tailorx/screen-dashboard.webp", label: "Dashboard" },
-  { src: "/tailorx/screen-measure.webp", label: "Measurements" },
-  { src: "/tailorx/screen-invoice.webp", label: "Invoice" },
-  { src: "/tailorx/screen-staff.webp", label: "Staff hisaab" },
+const SECURITY = [
+  { icon: Lock, title: "Encrypted connections", text: "App and server talk over HTTPS (TLS), the encryption banks use." },
+  { icon: Server, title: "Encrypted storage", text: "Records are kept on Microsoft Azure, encrypted at rest." },
+  { icon: KeyRound, title: "Passwords never readable", text: "Passwords are stored hashed. Nobody can read them." },
+  { icon: Store, title: "Only your shop sees it", text: "Every shop is walled off from every other shop." },
+  { icon: MailCheck, title: "Verified sign-in", text: "A 6-digit code on your email confirms it is really you." },
+  { icon: Trash2, title: "Your data, your call", text: "Ask for a copy or deletion of your data, any time." },
 ];
 
 const PLANS = [
-  { name: "Free", price: "Rs. 0", note: "Start small, try the app", items: ["30 clients", "30 orders", "2 employees", "Customer invoice PDF"] },
+  { name: "Free", price: "0", note: "Start small, try the app", items: ["30 clients", "30 orders", "2 employees", "Customer invoice PDF"], cta: "Start free" },
   {
     name: "Standard",
-    price: "Rs. 300",
+    price: "300",
     note: "For a growing tailor shop",
     popular: true,
     items: ["300 clients", "500 orders", "6 employees", "Job sheet & invoice PDFs", "Digital invoice", "Reference pictures", "Staff hisaab & reports"],
+    cta: "Choose Standard",
   },
   {
     name: "Premium",
-    price: "Rs. 700",
+    price: "700",
     note: "Unlimited, with full analysis",
     items: ["Unlimited clients & orders", "Unlimited employees", "Everything in Standard", "Staff PDF, profile & ID card", "Data analysis dashboard", "Priority support"],
+    cta: "Choose Premium",
   },
 ];
 
@@ -69,28 +68,66 @@ const FAQS = [
   ["Do I need a computer?", "No. TailorX runs on your Android phone. Everything, from measurements to invoices, is done in the app."],
   ["Will I lose my data if I change my phone?", "No. Clients, orders and payments of an online shop are saved on our server, so you can log in on another phone and continue."],
   ["Can I send measurements and bills on WhatsApp?", "Yes. Every measurement, suit, job sheet and invoice opens as a PDF that you can share on WhatsApp, email or print."],
-  ["Can I change how my invoices look?", "Yes. Choose a template, your colours, add your shop logo, a footer note and your own invoice terms."],
+  ["Can I change how my invoices look?", "Yes. Choose one of 10 templates and 12 colour sets or your own colour codes, add your shop logo, a footer note and your invoice terms."],
   ["Is there a free plan?", "Yes. The Free plan has 30 clients, 30 orders and 2 employees and does not expire. Upgrade when your shop grows."],
-  ["Is my data private?", "Each shop can only see its own data. Connections are encrypted and we never sell your data. Read the privacy policy for details."],
+  ["Is my data safe?", "Yes. Connections are encrypted, data is stored encrypted on Microsoft Azure, passwords are hashed and each shop can only see its own data."],
 ] as const;
+
+/* ───────── building blocks ───────── */
 
 function Phone({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
-    <div className={`rounded-[2.2rem] p-2 shadow-[0_40px_80px_-30px_rgb(17_51_43/0.55)] ${className}`} style={{ background: C.ink }}>
+    <div className={`rounded-[2rem] p-[7px] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.5)] ${className}`} style={{ background: "#0E1110" }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} width={560} height={1212} loading="lazy" decoding="async" className="block h-auto w-full rounded-[1.75rem]" />
+      <img src={src} alt={alt} width={560} height={1212} loading="lazy" decoding="async" className="block h-auto w-full rounded-[1.6rem]" />
     </div>
   );
 }
 
-function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
+/** Section heading: each row slides up out of a mask (SiteShell animates [data-lines] > [data-line]). */
+function Head({ lines, sub, center = false, light = false, as: Tag = "h2" }: { lines: ReactNode[]; sub?: ReactNode; center?: boolean; light?: boolean; as?: "h2" | "h3" }) {
   return (
-    <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: light ? C.mint : C.primary }}>
-      <span className="h-[3px] w-5 rounded-full" style={{ background: light ? C.mint : C.primaryLight }} />
-      {children}
-    </span>
+    <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
+      <Tag data-lines className="text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.7rem]" style={{ color: light ? "#fff" : C.ink }}>
+        {lines.map((l, i) => (
+          <Line key={i}>{l}</Line>
+        ))}
+      </Tag>
+      {sub && (
+        <p data-fade className="mt-5 text-base leading-relaxed sm:text-lg" style={{ color: light ? "rgb(255 255 255 / 0.68)" : C.inkSoft }}>
+          {sub}
+        </p>
+      )}
+    </div>
   );
 }
+
+function Cta({ children, href, tone = "mint", className = "" }: { children: ReactNode; href: string; tone?: "mint" | "primary" | "white" | "glass"; className?: string }) {
+  const s =
+    tone === "mint"
+      ? { background: C.mint, color: HERO }
+      : tone === "primary"
+        ? { background: C.primary, color: "#fff" }
+        : tone === "white"
+          ? { background: "#fff", color: C.primary }
+          : { background: "rgb(255 255 255 / 0.1)", color: "#fff" };
+  const external = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={`group inline-flex h-12 items-center justify-center gap-2 rounded-xl px-6 text-[15px] font-semibold transition-transform duration-300 hover:-translate-y-0.5 sm:h-14 ${className}`}
+      style={s}
+    >
+      {children}
+    </a>
+  );
+}
+
+const Mint = ({ children }: { children: ReactNode }) => <span style={{ color: C.mint }}>{children}</span>;
+const Green = ({ children }: { children: ReactNode }) => <span style={{ color: C.primary }}>{children}</span>;
+
+/* ───────── page ───────── */
 
 export default function TailorXPage() {
   const download = txDownloadUrl();
@@ -104,11 +141,7 @@ export default function TailorXPage() {
     url: `${SITE.url}${TX.path}`,
     image: `${SITE.url}/tailorx/og.jpg`,
     inLanguage: ["en", "ur", "hi", "ar", "bn", "tr"],
-    offers: [
-      { "@type": "Offer", name: "Free", price: "0", priceCurrency: "PKR" },
-      { "@type": "Offer", name: "Standard", price: "300", priceCurrency: "PKR" },
-      { "@type": "Offer", name: "Premium", price: "700", priceCurrency: "PKR" },
-    ],
+    offers: PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "PKR" })),
     publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
   };
   const faqSchema = {
@@ -120,259 +153,336 @@ export default function TailorXPage() {
   return (
     <>
       <JsonLd data={[schema, faqSchema]} />
+      <TxMotion />
 
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden" style={{ background: C.hero }}>
-        <div aria-hidden className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
-        <div aria-hidden className="absolute -right-40 -top-40 size-[34rem] rounded-full" style={{ background: "rgb(42 157 134 / 0.12)" }} />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-0 pt-14 sm:px-6 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8 lg:pb-20">
+      {/* ───────── Hero ───────── */}
+      <section className="relative overflow-hidden" style={{ background: HERO }}>
+        <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
+        <div aria-hidden data-depth="-40" className="absolute -right-48 -top-48 size-[40rem] rounded-full" style={{ background: "rgb(42 157 134 / 0.13)" }} />
+        <div aria-hidden data-depth="30" className="absolute -bottom-64 -left-40 size-[34rem] rounded-full" style={{ background: "rgb(111 216 192 / 0.06)" }} />
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-32 pt-12 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-16">
           <div className="text-white">
-            <span data-hero-fade className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-white/80">
-              <span className="size-1.5 rounded-full" style={{ background: C.mint }} /> For tailor shops & boutiques
-            </span>
-            <h1 data-hero-fade className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-[4.25rem]">
-              Your tailor shop,
-              <br />
-              <span style={{ color: C.mint }}>now on your phone.</span>
+            <h1 data-lines="hero" className="text-[2.7rem] font-extrabold leading-[1.06] tracking-tight sm:text-6xl lg:text-[3.35rem]">
+              <Line>Your tailor shop,</Line>
+              <Line>
+                <Mint>now on your phone.</Mint>
+              </Line>
             </h1>
-            <p data-hero-fade className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-              TailorX keeps your clients, measurements, orders, invoices and staff hisaab in one simple app. No more lost registers, no more
-              guessing who paid.
+            <p data-hero-fade className="mt-7 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
+              Clients, measurements, orders, invoices and staff hisaab in one simple app. No more lost registers, no more guessing who paid.
             </p>
-            <div data-hero-fade className="mt-8 flex flex-wrap gap-3">
-              <a
-                href={download}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-xl px-6 text-sm font-semibold transition-transform hover:-translate-y-0.5 sm:h-14 sm:text-base"
-                style={{ background: C.mint, color: C.hero }}
-              >
-                Get TailorX free <ArrowUpRight className="size-5" />
-              </a>
-              <a
-                href="#video"
-                className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/20 px-6 text-sm font-semibold text-white transition-colors hover:bg-white/10 sm:h-14 sm:text-base"
-              >
-                Watch the video
-              </a>
+            <div data-hero-fade className="mt-9 flex flex-wrap gap-3">
+              <Cta href={download}>
+                Get TailorX free <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" />
+              </Cta>
+              <Cta href="#video" tone="glass">
+                <Play className="size-4 fill-current" /> Watch the video
+              </Cta>
             </div>
-            <ul data-hero-fade className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/65">
-              {["Free plan, no card", "Works in Urdu & English", "PDFs on WhatsApp"].map((t) => (
+            <ul data-hero-fade className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/70">
+              {["Free plan, no card", "Urdu & English", "PDFs on WhatsApp"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
-                  <Check className="size-4" style={{ color: C.mint }} /> {t}
+                  <span className="flex size-5 items-center justify-center rounded-full" style={{ background: "rgb(111 216 192 / 0.15)", color: C.mint }}>
+                    <Check className="size-3.5" />
+                  </span>
+                  {t}
                 </li>
               ))}
             </ul>
           </div>
-          <div data-hero-fade className="relative mx-auto w-[min(17rem,72vw)] translate-y-10 lg:w-[19rem] lg:translate-y-0">
-            <Phone src="/tailorx/screen-dashboard.webp" alt="TailorX dashboard with clients, orders and revenue" />
-            <div className="absolute -left-14 top-16 hidden rounded-xl bg-white px-4 py-3 shadow-xl sm:block">
-              <p className="text-[11px] font-medium" style={{ color: C.muted }}>
-                Ready today
-              </p>
-              <p className="text-sm font-bold" style={{ color: C.primary }}>
-                1 order for delivery
-              </p>
+
+          <div className="relative mx-auto w-full max-w-lg lg:max-w-none" data-depth="18">
+            <AtelierScene className="block h-auto w-full lg:-my-6 lg:scale-[1.12]" />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Stats ───────── */}
+      <section className="relative z-10 -mt-14 px-4 sm:px-6">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 rounded-[1.75rem] bg-white p-3 shadow-[0_30px_70px_-40px_rgb(17_51_43/0.55)] md:grid-cols-4" data-stagger>
+          {(
+            [
+              [Languages, 6, "", "App languages"],
+              [FileText, 10, "", "PDF templates"],
+              [Palette, 12, "", "Colour sets"],
+              [Shirt, 10, "+", "Garment types"],
+            ] as const
+          ).map(([I, n, suf, l], i) => (
+            <div key={l} className="flex items-center gap-4 rounded-2xl px-4 py-4 sm:px-5 sm:py-5" style={{ background: i % 2 ? C.paper : "#EAF4F0" }}>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl text-white sm:size-12" style={{ background: i % 2 ? C.gold : C.primary }}>
+                <I className="size-5" />
+              </span>
+              <span>
+                <span className="block text-2xl font-extrabold leading-none tracking-tight sm:text-3xl" style={{ color: C.ink }}>
+                  <span data-count={n}>{n}</span>
+                  {suf}
+                </span>
+                <span className="mt-1 block text-xs font-medium sm:text-sm" style={{ color: C.inkSoft }}>
+                  {l}
+                </span>
+              </span>
             </div>
-            <div className="absolute -right-10 bottom-24 hidden rounded-xl bg-white px-4 py-3 shadow-xl sm:block">
-              <p className="text-[11px] font-medium" style={{ color: C.muted }}>
-                Revenue
+          ))}
+        </div>
+      </section>
+
+      {/* ───────── Marquee: a tailor's measuring tape ───────── */}
+      <section aria-label="Garments TailorX measures" className="relative mt-10 overflow-hidden py-6 md:mt-12">
+        <div className="tx-tape -mx-4 -rotate-[1.5deg] py-5 shadow-[0_20px_40px_-25px_rgb(138_90_0/0.6)] sm:py-6">
+          <div data-marquee className="flex w-max whitespace-nowrap will-change-transform">
+            {[0, 1].map((k) => (
+              <div key={k} className="flex items-center" aria-hidden={k === 1}>
+                {[...GARMENTS, ...GARMENTS].map((g, i) => (
+                  <span key={`${g}-${i}`} className="flex items-center text-xl font-bold tracking-tight sm:text-3xl" style={{ color: "#3B2A00" }}>
+                    <span className="px-6 sm:px-9">{g}</span>
+                    <Scissors className="size-5 -rotate-90 sm:size-6" style={{ color: "#8A5A00" }} />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────── Before / after ───────── */}
+      <section className="px-4 py-14 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <Head center lines={["Registers get lost. Slips get torn.", <Green key="g">TailorX keeps it all.</Green>]} sub="Most shops still run on paper. One wet register or a lost slip, and a client's measurements are gone." />
+          <div className="relative mt-12 grid gap-5 md:grid-cols-2 md:gap-8">
+            <span aria-hidden className="absolute left-1/2 top-1/2 z-10 hidden size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full md:flex" style={{ background: C.paper }}>
+              <span className="flex size-12 items-center justify-center rounded-full text-white" style={{ background: C.primary }}>
+                <ArrowRight className="size-5" />
+              </span>
+            </span>
+            <div className="rounded-3xl bg-white p-7 sm:p-9" data-fade>
+              <p className="text-lg font-bold" style={{ color: C.muted }}>
+                The old way
               </p>
-              <p className="text-sm font-bold" style={{ color: C.ink }}>
-                Rs. 202,600
-              </p>
+              <ul className="mt-6 space-y-5">
+                {(
+                  [
+                    [NotebookPen, "Measurements on loose slips", "Easy to lose, hard to read"],
+                    [FileX2, "Orders in a register", "One book, one place, no backup"],
+                    [X, "Who paid, who owes?", "Nobody remembers"],
+                  ] as const
+                ).map(([I, t, s]) => (
+                  <li key={t} className="flex items-start gap-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl" style={{ background: "#F6E3E1", color: "#C0453D" }}>
+                      <I className="size-5" />
+                    </span>
+                    <span>
+                      <span className="block font-semibold line-through decoration-[#D6453D]/70 decoration-2" style={{ color: C.ink }}>
+                        {t}
+                      </span>
+                      <span className="text-sm" style={{ color: C.muted }}>
+                        {s}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="relative overflow-hidden rounded-3xl p-7 text-white sm:p-9" style={{ background: C.primary }} data-fade>
+              <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.07]" />
+              <p className="relative text-lg font-bold">With TailorX</p>
+              <ul className="relative mt-6 space-y-5">
+                {[
+                  ["Every measurement, saved forever", "For the client and each family member"],
+                  ["Every order, on every phone", "Synced to the cloud, safe if a phone is lost"],
+                  ["Every rupee, accounted for", "Advance, balance and staff hisaab worked out"],
+                ].map(([t, s]) => (
+                  <li key={t} className="flex items-start gap-4">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgb(255 255 255 / 0.12)", color: C.mint }}>
+                      <Check className="size-5" />
+                    </span>
+                    <span>
+                      <span className="block font-semibold">{t}</span>
+                      <span className="text-sm text-white/65">{s}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ── Video ── */}
-      <section id="video" className="scroll-mt-20 px-4 pb-16 pt-24 sm:px-6 md:pb-24 md:pt-28">
-        <div className="mx-auto max-w-5xl">
-          <div className="mx-auto max-w-2xl text-center" data-fade>
-            <Eyebrow>See it in action</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Two minutes. Your whole shop.</h2>
-            <p className="mt-4 leading-relaxed" style={{ color: C.inkSoft }}>
-              Watch how a shop adds a client, saves measurements, books an order and shares the PDF, all inside the real app.
-            </p>
-          </div>
-          <div className="mt-10" data-fade>
+      {/* ───────── Video ───────── */}
+      <section id="video" className="relative scroll-mt-16 overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
+        <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
+        <div aria-hidden data-parallax="60" className="absolute -left-32 top-10 size-80 rounded-full" style={{ background: "rgb(42 157 134 / 0.12)" }} />
+        <div className="relative mx-auto max-w-5xl">
+          <Head center light lines={[<>See TailorX in <Mint>two minutes</Mint></>]} sub="Watch a shop add a client, save measurements, book an order and share the PDF, all inside the real app." />
+          <div className="mt-12" data-fade>
             <TxVideo />
           </div>
         </div>
       </section>
 
-      {/* ── Features ── */}
-      <section className="px-4 py-16 sm:px-6 md:py-24" style={{ background: C.paperDeep }}>
+      {/* ───────── Features (bento) ───────── */}
+      <section className="px-4 py-14 sm:px-6 md:py-20">
         <div className="mx-auto max-w-6xl">
-          <div className="max-w-2xl" data-fade>
-            <Eyebrow>Everything in one app</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Built for the way tailor shops really work.</h2>
-          </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
-            {FEATURES.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="rounded-2xl bg-white p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7">
-                <span className="flex size-12 items-center justify-center rounded-xl" style={{ background: "#E3F1EC", color: C.primary }}>
-                  <Icon className="size-6" />
-                </span>
-                <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: C.inkSoft }}>
-                  {text}
+          <Head center lines={["Everything your shop needs.", <Green key="g">Nothing it doesn&apos;t.</Green>]} sub="Made for the way a tailor shop really works: by client, by suit, by week." />
+
+          <div className="mt-12 grid gap-5 lg:grid-cols-3" data-stagger>
+            <article data-tilt className="grid items-center gap-6 rounded-3xl bg-white p-7 sm:grid-cols-[1fr_0.9fr] sm:p-9 lg:col-span-2">
+              <div>
+                <h3 className="text-2xl font-bold tracking-tight">Measurements for every garment</h3>
+                <p className="mt-3 leading-relaxed" style={{ color: C.inkSoft }}>
+                  Ready forms with the names tailors use, in inches. Add your own fields and notes like &ldquo;shirt thori loose&rdquo;.
                 </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {GARMENTS.map((g) => (
+                    <span key={g} className="rounded-full px-3 py-1 text-xs font-medium" style={{ background: C.paper, color: C.inkSoft }}>
+                      {g}
+                    </span>
+                  ))}
+                </div>
               </div>
-            ))}
+              <SpotPanel>
+                <SpotMeasure />
+              </SpotPanel>
+            </article>
+            <Feature spot={<SpotClients />} title="Clients & their families" text="One profile per client with every family member, each with their own sizes and order history." />
+            <Feature spot={<SpotOrders />} title="One order, many suits" text="Each suit with its own person, garment, styles, stitching instructions and delivery date." />
+            <Feature spot={<SpotPdf />} title="PDFs on WhatsApp" text="Job sheets with a structure drawing for the karigar, invoices with your logo for the client." />
+            <Feature spot={<SpotHisaab />} title="Staff hisaab, done" text="Daily work, dehari and expenses for every employee. Saturday's payment is worked out for you." />
           </div>
         </div>
       </section>
 
-      {/* ── Screens ── */}
-      <section className="overflow-hidden px-4 py-16 sm:px-6 md:py-24">
+      {/* ───────── How it works ───────── */}
+      <section className="relative overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: C.paperDeep }}>
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center" data-fade>
-            <Eyebrow>Inside the app</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Simple screens. Big buttons. No training.</h2>
-          </div>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4" data-stagger>
-            {SCREENS.map((s) => (
-              <figure key={s.label}>
-                <Phone src={s.src} alt={`TailorX ${s.label} screen`} />
-                <figcaption className="mt-4 text-center text-sm font-semibold" style={{ color: C.inkSoft }}>
-                  {s.label}
-                </figcaption>
-              </figure>
+          <Head center lines={["From first visit to delivery", <Green key="g">in three steps</Green>]} sub="No training needed. If you can use WhatsApp, you can use TailorX." />
+          <ol className="mt-12 grid gap-14 sm:grid-cols-3 sm:gap-6 lg:gap-10" data-stagger>
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="text-center">
+                <span className="mx-auto flex size-12 items-center justify-center rounded-full text-lg font-bold text-white" style={{ background: C.primary }}>
+                  {i + 1}
+                </span>
+                <h3 className="mt-6 text-xl font-bold tracking-tight">{s.title}</h3>
+                <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed" style={{ color: C.inkSoft }}>
+                  {s.text}
+                </p>
+                <div data-parallax={String(14 + i * 14)}>
+                  <Phone src={s.src} alt={`TailorX: ${s.title}`} className="mx-auto mt-8 w-[min(15rem,70%)] sm:w-[88%] lg:w-[15rem]" />
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* ── PDFs ── */}
-      <section className="px-4 py-16 sm:px-6 md:py-24" style={{ background: C.hero }}>
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
-          <div className="text-white" data-fade>
-            <Eyebrow light>PDF job sheets & invoices</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">The karigar sees the drawing. The client gets the bill.</h2>
-            <p className="mt-5 leading-relaxed text-white/70">
-              Every suit gets its own job sheet with a structure drawing, measurements, styles and stitching instructions. Invoices carry your
-              logo and colours. Share them on WhatsApp in one tap, or print.
-            </p>
-            <ul className="mt-6 space-y-3 text-sm text-white/80">
-              {["5 invoice templates with your own colours", "Shop logo, footer note and invoice terms", "Measurement PDF for every family member"].map((t) => (
-                <li key={t} className="flex items-start gap-3">
-                  <Check className="mt-0.5 size-4 shrink-0" style={{ color: C.mint }} /> {t}
+      {/* ───────── PDFs for karigar & client ───────── */}
+      <section className="overflow-hidden px-4 py-14 sm:px-6 md:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1.05fr]">
+          <div className="relative mx-auto w-full max-w-md lg:order-2">
+            <div aria-hidden data-parallax="30" className="absolute inset-6 -rotate-3 rounded-[2.5rem]" style={{ background: C.primary }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img data-parallax="-40" src="/tailorx/pdf-invoice.webp" alt="TailorX invoice PDF" width={820} height={1160} loading="lazy" className="absolute left-0 top-10 w-[58%] -rotate-6 rounded-xl shadow-2xl" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img data-fade src="/tailorx/pdf-suit.webp" alt="TailorX suit job sheet PDF with structure drawing" width={820} height={1160} loading="lazy" className="relative ml-auto w-[76%] rotate-2 rounded-xl shadow-2xl" />
+          </div>
+          <div className="lg:order-1">
+            <Head lines={["The karigar sees the drawing.", <Green key="g">The client gets the bill.</Green>]} sub="Every suit gets its own job sheet with a structure drawing, measurements, styles and stitching instructions. Invoices carry your logo and colours." />
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2" data-stagger>
+              {["Job sheet for every suit", "Structure drawing", "Measurement PDF per person", "Share, save or print"].map((t) => (
+                <li key={t} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 text-sm font-semibold">
+                  <span className="flex size-7 shrink-0 items-center justify-center rounded-lg" style={{ background: "#E3F1EC", color: C.primary }}>
+                    <Check className="size-4" />
+                  </span>
+                  {t}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="relative mx-auto w-full max-w-md" data-fade>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/tailorx/pdf-invoice.webp" alt="TailorX invoice PDF" width={820} height={1160} loading="lazy" className="absolute left-0 top-8 w-[62%] -rotate-6 rounded-lg shadow-2xl sm:-left-10" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/tailorx/pdf-suit.webp" alt="TailorX suit job sheet PDF with structure drawing" width={820} height={1160} loading="lazy" className="relative ml-auto w-[78%] rotate-2 rounded-lg shadow-2xl" />
+        </div>
+      </section>
+
+      {/* ───────── PDF design studio ───────── */}
+      <section className="px-4 py-14 sm:px-6 md:py-20" style={{ background: C.paperDeep }}>
+        <div className="mx-auto max-w-6xl">
+          <Head
+            center
+            lines={["Your PDFs, in your", <Green key="g">shop&apos;s own colours.</Green>]}
+            sub="Pick one of 10 templates and 12 colour sets, or type your own colour codes. Add your logo, a footer note and your invoice terms. Every PDF the app makes follows your design. Try it:"
+          />
+          <div className="mt-10">
+            <PdfStudio />
           </div>
         </div>
       </section>
 
-      {/* ── Languages ── */}
-      <section className="px-4 py-16 sm:px-6 md:py-20">
-        <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 rounded-3xl bg-white p-8 sm:p-10 md:flex-row md:items-center md:justify-between" data-fade>
-          <div className="max-w-lg">
-            <span className="flex size-12 items-center justify-center rounded-xl" style={{ background: "#E3F1EC", color: C.primary }}>
-              <Globe2 className="size-6" />
-            </span>
-            <h2 className="mt-5 text-2xl font-bold tracking-tight sm:text-3xl">Speak to your staff in their language.</h2>
-            <p className="mt-3 text-sm leading-relaxed" style={{ color: C.inkSoft }}>
-              Switch the whole app in one tap. Your currency follows your country automatically.
-            </p>
+      {/* ───────── Security ───────── */}
+      <section className="relative overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
+        <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
+        <div className="relative mx-auto max-w-6xl">
+          <Head center light lines={["Your shop's data is", <Mint key="m">locked and safe.</Mint>]} sub="Client details and measurements are your business. We protect them like a bank protects money." />
+          <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_1.05fr_1fr] lg:gap-8">
+            <SecurityList items={SECURITY.slice(0, 3)} align="right" />
+            <div className="mx-auto w-full max-w-sm lg:max-w-none" data-fade>
+              <SecureScene className="block h-auto w-full lg:scale-[1.15]" />
+            </div>
+            <SecurityList items={SECURITY.slice(3)} align="left" />
           </div>
-          <div className="flex flex-wrap gap-2.5">
-            {[
-              ["English", "English"],
-              ["اردو", "Urdu"],
-              ["हिन्दी", "Hindi"],
-              ["العربية", "Arabic"],
-              ["বাংলা", "Bangla"],
-              ["Türkçe", "Turkish"],
-            ].map(([n, l], i) => (
-              <span
-                key={l}
-                className="flex min-w-[6.5rem] flex-col items-center rounded-2xl border px-4 py-2.5"
-                style={i === 0 ? { background: C.primary, borderColor: C.primary, color: "#fff" } : { borderColor: C.border }}
-              >
-                <span className="text-base font-semibold" lang={l.slice(0, 2).toLowerCase()}>
+        </div>
+      </section>
+
+      {/* ───────── Languages ───────── */}
+      <section className="px-4 py-14 sm:px-6 md:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 rounded-[2rem] bg-white p-7 sm:p-12 lg:grid-cols-2">
+          <div>
+            <Head lines={["Speak to your staff", <Green key="g">in their language.</Green>]} sub="Switch the whole app in one tap. Your currency follows your country automatically." />
+            <div className="mt-7 flex flex-wrap gap-2" data-stagger>
+              {[
+                ["English", "en"],
+                ["اردو", "ur"],
+                ["हिन्दी", "hi"],
+                ["العربية", "ar"],
+                ["বাংলা", "bn"],
+                ["Türkçe", "tr"],
+              ].map(([n, l], i) => (
+                <span key={l} lang={l} className="rounded-xl px-4 py-2 text-sm font-semibold" style={i === 0 ? { background: C.primary, color: "#fff" } : { background: C.paper, color: C.ink }}>
                   {n}
                 </span>
-                <span className="text-xs" style={{ color: i === 0 ? "rgb(255 255 255 / 0.75)" : C.muted }}>
-                  {l}
-                </span>
-              </span>
-            ))}
+              ))}
+            </div>
+          </div>
+          <div className="relative mx-auto w-full overflow-hidden rounded-3xl px-6 py-8" style={{ background: HERO }} data-fade>
+            <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
+            <LanguageScene className="relative mx-auto block h-auto w-full max-w-sm" />
           </div>
         </div>
       </section>
 
-      {/* ── Pricing ── */}
-      <section className="px-4 py-16 sm:px-6 md:py-24" style={{ background: C.paperDeep }}>
-        <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center" data-fade>
-            <Eyebrow>Packages</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Start free. Grow when you are ready.</h2>
-            <p className="mt-4 text-sm" style={{ color: C.inkSoft }}>
-              Monthly prices in Pakistani rupees. Save 10% on 3 months and 20% on 12 months.
-            </p>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3" data-stagger>
-            {PLANS.map((p) => (
-              <div
-                key={p.name}
-                className="relative flex flex-col rounded-3xl p-7 sm:p-8"
-                style={p.popular ? { background: C.primary, color: "#fff" } : { background: "#fff" }}
-              >
-                {p.popular && (
-                  <span className="absolute right-6 top-6 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: C.mint, color: C.hero }}>
-                    Most popular
-                  </span>
-                )}
-                <p className="text-lg font-semibold">{p.name}</p>
-                <p className="mt-1 text-sm" style={{ color: p.popular ? "rgb(255 255 255 / 0.7)" : C.muted }}>
-                  {p.note}
-                </p>
-                <p className="mt-6 text-4xl font-extrabold tracking-tight">
-                  {p.price}
-                  <span className="ml-1 text-sm font-medium opacity-70">/ month</span>
-                </p>
-                <ul className="mt-6 flex-1 space-y-3 text-sm">
-                  {p.items.map((it) => (
-                    <li key={it} className="flex items-start gap-2.5">
-                      <Check className="mt-0.5 size-4 shrink-0" style={{ color: p.popular ? C.mint : C.primary }} /> {it}
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={download}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex h-12 items-center justify-center rounded-xl text-sm font-semibold transition-opacity hover:opacity-90"
-                  style={p.popular ? { background: "#fff", color: C.primary } : { background: C.primary, color: "#fff" }}
-                >
-                  {p.price === "Rs. 0" ? "Start free" : `Choose ${p.name}`}
-                </a>
-              </div>
-            ))}
+      {/* ───────── Pricing ───────── */}
+      <section className="relative overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
+        <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
+        <div className="relative mx-auto max-w-6xl">
+          <Head center light lines={["Start free.", <Mint key="m">Grow when you are ready.</Mint>]} sub="Prices in Pakistani rupees. Pay for 3 or 12 months and save up to 20%." />
+          <div className="mt-10">
+            <TxPricing href={download} />
           </div>
         </div>
       </section>
 
-      {/* ── FAQ ── */}
-      <section className="px-4 py-16 sm:px-6 md:py-24">
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div data-fade>
-            <Eyebrow>Questions</Eyebrow>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">Good to know</h2>
-            <p className="mt-4 flex items-start gap-2 text-sm leading-relaxed" style={{ color: C.inkSoft }}>
+      {/* ───────── FAQ ───────── */}
+      <section className="px-4 py-14 sm:px-6 md:py-20">
+        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <Head lines={["Questions", <Green key="g">tailors ask us</Green>]} sub="Still unsure about something? Send us a message on WhatsApp." />
+            <div className="mt-7" data-fade>
+              <Cta href={TX.whatsapp} tone="primary" className="!h-12">
+                Ask on WhatsApp <ArrowUpRight className="size-4" />
+              </Cta>
+            </div>
+            <p className="mt-7 flex items-start gap-2 text-sm leading-relaxed" style={{ color: C.inkSoft }} data-fade>
               <ShieldCheck className="mt-0.5 size-4 shrink-0" style={{ color: C.primary }} />
               <span>
-                Your data stays yours. Read our{" "}
-                <a href={`${TX.path}/privacy-policy`} className="font-semibold underline underline-offset-4" style={{ color: C.primary }}>
+                Read our{" "}
+                <a href={`${TX.path}/privacy-policy`} className="font-semibold" style={{ color: C.primary }}>
                   privacy policy
                 </a>
                 .
@@ -380,13 +490,15 @@ export default function TailorXPage() {
             </p>
           </div>
           <div className="space-y-3" data-stagger>
-            {FAQS.map(([q, a]) => (
-              <details key={q} className="group rounded-2xl bg-white px-6 py-5 [&_summary::-webkit-details-marker]:hidden">
+            {FAQS.map(([q, a], i) => (
+              <details key={q} open={i === 0} className="group rounded-2xl bg-white px-6 py-5 transition-shadow open:shadow-[0_20px_50px_-30px_rgb(17_51_43/0.4)]">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                   {q}
-                  <ChevronDown className="size-5 shrink-0 transition-transform group-open:rotate-180" style={{ color: C.primary }} />
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#F4F1EA] text-[#0E6B5A] transition-colors duration-300 group-open:bg-[#0E6B5A] group-open:text-white">
+                    <ChevronDown className="size-4 transition-transform duration-300 group-open:rotate-180" />
+                  </span>
                 </summary>
-                <p className="mt-3 text-sm leading-relaxed" style={{ color: C.inkSoft }}>
+                <p className="mt-3 pr-10 text-sm leading-relaxed" style={{ color: C.inkSoft }}>
                   {a}
                 </p>
               </details>
@@ -395,25 +507,65 @@ export default function TailorXPage() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="px-4 pb-20 sm:px-6">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 py-14 text-center text-white sm:px-12 sm:py-20" style={{ background: C.primary }} data-fade>
-          <div aria-hidden className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/tailorx/logo.webp" alt="" width={72} height={72} className="relative mx-auto size-16 rounded-2xl ring-4 ring-white/15 sm:size-[4.5rem]" />
-          <h2 className="relative mx-auto mt-6 max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">Put your register away. Open TailorX.</h2>
-          <p className="relative mx-auto mt-4 max-w-lg text-white/75">Start on the free plan today. Your first 30 clients are on us.</p>
-          <a
-            href={download}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="relative mt-8 inline-flex h-14 items-center gap-2 rounded-xl bg-white px-7 font-semibold transition-transform hover:-translate-y-0.5"
-            style={{ color: C.primary }}
-          >
-            Get TailorX free <ArrowUpRight className="size-5" />
-          </a>
+      {/* ───────── CTA ───────── */}
+      <section className="px-4 pb-14 sm:px-6 md:pb-20">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-6 overflow-hidden rounded-[2rem] px-7 py-12 text-white sm:px-12 sm:py-14 lg:grid-cols-[1.1fr_0.9fr]" style={{ background: C.primary }}>
+          <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.08]" />
+          <div className="relative">
+            <h2 data-lines className="text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-5xl">
+              <Line>Put the register away.</Line>
+              <Line>
+                <Mint>Open TailorX.</Mint>
+              </Line>
+            </h2>
+            <p data-fade className="mt-5 max-w-md text-white/75">
+              Start on the free plan today. Your first 30 clients are on us.
+            </p>
+            <div data-fade className="mt-8 flex flex-wrap gap-3">
+              <Cta href={download} tone="white">
+                Get TailorX free <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" />
+              </Cta>
+              <Cta href={TX.whatsapp} tone="glass">
+                Talk to us
+              </Cta>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-md" data-fade>
+            <AppScene className="block h-auto w-full" />
+          </div>
         </div>
       </section>
     </>
+  );
+}
+
+function SecurityList({ items, align }: { items: typeof SECURITY; align: "left" | "right" }) {
+  const right = align === "right";
+  return (
+    <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3" data-stagger>
+      {items.map(({ icon: I, title, text }) => (
+        <div key={title} className={`flex h-full items-center gap-4 rounded-2xl p-5 ${right ? "lg:flex-row-reverse lg:text-right" : ""}`} style={{ background: "rgb(255 255 255 / 0.05)" }}>
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgb(111 216 192 / 0.14)", color: C.mint }}>
+            <I className="size-5" />
+          </span>
+          <div>
+            <p className="font-semibold text-white">{title}</p>
+            <p className="mt-1 text-sm leading-relaxed text-white/60">{text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Feature({ spot, title, text }: { spot: ReactNode; title: string; text: string }) {
+  return (
+    <article data-tilt className="flex flex-col rounded-3xl bg-white p-7">
+      <SpotPanel>{spot}</SpotPanel>
+      <h3 className="mt-6 text-xl font-bold tracking-tight">{title}</h3>
+      <p className="mt-2 text-sm leading-relaxed" style={{ color: C.inkSoft }}>
+        {text}
+      </p>
+    </article>
   );
 }

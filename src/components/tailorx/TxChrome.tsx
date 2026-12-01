@@ -1,93 +1,63 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import { TX, txDownloadUrl } from "@/lib/tailorx";
 
-export function TxLogo({ light = false }: { light?: boolean }) {
+export function TxLogo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
   return (
     <Link href={TX.path} className="flex items-center gap-2.5" aria-label="TailorX home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/tailorx/logo.webp" alt="" width={40} height={40} className="size-10 rounded-[11px]" />
-      <span className="text-xl font-bold tracking-tight" style={{ color: light ? "#fff" : TX.colors.ink }}>
+      <img src="/tailorx/logo.webp" alt="" width={40} height={40} className={small ? "size-8 rounded-[9px]" : "size-10 rounded-[11px]"} />
+      <span className={`${small ? "text-lg" : "text-xl"} font-bold tracking-tight`} style={{ color: light ? "#fff" : TX.colors.ink }}>
         TailorX
       </span>
     </Link>
   );
 }
 
-/** Logo + one button. No menu, on purpose. */
+/** White bar: logo + one button. No menu, on purpose. */
 export function TxHeader() {
   return (
-    <header
-      className="sticky top-0 z-50 border-b backdrop-blur-md"
-      style={{ background: "rgb(244 241 234 / 0.85)", borderColor: TX.colors.border }}
-    >
+    <header className="sticky top-0 z-50 bg-white/90 shadow-[0_10px_30px_-24px_rgb(17_51_43/0.5)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[4.5rem] sm:px-6">
         <TxLogo />
         <a
           href={txDownloadUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          className="tx-btn inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white sm:h-11 sm:px-5"
+          className="group inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 sm:h-11 sm:px-5"
           style={{ background: TX.colors.primary }}
         >
-          Get the app <ArrowUpRight className="size-4" />
+          Get the app <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
         </a>
       </div>
     </header>
   );
 }
 
+/** Compact footer: logo, three links, copyright. */
 export function TxFooter() {
-  const year = 2026;
+  const link = "inline-flex items-center gap-1.5 transition-colors hover:text-white";
   return (
-    <footer style={{ background: TX.colors.hero }} className="text-white">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <TxLogo light />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
-            Clients, measurements, orders, invoices and staff hisaab for tailor shops, on your phone.
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: TX.colors.mint }}>
-            Legal
-          </p>
-          <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-            <li>
-              <Link href={`${TX.path}/privacy-policy`} className="transition-colors hover:text-white">
-                Privacy policy
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: TX.colors.mint }}>
-            Contact
-          </p>
-          <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-            <li>
-              <a href={`mailto:${TX.email}`} className="inline-flex items-center gap-2 transition-colors hover:text-white">
-                <Mail className="size-4" /> {TX.email}
-              </a>
-            </li>
-            <li>
-              <a href={TX.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-white">
-                <MessageCircle className="size-4" /> WhatsApp
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-white/50 sm:flex-row sm:justify-between sm:px-6">
-          <span>© {year} TailorX. All rights reserved.</span>
-          <span>
-            Made by{" "}
-            <Link href="/" className="text-white/75 transition-colors hover:text-white">
-              Nexvora Solutions
-            </Link>
-          </span>
-        </div>
+    <footer className="text-white" style={{ background: "#0B241E" }}>
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-8 text-center sm:px-6 md:flex-row md:justify-between md:text-left">
+        <TxLogo light small />
+        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/65">
+          <Link href={`${TX.path}/privacy-policy`} className={link}>
+            <ShieldCheck className="size-4" /> Privacy policy
+          </Link>
+          <a href={`mailto:${TX.email}`} className={link}>
+            <Mail className="size-4" /> {TX.email}
+          </a>
+          <a href={TX.whatsapp} target="_blank" rel="noopener noreferrer" className={link}>
+            <MessageCircle className="size-4" /> WhatsApp
+          </a>
+        </nav>
+        <p className="text-xs text-white/45">
+          © 2026 TailorX · by{" "}
+          <Link href="/" className="text-white/70 transition-colors hover:text-white">
+            Nexvora Solutions
+          </Link>
+        </p>
       </div>
     </footer>
   );

@@ -1,0 +1,45 @@
+/* TailorX page: loops for the vector illustrations and the "stitch" motif. Only used under /tailorx. */
+
+.tx svg .tx-rock,
+.tx svg .tx-spin,
+.tx svg .tx-needle { transform-box: view-box; }
+
+.tx-rock { animation: tx-rock var(--d, 3.2s) ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+@keyframes tx-rock { from { transform: rotate(calc(var(--a, 2deg) * -1)); } to { transform: rotate(var(--a, 2deg)); } }
+
+.tx-spin { animation: tx-spin var(--d, 2.6s) linear infinite; }
+@keyframes tx-spin { to { transform: rotate(360deg); } }
+
+.tx-needle { animation: tx-needle 0.26s ease-in-out infinite alternate; }
+@keyframes tx-needle { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+
+.tx-float { animation: tx-float var(--d, 4s) ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+@keyframes tx-float { from { transform: translateY(-6px); } to { transform: translateY(6px); } }
+
+.tx-twinkle { transform-box: fill-box; transform-origin: center; animation: tx-twinkle var(--d, 2.2s) ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+@keyframes tx-twinkle { from { opacity: 0.15; transform: scale(0.5) rotate(0deg); } to { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+
+.tx-pulse { transform-box: fill-box; transform-origin: center; animation: tx-pulse 1.8s ease-in-out infinite alternate; }
+@keyframes tx-pulse { from { transform: scale(0.92); } to { transform: scale(1.08); } }
+
+.tx-glow { animation: tx-glow 3.4s ease-in-out infinite alternate; }
+@keyframes tx-glow { from { opacity: 0.04; } to { opacity: 0.1; } }
+
+/* measuring-tape marquee: inch ticks along both edges */
+.tx-tape { position: relative; background: #F7D774; }
+.tx-tape::before,
+.tx-tape::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 14px; pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgb(138 90 0 / 0.75) 0 2px, transparent 2px 80px),
+    repeating-linear-gradient(90deg, rgb(138 90 0 / 0.45) 0 1.5px, transparent 1.5px 10px);
+  background-size: 100% 14px, 100% 7px;
+  background-repeat: no-repeat;
+}
+.tx-tape::before { top: 0; }
+.tx-tape::after { bottom: 0; transform: scaleY(-1); }
+
+.tx-dots { background-image: radial-gradient(rgb(255 255 255 / 0.9) 1px, transparent 1px); background-size: 22px 22px; }
+.tx-dots-dark { background-image: radial-gradient(rgb(14 107 90 / 0.5) 1px, transparent 1px); background-size: 22px 22px; }
+
+.tx details > summary::-webkit-details-marker { display: none; }

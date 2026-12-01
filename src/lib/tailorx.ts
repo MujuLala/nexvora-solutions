@@ -9,7 +9,7 @@ export const TX = {
   playStoreUrl: "",
   appStoreUrl: "",
   whatsapp: `${SITE.whatsapp}?text=${encodeURIComponent("Hi, I want to use the TailorX app for my tailor shop.")}`,
-  email: SITE.email,
+  email: "hussainmujahid3@gmail.com",
   colors: {
     primary: "#0E6B5A",
     primaryLight: "#2A9D86",
@@ -49,7 +49,7 @@ The app asks for the camera and photos only when you choose to attach a picture 
 The app can show notifications about orders and your package. You can switch them off in your phone's settings.
 
 # Security
-Connections are encrypted (HTTPS), passwords are stored hashed, and each shop can only see its own data.
+All connections between the app and our server are encrypted (HTTPS / TLS). Your data is stored on Microsoft Azure, encrypted at rest. Passwords are stored hashed, so nobody can read them. Each shop can only see its own data, and sign-in is verified with a code sent to your email.
 
 # How long
 Your data is kept while your account is active. Ask us to delete your account and data; some payment records may have to be kept longer by law.
