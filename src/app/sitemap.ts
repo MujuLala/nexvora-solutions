@@ -15,7 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...projects.map((p) => ({ url: `${SITE.url}/portfolio/${p.slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: `${SITE.url}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE.url}/get-quote`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE.url}/tailorx`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${SITE.url}/tailorx/privacy-policy`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: "https://tailorx.nexvorasolutions.tech/", lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: "https://tailorx.nexvorasolutions.tech/privacy-policy", lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+    { url: "https://tailorx.nexvorasolutions.tech/support", lastModified: now, changeFrequency: "yearly", priority: 0.4 },
   ];
 }

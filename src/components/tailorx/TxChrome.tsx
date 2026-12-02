@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowUpRight, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, LifeBuoy, Mail, MessageCircle, ShieldCheck } from "lucide-react";
 import { TX, txDownloadUrl } from "@/lib/tailorx";
 
 export function TxLogo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
   return (
-    <Link href={TX.path} className="flex items-center gap-2.5" aria-label="TailorX home">
+    <Link href={TX.url} className="flex items-center gap-2.5" aria-label="TailorX home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/tailorx/logo.webp" alt="" width={40} height={40} className={small ? "size-8 rounded-[9px]" : "size-10 rounded-[11px]"} />
       <span className={`${small ? "text-lg" : "text-xl"} font-bold tracking-tight`} style={{ color: light ? "#fff" : TX.colors.ink }}>
@@ -14,12 +14,16 @@ export function TxLogo({ light = false, small = false }: { light?: boolean; smal
   );
 }
 
-/** White bar: logo + one button. No menu, on purpose. */
+/** White bar: logo, Support and one button. No menu, on purpose. */
 export function TxHeader() {
   return (
     <header className="sticky top-0 z-50 bg-white/90 shadow-[0_10px_30px_-24px_rgb(17_51_43/0.5)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[4.5rem] sm:px-6">
         <TxLogo />
+        <div className="flex items-center gap-2 sm:gap-4">
+        <Link href={`${TX.url}/support`} className="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors hover:bg-black/5" style={{ color: TX.colors.ink }}>
+          <LifeBuoy className="size-4" style={{ color: TX.colors.primary }} /> Support
+        </Link>
         <a
           href={txDownloadUrl()}
           target="_blank"
@@ -29,6 +33,7 @@ export function TxHeader() {
         >
           Get the app <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
         </a>
+        </div>
       </div>
     </header>
   );
@@ -42,7 +47,10 @@ export function TxFooter() {
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-8 text-center sm:px-6 md:flex-row md:justify-between md:text-left">
         <TxLogo light small />
         <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/65">
-          <Link href={`${TX.path}/privacy-policy`} className={link}>
+          <Link href={`${TX.url}/support`} className={link}>
+            <LifeBuoy className="size-4" /> Support
+          </Link>
+          <Link href={`${TX.url}/privacy-policy`} className={link}>
             <ShieldCheck className="size-4" /> Privacy policy
           </Link>
           <a href={`mailto:${TX.email}`} className={link}>
@@ -54,9 +62,10 @@ export function TxFooter() {
         </nav>
         <p className="text-xs text-white/45">
           © 2026 TailorX · by{" "}
-          <Link href="/" className="text-white/70 transition-colors hover:text-white">
+          {/* absolute: on tailorx.nexvorasolutions.tech "/" is the TailorX page itself */}
+          <a href="https://nexvorasolutions.tech" className="text-white/70 transition-colors hover:text-white">
             Nexvora Solutions
-          </Link>
+          </a>
         </p>
       </div>
     </footer>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { headers } from "next/headers";
 import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { SiteShell } from "@/components/site/SiteShell";
@@ -58,6 +59,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const cfg = await getSiteConfig();
+  // tailorx.nexvorasolutions.tech shows the TailorX pages at "/", so the shell is told by host, not only by path
+  const productHost = ((await headers()).get("host") ?? "").startsWith("tailorx.");
   return (
     <html lang="en" className={`bg-background ${bricolage.variable}`}>
       <head>
@@ -65,7 +68,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       </head>
       <body>
         <ContentProvider config={cfg}>
-          <SiteShell>{children}</SiteShell>
+          <SiteShell productHost={productHost}>{children}</SiteShell>
         </ContentProvider>
       </body>
     </html>

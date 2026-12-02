@@ -43,3 +43,26 @@
 .tx-dots-dark { background-image: radial-gradient(rgb(14 107 90 / 0.5) 1px, transparent 1px); background-size: 22px 22px; }
 
 .tx details > summary::-webkit-details-marker { display: none; }
+
+/* ── TailorX opening (TxIntro): logo turns in, a stitched ring is sewn around it, name + line rise, curtain lifts ── */
+.tx-intro {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  animation: tx-intro-out 0.6s cubic-bezier(0.7, 0, 0.2, 1) 1.75s forwards;
+}
+.tx-intro-mark { position: relative; width: 160px; height: 160px; display: grid; place-items: center; }
+.tx-intro-ring { position: absolute; inset: 0; transform: rotate(-90deg); }
+.tx-intro-ring .tx-intro-sew { stroke-dashoffset: 100; animation: tx-intro-sew 1.05s ease-in-out 0.35s forwards; }
+.tx-intro-logo {
+  width: 104px; height: 104px; border-radius: 28px; box-shadow: 0 22px 44px -18px rgb(17 51 43 / 0.55);
+  opacity: 0; transform: scale(0.55) rotate(-18deg);
+  animation: tx-intro-logo 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) 0.05s forwards;
+}
+.tx-intro-name {
+  margin-top: 18px; font-size: 40px; font-weight: 800; letter-spacing: -0.03em;
+  opacity: 0; transform: translateY(14px); animation: tx-intro-rise 0.55s ease-out 0.7s forwards;
+}
+.tx-intro-line { margin-top: 4px; font-size: 15px; opacity: 0; transform: translateY(10px); animation: tx-intro-rise 0.55s ease-out 0.9s forwards; }
+@keyframes tx-intro-logo { to { opacity: 1; transform: scale(1) rotate(0deg); } }
+@keyframes tx-intro-sew { to { stroke-dashoffset: 0; } }
+@keyframes tx-intro-rise { to { opacity: 1; transform: translateY(0); } }
+@keyframes tx-intro-out { to { transform: translateY(-100%); visibility: hidden; pointer-events: none; } }

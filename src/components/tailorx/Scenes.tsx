@@ -213,21 +213,19 @@ export function AtelierScene({ className = "" }: { className?: string }) {
         <rect x="304" y="118" width="10" height="16" rx="2" fill={EM} />
         <path d="M292 62 C 280 50, 266 66, 266 100" stroke={MINT} strokeWidth="1" fill="none" />
       </g>
-      <Anim cls="tx-spin" origin="416.4px 219.6px" vars={{ "--d": "2.6s" }}>
-        <g transform="matrix(1.2 0 0 1.2 66 138)">
-          <rect x="284" y="62" width="16" height="12" rx="2" fill={EM} />
-          <rect x="282" y="60" width="20" height="3" rx="1.5" fill={DEEP} />
-          <rect x="282" y="73" width="20" height="3" rx="1.5" fill={DEEP} />
-        </g>
-      </Anim>
-      <Anim cls="tx-spin" origin="457.2px 262.8px" vars={{ "--d": "1.8s" }}>
-        <g transform="matrix(1.2 0 0 1.2 66 138)">
-          <circle cx="326" cy="104" r="13" fill={EM} />
-          <circle cx="326" cy="104" r="4" fill={PAPER} />
-          <line x1="326" y1="92" x2="326" y2="116" stroke={DEEP} strokeWidth="1.4" />
-          <line x1="314" y1="104" x2="338" y2="104" stroke={DEEP} strokeWidth="1.4" />
-        </g>
-      </Anim>
+      {/* thread spool: still (it used to spin) */}
+      <g transform="matrix(1.2 0 0 1.2 66 138)">
+        <rect x="284" y="62" width="16" height="12" rx="2" fill={EM} />
+        <rect x="282" y="60" width="20" height="3" rx="1.5" fill={DEEP} />
+        <rect x="282" y="73" width="20" height="3" rx="1.5" fill={DEEP} />
+      </g>
+      {/* hand wheel: still too (nothing on the machine spins) */}
+      <g transform="matrix(1.2 0 0 1.2 66 138)">
+        <circle cx="326" cy="104" r="13" fill={EM} />
+        <circle cx="326" cy="104" r="4" fill={PAPER} />
+        <line x1="326" y1="92" x2="326" y2="116" stroke={DEEP} strokeWidth="1.4" />
+        <line x1="314" y1="104" x2="338" y2="104" stroke={DEEP} strokeWidth="1.4" />
+      </g>
       <Anim cls="tx-needle">
         <g transform="matrix(1.2 0 0 1.2 66 138)">
           <rect x="263.5" y="116" width="3" height="22" rx="1" fill={SAND} />
@@ -257,7 +255,6 @@ export function AtelierScene({ className = "" }: { className?: string }) {
       </Anim>
       <Star x={214} y={70} s={1.1} c={MINT} />
       <Star x={470} y={70} s={0.9} c={TAPE} d="2.6s" dl="-1s" />
-      <Star x={30} y={70} s={0.7} c={PAPER} d="1.9s" dl="-0.5s" />
       <Star x={512} y={260} s={0.7} c={MINT} d="2.4s" dl="-1.6s" />
       </g>
     </svg>

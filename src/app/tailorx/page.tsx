@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, ChevronDown, FileText, FileX2, KeyRoun
 import { JsonLd } from "@/components/site/JsonLd";
 import { Line } from "@/components/site/Line";
 import { TxVideo } from "@/components/tailorx/TxVideo";
+import { TxIntro } from "@/components/tailorx/TxIntro";
 import { TxMotion } from "@/components/tailorx/TxMotion";
 import { PdfStudio } from "@/components/tailorx/PdfStudio";
 import { TxPricing } from "@/components/tailorx/TxPricing";
@@ -20,8 +21,8 @@ export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
   keywords: ["tailor app", "tailor shop management", "tailor measurement app", "darzi app", "tailoring software Pakistan", "TailorX"],
-  alternates: { canonical: TX.path },
-  openGraph: { type: "website", url: `${SITE.url}${TX.path}`, siteName: "TailorX", title: TITLE, description: DESCRIPTION, images: [{ url: "/tailorx/og.jpg", width: 1200, height: 630, alt: "TailorX app" }] },
+  alternates: { canonical: TX.url },
+  openGraph: { type: "website", url: TX.url, siteName: "TailorX", title: TITLE, description: DESCRIPTION, images: [{ url: "/tailorx/og.jpg", width: 1200, height: 630, alt: "TailorX app" }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/tailorx/og.jpg"] },
 };
 
@@ -138,7 +139,7 @@ export default function TailorXPage() {
     applicationCategory: "BusinessApplication",
     operatingSystem: "Android",
     description: DESCRIPTION,
-    url: `${SITE.url}${TX.path}`,
+    url: TX.url,
     image: `${SITE.url}/tailorx/og.jpg`,
     inLanguage: ["en", "ur", "hi", "ar", "bn", "tr"],
     offers: PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "PKR" })),
@@ -153,6 +154,7 @@ export default function TailorXPage() {
   return (
     <>
       <JsonLd data={[schema, faqSchema]} />
+      <TxIntro />
       <TxMotion />
 
       {/* ───────── Hero ───────── */}
@@ -482,7 +484,7 @@ export default function TailorXPage() {
               <ShieldCheck className="mt-0.5 size-4 shrink-0" style={{ color: C.primary }} />
               <span>
                 Read our{" "}
-                <a href={`${TX.path}/privacy-policy`} className="font-semibold" style={{ color: C.primary }}>
+                <a href={`${TX.url}/privacy-policy`} className="font-semibold" style={{ color: C.primary }}>
                   privacy policy
                 </a>
                 .

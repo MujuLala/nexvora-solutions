@@ -2,18 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Mail, MessageCircle } from "lucide-react";
 import { JsonLd } from "@/components/site/JsonLd";
-import { SITE } from "@/lib/site";
 import { TX, TX_PRIVACY } from "@/lib/tailorx";
 
-const PATH = `${TX.path}/privacy-policy`;
+const PAGE_URL = `${TX.url}/privacy-policy`;
 const TITLE = "Privacy Policy – TailorX";
 const DESCRIPTION = "How the TailorX tailor shop app stores, uses and protects your shop's data, and how to ask for a copy or deletion.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
   description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: { type: "article", url: `${SITE.url}${PATH}`, siteName: "TailorX", title: TITLE, description: DESCRIPTION, images: [{ url: "/tailorx/og.jpg", width: 1200, height: 630 }] },
+  alternates: { canonical: PAGE_URL },
+  openGraph: { type: "article", url: PAGE_URL, siteName: "TailorX", title: TITLE, description: DESCRIPTION, images: [{ url: "/tailorx/og.jpg", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/tailorx/og.jpg"] },
 };
 
@@ -42,15 +41,15 @@ export default function TailorXPrivacyPage() {
           "@type": "WebPage",
           name: TITLE,
           description: DESCRIPTION,
-          url: `${SITE.url}${PATH}`,
+          url: PAGE_URL,
           dateModified: "2026-12-01",
-          isPartOf: { "@type": "WebSite", name: "TailorX", url: `${SITE.url}${TX.path}` },
+          isPartOf: { "@type": "WebSite", name: "TailorX", url: TX.url },
         }}
       />
       <section className="relative overflow-hidden" style={{ background: C.hero }}>
         <div aria-hidden className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
         <div className="relative mx-auto max-w-4xl px-4 py-14 text-white sm:px-6 md:py-20 lg:max-w-6xl">
-          <Link href={TX.path} data-hero-fade className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white">
+          <Link href={TX.url} data-hero-fade className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white">
             <ArrowLeft className="size-4" /> Back to TailorX
           </Link>
           <h1 data-hero-fade className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">

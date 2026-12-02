@@ -25,12 +25,13 @@ gsap.registerPlugin(ScrollTrigger);
  * Animations always run (they do not depend on the OS reduced-motion flag, which many
  * Windows / remote-desktop setups switch on by default).
  */
-export function SiteShell({ children }: { children: ReactNode }) {
+export function SiteShell({ children, productHost = false }: { children: ReactNode; productHost?: boolean }) {
   const pathname = usePathname();
   const root = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  // the dashboard and the TailorX product pages bring their own chrome (no Nexvora header, footer, agent or curtain)
-  const bare = pathname.startsWith("/admin") || pathname.startsWith("/tailorx");
+  // the dashboard and the TailorX product pages bring their own chrome (no Nexvora header, footer, agent, cookie
+  // banner or curtain); on tailorx.nexvorasolutions.tech every path is a TailorX page
+  const bare = productHost || pathname.startsWith("/admin") || pathname.startsWith("/tailorx");
   const edit = useEditMode(); // true inside the Visual editor preview
   // the intro curtain shows on every full page load (not on in-app navigation)
   const [loading, setLoading] = useState(!bare);

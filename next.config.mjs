@@ -23,11 +23,23 @@ const nextConfig = {
         { source: "/", has: tailorx, destination: "/tailorx" },
         { source: "/privacy-policy", has: tailorx, destination: "/tailorx/privacy-policy" },
         { source: "/privacy", has: tailorx, destination: "/tailorx/privacy-policy" },
+        { source: "/support", has: tailorx, destination: "/tailorx/support" },
         { source: "/delete-account", has: tailorx, destination: `${api}/legal/delete-account` },
         { source: "/api/auth/otp/:step(send|verify)", has: tailorx, destination: `${api}/auth/otp/:step` },
         { source: "/api/account/delete", has: tailorx, destination: `${api}/account/delete` },
       ],
     };
+  },
+  // nexvorasolutions.tech/tailorx… sends people to the TailorX address, so every link and Google see one URL.
+  // Only on the main domain: on tailorx.nexvorasolutions.tech the /tailorx pages are reached through the rewrites above.
+  async redirects() {
+    const main = [{ type: "host", value: "(www\\.)?nexvorasolutions\\.tech" }];
+    const to = "https://tailorx.nexvorasolutions.tech";
+    return [
+      { source: "/tailorx", has: main, destination: `${to}/`, permanent: true },
+      { source: "/tailorx/privacy-policy", has: main, destination: `${to}/privacy-policy`, permanent: true },
+      { source: "/tailorx/support", has: main, destination: `${to}/support`, permanent: true },
+    ];
   },
   async headers() {
     const longCache = [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }];
