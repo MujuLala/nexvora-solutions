@@ -1,6 +1,7 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
+import { dbRead, dbWriteOnce, hasDb } from "./db";
 
 const DIR = process.env["DATA_DIR"] ?? path.join(process.cwd(), ".data");
 
@@ -17,10 +18,16 @@ export function verifyPassword(pw: string, stored: string): boolean {
 }
 
 let secretCache: string | null = null;
-/** AUTH_SECRET from env, otherwise a random secret generated once and kept in the data folder. */
+/** AUTH_SECRET from env; otherwise a random secret made once and kept in the database (Vercel) or the data folder. */
 async function secret(): Promise<string> {
   if (process.env["AUTH_SECRET"]) return process.env["AUTH_SECRET"];
   if (secretCache) return secretCache;
+  if (hasDb()) {
+    const saved = await dbRead<string>("_secret");
+    if (saved) return (secretCache = saved);
+    // two first requests at once: only the first secret is stored, and both use it
+    return (secretCache = await dbWriteOnce("_secret", randomBytes(32).toString("hex")));
+  }
   const file = path.join(DIR, "secret.key");
   try {
     secretCache = (await fs.readFile(file, "utf8")).trim();

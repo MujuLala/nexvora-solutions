@@ -10,7 +10,7 @@ import { hashPassword, sessionMaxAge, signSession, SESSION_COOKIE, throttle, ver
 import { currentUser, toPublic } from "@/lib/server/guard";
 import {
   getAllProjects, getChat, getSiteConfig, saveSiteConfig, clearStoreCache, saveChat, getLeads, getSettings, getTemplates, getUsers, saveLeads, saveProjects, saveSettings, saveTemplates, saveUsers,
-  updateLead, UPLOAD_DIR, type Settings, type Template, type User,
+  updateLead, saveUpload, type Settings, type Template, type User,
 } from "@/lib/server/store";
 import { baseVars, renderTemplate, sendMail } from "@/lib/server/mailer";
 import { leadVars } from "@/lib/server/leads";
@@ -243,7 +243,6 @@ async function handle(req: NextRequest, ctx: { params: Promise<{ path: string[] 
     const isSvg = file.type === "image/svg+xml";
     if (!RASTER.includes(file.type) && !(isSvg && logo)) return bad(logo ? "Use an SVG, PNG, JPG or WebP logo" : "Use a PNG, JPG, WebP, AVIF or GIF image");
     if (file.size > 6 * 1024 * 1024) return bad("Image must be under 6 MB");
-    await fs.mkdir(UPLOAD_DIR, { recursive: true });
     const input = Buffer.from(await file.arrayBuffer());
     let out: Buffer;
     let ext: string;
@@ -265,7 +264,7 @@ async function handle(req: NextRequest, ctx: { params: Promise<{ path: string[] 
       }
     }
     const name = `${randomUUID()}.${ext}`;
-    await fs.writeFile(path.join(UPLOAD_DIR, name), out);
+    await saveUpload(name, out); // the database on Vercel, the data folder locally
     return json({ url: `/api/media/${name}`, bytes: out.length, saved: Math.max(0, file.size - out.length) }, 201);
   }
 

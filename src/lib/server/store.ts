@@ -4,10 +4,11 @@ import { randomUUID } from "crypto";
 import { SEED_PROJECTS, type Project } from "@/lib/projects";
 import { DEFAULT_TEMPLATES } from "./templates";
 import { hashPassword } from "./auth";
+import { dbRead, dbReadMedia, dbSaveMedia, dbWrite, hasDb } from "./db";
 
 /**
- * Tiny JSON-file store (./.data by default, or DATA_DIR). Needs a writable, persistent disk
- * (VPS, Docker volume, Render/Railway disk). It will not persist on serverless hosts like Vercel.
+ * Tiny store. With DATABASE_URL (Vercel) it keeps everything in Postgres (Neon); without it, JSON files in
+ * ./.data (or DATA_DIR) on a persistent disk, which is handy for local development.
  */
 export const DATA_DIR = process.env["DATA_DIR"] ?? path.join(process.cwd(), ".data");
 
@@ -62,7 +63,12 @@ export function withLock<T>(name: string, fn: () => Promise<T>): Promise<T> {
   return next;
 }
 
+// With DATABASE_URL (Vercel) every collection is one row in Postgres; otherwise one JSON file in DATA_DIR.
 async function readJson<T>(name: string, fallback: T): Promise<T> {
+  if (hasDb()) {
+    const v = await dbRead<T>(name);
+    return v === undefined || v === null ? fallback : v;
+  }
   try {
     return JSON.parse(await fs.readFile(path.join(DATA_DIR, `${name}.json`), "utf8")) as T;
   } catch {
@@ -70,6 +76,7 @@ async function readJson<T>(name: string, fallback: T): Promise<T> {
   }
 }
 async function writeJson(name: string, data: unknown) {
+  if (hasDb()) return dbWrite(name, data);
   await fs.mkdir(DATA_DIR, { recursive: true });
   const file = path.join(DATA_DIR, `${name}.json`);
   const tmp = `${file}.${randomUUID()}.tmp`;
@@ -160,8 +167,22 @@ export async function getChat(): Promise<ChatConfig> {
 }
 export const saveChat = (c: ChatConfig) => withLock("chat", () => writeJson("chat", c));
 
-/* ── uploads ── */
+/* ── uploads (Postgres with DATABASE_URL, otherwise files in DATA_DIR/uploads) ── */
 export const UPLOAD_DIR = path.join(DATA_DIR, "uploads");
+const MEDIA_TYPES: Record<string, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", avif: "image/avif", gif: "image/gif", svg: "image/svg+xml" };
+export async function saveUpload(name: string, bytes: Buffer): Promise<void> {
+  if (hasDb()) return dbSaveMedia(name, MEDIA_TYPES[name.split(".").pop() ?? ""] ?? "application/octet-stream", bytes);
+  await fs.mkdir(UPLOAD_DIR, { recursive: true });
+  await fs.writeFile(path.join(UPLOAD_DIR, name), bytes);
+}
+export async function readUpload(name: string): Promise<Buffer | null> {
+  if (hasDb()) return (await dbReadMedia(name))?.bytes ?? null;
+  try {
+    return await fs.readFile(path.join(UPLOAD_DIR, name));
+  } catch {
+    return null;
+  }
+}
 
 /* ── site content / SEO / branding (edited from the dashboard) ── */
 import { mergeSiteConfig, type SiteConfig } from "@/lib/content";
