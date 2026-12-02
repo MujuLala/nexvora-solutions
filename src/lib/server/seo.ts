@@ -35,6 +35,28 @@ export async function pageMetadata(key: string): Promise<Metadata> {
   return buildMetadata(cfg, { title: p.title, description: p.description, path, ogImage: p.ogImage, noindex: p.noindex });
 }
 
+/**
+ * Metadata for a TailorX page (tailorx.nexvorasolutions.tech), also driven by Dashboard > SEO: the title is used
+ * exactly as typed (no Nexvora template), the canonical URL is the TailorX address, and shares show TailorX.
+ */
+export async function tailorxMetadata(key: "tailorx" | "tailorxSupport" | "tailorxPrivacy", extra: Partial<Metadata> = {}): Promise<Metadata> {
+  const cfg = await getSiteConfig();
+  const p = cfg.seo.pages[key]!;
+  const url = SEO_PAGES.find((x) => x.key === key)!.path;
+  const origin = new URL(url).origin;
+  const image = p.ogImage ? abs(p.ogImage) : `${origin}/tailorx/og.jpg`;
+  return {
+    title: { absolute: p.title },
+    description: p.description,
+    applicationName: "TailorX",
+    alternates: { canonical: url },
+    robots: p.noindex ? { index: false, follow: false } : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+    openGraph: { type: "website", siteName: "TailorX", locale: "en_PK", url, title: p.title, description: p.description, images: [{ url: image, width: 1200, height: 630, alt: "TailorX tailor shop app" }] },
+    twitter: { card: "summary_large_image", title: p.title, description: p.description, images: [image] },
+    ...extra,
+  };
+}
+
 /* ───────── JSON-LD ───────── */
 export function siteSchema(cfg: SiteConfig) {
   const b = cfg.business;

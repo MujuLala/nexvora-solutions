@@ -28,8 +28,28 @@ export const TX = {
   privacyUpdated: "3 December 2026",
 } as const;
 
-/** Where "Get the app" points: the store when it is set, otherwise a WhatsApp chat. */
-export const txDownloadUrl = () => TX.playStoreUrl || TX.whatsapp;
+/** Where "Get the app" points: the Google Play link from Dashboard > SEO when set, otherwise a WhatsApp chat. */
+export const txDownloadUrl = (playStore?: string) => playStore?.trim() || TX.playStoreUrl || TX.whatsapp;
+
+/* ── structured data (JSON-LD) shared by the TailorX pages ── */
+export const TX_ORG_ID = `${SITE.url}/#organization`;
+/** The company behind TailorX (Nexvora Solutions), with the support contact. */
+export const txOrganization = () => ({
+  "@type": "Organization",
+  "@id": TX_ORG_ID,
+  name: SITE.name,
+  url: SITE.url,
+  logo: `${SITE.url}/images/nexvora-logo-transparent.png`,
+  email: TX.email,
+  telephone: SITE.phone,
+  address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.countryCode },
+  contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: TX.email, telephone: SITE.phone, url: `${TX.url}/support`, areaServed: "PK", availableLanguage: ["English", "Urdu"] },
+});
+/** Home > … trail for search results. items: [name, absolute url] */
+export const txBreadcrumb = (items: [string, string][]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: [["TailorX", `${TX.url}/`] as [string, string], ...items].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
+});
 
 /** Same text as the app's Privacy screen (tailor-management: src/constants/helpContent.ts). "#" lines are headings. */
 export const TX_PRIVACY = `# What we store

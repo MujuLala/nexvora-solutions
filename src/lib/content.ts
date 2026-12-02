@@ -98,13 +98,17 @@ export const DEFAULT_FOOTER_LINKS: NavLink[] = [{ label: "Get a Quote", href: "/
 
 /* ───────── SEO ───────── */
 export type PageSeo = { title: string; description: string; ogImage: string; noindex: boolean };
-export const SEO_PAGES: { key: string; label: string; path: string }[] = [
+/** brand "tailorx": a TailorX page on tailorx.nexvorasolutions.tech (full URL as path, title used exactly as typed) */
+export const SEO_PAGES: { key: string; label: string; path: string; brand?: "tailorx" }[] = [
   { key: "home", label: "Homepage", path: "/" },
   { key: "services", label: "Services", path: "/services" },
   { key: "portfolio", label: "Portfolio", path: "/portfolio" },
   { key: "about", label: "About", path: "/about" },
   { key: "contact", label: "Contact", path: "/contact" },
   { key: "quote", label: "Get a quote", path: "/get-quote" },
+  { key: "tailorx", label: "TailorX: landing", path: "https://tailorx.nexvorasolutions.tech/", brand: "tailorx" },
+  { key: "tailorxSupport", label: "TailorX: support", path: "https://tailorx.nexvorasolutions.tech/support", brand: "tailorx" },
+  { key: "tailorxPrivacy", label: "TailorX: privacy", path: "https://tailorx.nexvorasolutions.tech/privacy-policy", brand: "tailorx" },
 ];
 export const SEO_DEFAULTS: Record<string, PageSeo> = {
   home: {
@@ -134,6 +138,25 @@ export const SEO_DEFAULTS: Record<string, PageSeo> = {
   contact: {
     title: "Contact Us, Lahore Head Office",
     description: `Contact Nexvora Solutions in Lahore, Pakistan. Call or WhatsApp ${SITE.phoneDisplay} or send us your project details. We reply within one working day.`,
+    ogImage: "",
+    noindex: false,
+  },
+  // TailorX: written for people searching for a tailor / darzi shop app in Pakistan (title ≤ 60, description ≤ 160)
+  tailorx: {
+    title: "TailorX: Tailor Shop App for Measurements & Orders",
+    description: "Free tailor shop app for Pakistan. Save client measurements with drawings, book stitching orders, share PDF invoices on WhatsApp. In Urdu & English.",
+    ogImage: "",
+    noindex: false,
+  },
+  tailorxSupport: {
+    title: "TailorX Support: Help With the Tailor Shop App",
+    description: "Need help with TailorX? Send us a message, chat on WhatsApp or email our Lahore team. We usually reply within one working day.",
+    ogImage: "",
+    noindex: false,
+  },
+  tailorxPrivacy: {
+    title: "TailorX Privacy Policy: How Your Shop Data Stays Safe",
+    description: "What the TailorX tailor shop app stores, who can see it, how it is encrypted, and how to delete your account and data at any time.",
     ogImage: "",
     noindex: false,
   },
@@ -167,6 +190,8 @@ export type SiteConfig = {
   };
   /** FAQ items (also emitted as FAQPage schema on the homepage) */
   faqs: { q: string; a: string }[];
+  /** TailorX store links, set in Dashboard > SEO (TailorX pages). Empty = "Get the app" opens WhatsApp. */
+  apps: { tailorxPlayStore: string; tailorxAppStore: string };
 };
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
@@ -189,6 +214,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     pages: SEO_DEFAULTS,
   },
   faqs: [],
+  apps: { tailorxPlayStore: "", tailorxAppStore: "" },
 };
 
 /** Merge saved (possibly partial / old) config over the defaults. */
@@ -206,6 +232,7 @@ export function mergeSiteConfig(saved: Partial<SiteConfig> | null | undefined): 
     text: s.text ?? {},
     seo: { ...d.seo, ...(s.seo ?? {}), pages },
     faqs: s.faqs ?? [],
+    apps: { ...d.apps, ...(s.apps ?? {}) },
   };
 }
 

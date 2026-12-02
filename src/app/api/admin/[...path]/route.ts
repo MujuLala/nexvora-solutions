@@ -66,6 +66,13 @@ const siteSchema = z.object({
     pages: z.record(pageSeo),
   }),
   faqs: z.array(z.object({ q: z.string().trim().min(1).max(300), a: z.string().trim().min(1).max(2000) })).max(40),
+  // TailorX store links: empty, or a full https:// link (Google Play / App Store)
+  apps: z
+    .object({
+      tailorxPlayStore: z.string().trim().max(500).refine((v) => v === "" || /^https:\/\/\S+$/.test(v), "Use a full https:// link"),
+      tailorxAppStore: z.string().trim().max(500).refine((v) => v === "" || /^https:\/\/\S+$/.test(v), "Use a full https:// link"),
+    })
+    .default({ tailorxPlayStore: "", tailorxAppStore: "" }),
 });
 
 async function handle(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {

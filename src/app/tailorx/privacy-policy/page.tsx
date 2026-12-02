@@ -2,19 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Mail, MessageCircle } from "lucide-react";
 import { JsonLd } from "@/components/site/JsonLd";
-import { TX, TX_PRIVACY } from "@/lib/tailorx";
+import { tailorxMetadata } from "@/lib/server/seo";
+import { TX, TX_ORG_ID, TX_PRIVACY, txBreadcrumb, txOrganization } from "@/lib/tailorx";
 
 const PAGE_URL = `${TX.url}/privacy-policy`;
 const TITLE = "Privacy Policy – TailorX";
 const DESCRIPTION = "How the TailorX tailor shop app stores, uses and protects your shop's data, and how to ask for a copy or deletion.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: PAGE_URL },
-  openGraph: { type: "article", url: PAGE_URL, siteName: "TailorX", title: TITLE, description: DESCRIPTION, images: [{ url: "/tailorx/og.jpg", width: 1200, height: 630 }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/tailorx/og.jpg"] },
-};
+/** Meta title, description, social image and noindex come from Dashboard > SEO > "TailorX: privacy". */
+export async function generateMetadata(): Promise<Metadata> {
+  return tailorxMetadata("tailorxPrivacy");
+}
 
 const C = TX.colors;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -38,12 +36,11 @@ export default function TailorXPrivacyPage() {
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: TITLE,
-          description: DESCRIPTION,
-          url: PAGE_URL,
-          dateModified: "2026-12-01",
-          isPartOf: { "@type": "WebSite", name: "TailorX", url: TX.url },
+          "@graph": [
+            { "@type": "WebPage", "@id": `${PAGE_URL}#webpage`, name: TITLE, description: DESCRIPTION, url: PAGE_URL, dateModified: "2026-12-03", isPartOf: { "@id": `${TX.url}/#website` }, about: { "@id": `${TX.url}/#app` }, publisher: { "@id": TX_ORG_ID } },
+            txOrganization(),
+            txBreadcrumb([["Privacy policy", PAGE_URL]]),
+          ],
         }}
       />
       <section className="relative overflow-hidden" style={{ background: C.hero }}>

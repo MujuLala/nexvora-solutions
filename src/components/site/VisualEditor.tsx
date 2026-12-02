@@ -139,7 +139,8 @@ export function VisualEditor({ onClose }: { onClose: () => void }) {
         <label className="relative">
           <span className="sr-only">Page</span>
           <select value={path} onChange={(e) => go(e.target.value)} className="h-9 appearance-none rounded-full bg-graphite pl-4 pr-9 text-sm outline-none">
-            {SEO_PAGES.map((s) => (
+            {/* TailorX pages live on their own domain and are not text-editable here */}
+            {SEO_PAGES.filter((s) => !s.brand).map((s) => (
               <option key={s.key} value={s.path}>
                 {s.label}
               </option>

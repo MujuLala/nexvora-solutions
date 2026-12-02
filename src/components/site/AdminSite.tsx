@@ -238,8 +238,13 @@ export function SeoTab() {
   const setPage_ = (patch: Partial<typeof p>) => setCfg({ ...cfg, seo: { ...cfg.seo, pages: { ...cfg.seo.pages, [page]: { ...p, ...patch } } } });
   const setSeo = (patch: Partial<SiteConfig["seo"]>) => setCfg({ ...cfg, seo: { ...cfg.seo, ...patch } });
   const path = SEO_PAGES.find((x) => x.key === page)!.path;
-  const shownTitle = p.title.toLowerCase().includes("nexvora") ? p.title : cfg.seo.titleTemplate.replace("%s", p.title);
-  const image = p.ogImage || cfg.seo.defaultOgImage;
+  // TailorX pages live on their own domain and use their title exactly as typed (no Nexvora template)
+  const tailorx = SEO_PAGES.find((x) => x.key === page)!.brand === "tailorx";
+  const shownHost = tailorx ? path.replace(/^https?:\/\//, "").replace(/\/$/, "") : `nexvorasolutions.tech${path === "/" ? "" : path}`;
+  const shownTitle = tailorx || p.title.toLowerCase().includes("nexvora") ? p.title : cfg.seo.titleTemplate.replace("%s", p.title);
+  const apps = cfg.apps;
+  const setApps = (patch: Partial<SiteConfig["apps"]>) => setCfg({ ...cfg, apps: { ...apps, ...patch } });
+  const image = p.ogImage || (tailorx ? "/tailorx/og.jpg" : cfg.seo.defaultOgImage);
   let schemaState: ReactNode = <span className="text-xs text-muted-foreground">Empty (optional)</span>;
   if (cfg.seo.customSchema.trim()) {
     try {
@@ -260,6 +265,21 @@ export function SeoTab() {
         ))}
       </div>
 
+      {tailorx ? (
+        <Section title="TailorX app links" hint="Where every “Get the app” button on the TailorX pages goes, and the download link in Google's app data. Leave empty to open WhatsApp instead.">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div>
+              <Label>Google Play link</Label>
+              <input className={inp} value={apps.tailorxPlayStore} placeholder="https://play.google.com/store/apps/details?id=…" onChange={(e) => setApps({ tailorxPlayStore: e.target.value.trim() })} />
+            </div>
+            <div>
+              <Label>App Store link (optional)</Label>
+              <input className={inp} value={apps.tailorxAppStore} placeholder="https://apps.apple.com/…" onChange={(e) => setApps({ tailorxAppStore: e.target.value.trim() })} />
+            </div>
+          </div>
+        </Section>
+      ) : null}
+
       <Section title={`${SEO_PAGES.find((x) => x.key === page)!.label}: meta tags`} hint="What Google shows in results and what appears when the page is shared on WhatsApp, Facebook, LinkedIn or X.">
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-4">
@@ -278,7 +298,7 @@ export function SeoTab() {
             <div>
               <Label>Google preview</Label>
               <div className="rounded-2xl bg-ink p-4">
-                <p className="truncate text-xs text-muted-foreground">nexvorasolutions.tech{path === "/" ? "" : path}</p>
+                <p className="truncate text-xs text-muted-foreground">{shownHost}</p>
                 <p className="mt-1 text-lg leading-snug text-[#8ab4f8]">{shownTitle || "Title"}</p>
                 <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{p.description || "Description"}</p>
               </div>
@@ -295,7 +315,7 @@ export function SeoTab() {
                   )}
                 </div>
                 <div className="p-3">
-                  <p className="text-[0.7rem] uppercase tracking-wide text-muted-foreground">nexvorasolutions.tech</p>
+                  <p className="text-[0.7rem] uppercase tracking-wide text-muted-foreground">{tailorx ? "tailorx.nexvorasolutions.tech" : "nexvorasolutions.tech"}</p>
                   <p className="truncate font-medium">{shownTitle}</p>
                   <p className="line-clamp-2 text-sm text-muted-foreground">{p.description}</p>
                 </div>

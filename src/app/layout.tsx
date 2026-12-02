@@ -64,7 +64,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en" className={`bg-background ${bricolage.variable}`}>
       <head>
-        <JsonLd data={[siteSchema(cfg), ...customSchema(cfg)]} />
+        {/* the agency's own schema; TailorX pages carry the app's schema instead */}
+        {productHost ? null : <JsonLd data={[siteSchema(cfg), ...customSchema(cfg)]} />}
       </head>
       <body>
         <ContentProvider config={cfg}>

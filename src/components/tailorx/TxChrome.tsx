@@ -15,7 +15,8 @@ export function TxLogo({ light = false, small = false }: { light?: boolean; smal
 }
 
 /** White bar: logo, Support and one button. No menu, on purpose. */
-export function TxHeader() {
+/** downloadUrl: the Google Play link set in the dashboard (falls back to WhatsApp) */
+export function TxHeader({ downloadUrl }: { downloadUrl?: string }) {
   return (
     <header className="sticky top-0 z-50 bg-white/90 shadow-[0_10px_30px_-24px_rgb(17_51_43/0.5)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[4.5rem] sm:px-6">
@@ -25,7 +26,7 @@ export function TxHeader() {
           <LifeBuoy className="size-4" style={{ color: TX.colors.primary }} /> Support
         </Link>
         <a
-          href={txDownloadUrl()}
+          href={txDownloadUrl(downloadUrl)}
           target="_blank"
           rel="noopener noreferrer"
           className="group inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 sm:h-11 sm:px-5"

@@ -10,26 +10,26 @@ import { PdfStudio } from "@/components/tailorx/PdfStudio";
 import { TxPricing } from "@/components/tailorx/TxPricing";
 import { AppScene, AtelierScene, LanguageScene, SecureScene } from "@/components/tailorx/Scenes";
 import { SpotClients, SpotHisaab, SpotMeasure, SpotOrders, SpotPanel, SpotPdf } from "@/components/tailorx/Spots";
-import { SITE } from "@/lib/site";
-import { TX, txDownloadUrl } from "@/lib/tailorx";
+import { TX, TX_ORG_ID, txDownloadUrl, txOrganization } from "@/lib/tailorx";
+import { tailorxMetadata } from "@/lib/server/seo";
+import { getSiteConfig } from "@/lib/server/store";
 
-const TITLE = "TailorX – Tailor Shop Management App | Measurements, Orders & Invoices";
+/** for the structured data (the meta description itself is edited in Dashboard > SEO) */
 const DESCRIPTION =
-  "TailorX is the complete app for your tailor shop: save client measurements, take orders with several suits, share PDF job sheets and invoices on WhatsApp, and keep staff hisaab. In English, Urdu, Hindi, Arabic and more.";
+  "TailorX is the complete app for tailor shops and boutiques: save client measurements with drawings, take orders with several suits, share PDF job sheets and invoices on WhatsApp, and keep employee hisaab. In English, Urdu, Hindi, Arabic, Bengali and Turkish.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  keywords: ["tailor app", "tailor shop management", "tailor measurement app", "darzi app", "tailoring software Pakistan", "TailorX"],
-  alternates: { canonical: TX.url },
-  openGraph: { type: "website", url: TX.url, siteName: "TailorX", title: TITLE, description: DESCRIPTION, images: [{ url: "/tailorx/og.jpg", width: 1200, height: 630, alt: "TailorX app" }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/tailorx/og.jpg"] },
-};
+/** Meta title, description, social image and noindex come from Dashboard > SEO > "TailorX: landing". */
+export async function generateMetadata(): Promise<Metadata> {
+  return tailorxMetadata("tailorx", {
+    keywords: ["tailor app", "tailor shop app", "tailor shop management app", "tailor measurement app", "darzi app", "silai app", "tailoring software Pakistan", "boutique management app", "stitching order app", "TailorX"],
+    category: "business",
+  });
+}
 
 const C = TX.colors;
 const HERO = C.hero;
 
-const GARMENTS = ["Shalwar Kameez", "Women's Suit", "Kurta", "Sherwani", "Waistcoat", "Coat / Blazer", "Pants", "Kids", "Custom"];
+const GARMENTS = ["Shalwar Kameez", "Women's Suit", "Kurta", "Sherwani", "Waistcoat", "Coat / Blazer", "Pants", "Custom dress"];
 
 const STEPS = [
   { src: "/tailorx/screen-clients.webp", title: "Add the client", text: "Name, mobile number and family members. Find anyone again in seconds." },
@@ -53,25 +53,29 @@ const PLANS = [
     price: "300",
     note: "For a growing tailor shop",
     popular: true,
-    items: ["300 clients", "500 orders", "6 employees", "Job sheet & invoice PDFs", "Digital invoice", "Reference pictures", "Staff hisaab & reports"],
+    items: ["300 clients", "500 orders", "6 employees", "Job sheet & invoice PDFs", "Digital invoice", "Reference pictures", "Employee hisaab & reports"],
     cta: "Choose Standard",
   },
   {
     name: "Premium",
     price: "700",
     note: "Unlimited, with full analysis",
-    items: ["Unlimited clients & orders", "Unlimited employees", "Everything in Standard", "Staff PDF, profile & ID card", "Data analysis dashboard", "Priority support"],
+    items: ["Unlimited clients & orders", "Unlimited employees", "Everything in Standard", "Employee PDF, profile & ID card", "Data analysis dashboard", "Priority support"],
     cta: "Choose Premium",
   },
 ];
 
 const FAQS = [
+  ["What is TailorX?", "TailorX is a tailor shop management app for Android, made in Pakistan. It keeps your clients, their measurements, stitching orders, payments, PDF invoices and employee hisaab in one place on your phone."],
+  ["Can I save measurements for shalwar kameez and women's suits?", "Yes. Ready forms with the names tailors use: shalwar kameez, women's suit, kurta, sherwani, waistcoat, coat and pants, each with a drawing that shows where every size is taken. Shirt and shalwar sizes are kept separately, and you can add your own fields and notes."],
+  ["Does TailorX work in Urdu?", "Yes. The whole app works in Urdu, English, Hindi, Arabic, Bengali and Turkish, and you can switch the language in one tap."],
   ["Do I need a computer?", "No. TailorX runs on your Android phone. Everything, from measurements to invoices, is done in the app."],
   ["Will I lose my data if I change my phone?", "No. Clients, orders and payments of an online shop are saved on our server, so you can log in on another phone and continue."],
   ["Can I send measurements and bills on WhatsApp?", "Yes. Every measurement, suit, job sheet and invoice opens as a PDF that you can share on WhatsApp, email or print."],
   ["Can I change how my invoices look?", "Yes. Choose one of 10 templates and 12 colour sets or your own colour codes, add your shop logo, a footer note and your invoice terms."],
   ["Is there a free plan?", "Yes. The Free plan has 30 clients, 30 orders and 2 employees and does not expire. Upgrade when your shop grows."],
   ["Is my data safe?", "Yes. Connections are encrypted, data is stored encrypted on Microsoft Azure, passwords are hashed and each shop can only see its own data."],
+  ["How do I delete my account?", "In the app open Settings, then Delete my account. You can also do it on tailorx.nexvorasolutions.tech/delete-account. Your clients, orders and payments are erased from our server at once."],
 ] as const;
 
 /* ───────── building blocks ───────── */
@@ -130,20 +134,47 @@ const Green = ({ children }: { children: ReactNode }) => <span style={{ color: C
 
 /* ───────── page ───────── */
 
-export default function TailorXPage() {
-  const download = txDownloadUrl();
+export default async function TailorXPage() {
+  const cfg = await getSiteConfig();
+  const download = txDownloadUrl(cfg.apps.tailorxPlayStore); // Dashboard > SEO > TailorX: landing > App links
+  const stores = [cfg.apps.tailorxPlayStore, cfg.apps.tailorxAppStore].filter(Boolean);
+  // One graph: the app, its maker, the site and the page, so Google can show an app result with prices and FAQs.
+  // No ratings are added: they must come from real reviews (Google Play shows those itself).
   const schema = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: TX.fullName,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Android",
-    description: DESCRIPTION,
-    url: TX.url,
-    image: `${SITE.url}/tailorx/og.jpg`,
-    inLanguage: ["en", "ur", "hi", "ar", "bn", "tr"],
-    offers: PLANS.map((p) => ({ "@type": "Offer", name: p.name, price: p.price, priceCurrency: "PKR" })),
-    publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    "@graph": [
+      {
+        "@type": ["SoftwareApplication", "MobileApplication"],
+        "@id": `${TX.url}/#app`,
+        name: TX.name,
+        alternateName: [TX.fullName, "TailorX Tailor Shop App"],
+        applicationCategory: "BusinessApplication",
+        applicationSubCategory: "Tailor shop management",
+        operatingSystem: "Android",
+        description: DESCRIPTION,
+        url: `${TX.url}/`,
+        image: `${TX.url}/tailorx/og.jpg`,
+        screenshot: ["dashboard", "clients", "measure", "invoice", "staff"].map((s) => `${TX.url}/tailorx/screen-${s}.webp`),
+        inLanguage: ["en", "ur", "hi", "ar", "bn", "tr"],
+        isAccessibleForFree: true,
+        featureList: [
+          "Client and family member records",
+          "Measurements for shalwar kameez, women's suits, kurta, sherwani, waistcoat, coat and pants, with drawings",
+          "Stitching orders with several suits, styles and delivery dates",
+          "PDF job sheets for the tailor and invoices for the client, shared on WhatsApp",
+          "Digital invoices for walk-in customers",
+          "Employee daily work, advances and weekly hisaab",
+          "Six languages: English, Urdu, Hindi, Arabic, Bengali and Turkish",
+        ],
+        offers: PLANS.map((p) => ({ "@type": "Offer", name: `${p.name} package`, price: p.price, priceCurrency: "PKR", url: download })),
+        ...(stores.length ? { downloadUrl: stores[0], installUrl: stores[0], sameAs: stores } : {}),
+        publisher: { "@id": TX_ORG_ID },
+        author: { "@id": TX_ORG_ID },
+      },
+      txOrganization(),
+      { "@type": "WebSite", "@id": `${TX.url}/#website`, name: "TailorX", url: `${TX.url}/`, publisher: { "@id": TX_ORG_ID }, inLanguage: "en" },
+      { "@type": "WebPage", "@id": `${TX.url}/#webpage`, url: `${TX.url}/`, name: cfg.seo.pages["tailorx"]?.title, description: cfg.seo.pages["tailorx"]?.description, isPartOf: { "@id": `${TX.url}/#website` }, about: { "@id": `${TX.url}/#app` }, primaryImageOfPage: `${TX.url}/tailorx/og.jpg` },
+    ],
   };
   const faqSchema = {
     "@context": "https://schema.org",
@@ -165,6 +196,9 @@ export default function TailorXPage() {
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-32 pt-12 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-16">
           <div className="text-white">
+            <p data-hero-fade className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
+              Tailor shop management app · Pakistan
+            </p>
             <h1 data-lines="hero" className="text-[2.7rem] font-extrabold leading-[1.06] tracking-tight sm:text-6xl lg:text-[3.35rem]">
               <Line>Your tailor shop,</Line>
               <Line>
@@ -172,7 +206,7 @@ export default function TailorXPage() {
               </Line>
             </h1>
             <p data-hero-fade className="mt-7 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
-              Clients, measurements, orders, invoices and staff hisaab in one simple app. No more lost registers, no more guessing who paid.
+              The tailor shop app for clients, measurements, stitching orders, PDF invoices and employee hisaab, in Urdu or English. No more lost registers, no more guessing who paid.
             </p>
             <div data-hero-fade className="mt-9 flex flex-wrap gap-3">
               <Cta href={download}>
@@ -292,7 +326,7 @@ export default function TailorXPage() {
                 {[
                   ["Every measurement, saved forever", "For the client and each family member"],
                   ["Every order, on every phone", "Synced to the cloud, safe if a phone is lost"],
-                  ["Every rupee, accounted for", "Advance, balance and staff hisaab worked out"],
+                  ["Every rupee, accounted for", "Advance, balance and employee hisaab worked out"],
                 ].map(([t, s]) => (
                   <li key={t} className="flex items-start gap-4">
                     <span className="flex size-11 shrink-0 items-center justify-center rounded-xl" style={{ background: "rgb(255 255 255 / 0.12)", color: C.mint }}>
@@ -349,7 +383,7 @@ export default function TailorXPage() {
             <Feature spot={<SpotClients />} title="Clients & their families" text="One profile per client with every family member, each with their own sizes and order history." />
             <Feature spot={<SpotOrders />} title="One order, many suits" text="Each suit with its own person, garment, styles, stitching instructions and delivery date." />
             <Feature spot={<SpotPdf />} title="PDFs on WhatsApp" text="Job sheets with a structure drawing for the karigar, invoices with your logo for the client." />
-            <Feature spot={<SpotHisaab />} title="Staff hisaab, done" text="Daily work, dehari and expenses for every employee. Saturday's payment is worked out for you." />
+            <Feature spot={<SpotHisaab />} title="Employee hisaab, done" text="Daily work, dehari and expenses for every employee. Saturday's payment is worked out for you." />
           </div>
         </div>
       </section>
@@ -436,7 +470,7 @@ export default function TailorXPage() {
       <section className="px-4 py-14 sm:px-6 md:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 rounded-[2rem] bg-white p-7 sm:p-12 lg:grid-cols-2">
           <div>
-            <Head lines={["Speak to your staff", <Green key="g">in their language.</Green>]} sub="Switch the whole app in one tap. Your currency follows your country automatically." />
+            <Head lines={["Speak to your team", <Green key="g">in their language.</Green>]} sub="Switch the whole app in one tap. Your currency follows your country automatically." />
             <div className="mt-7 flex flex-wrap gap-2" data-stagger>
               {[
                 ["English", "en"],
