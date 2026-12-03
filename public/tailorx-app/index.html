@@ -31,6 +31,15 @@
         flex: 1;
       }
     </style>
+    <style id="tailorx-scrollbars">
+      /* With a mouse (computers), show a thin scrollbar on every scrolling area: the app hides them for phones. */
+      @media (pointer: fine) {
+        * { scrollbar-width: thin !important; scrollbar-color: rgba(128, 128, 128, 0.5) transparent; }
+        ::-webkit-scrollbar { display: block !important; width: 10px; height: 10px; }
+        ::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.5); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+        ::-webkit-scrollbar-track { background: transparent; }
+      }
+    </style>
   <link rel="icon" href="/favicon.ico"/></head>
 
   <body>
@@ -38,6 +47,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/_expo/static/js/web/__common-a198f0e68340865d1b66a63f670a8758.js" defer></script><script src="/_expo/static/js/web/entry-397505238ec65fb7cebf58e9a6ceaa7f.js" defer></script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-9f1a7b6acd20011e290bc79f0164ae37.js" defer></script><script src="/_expo/static/js/web/__common-5164e99f30e83be3731ba027bb18a8e5.js" defer></script><script src="/_expo/static/js/web/entry-20c3862ae8a637ddad1f33db05341552.js" defer></script>
 </body>
 </html>
