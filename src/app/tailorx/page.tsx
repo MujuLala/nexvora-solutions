@@ -183,7 +183,7 @@ export default async function TailorXPage() {
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-32 pt-12 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-16">
           <div className="text-white">
-            <p data-hero-fade className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
+            <p data-hero-fade className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
               Tailor shop management app · Pakistan
             </p>
             <h1 data-lines="hero" className="text-[2.7rem] font-extrabold leading-[1.06] tracking-tight sm:text-6xl lg:text-[3.35rem]">
@@ -494,7 +494,7 @@ export default async function TailorXPage() {
         <div className="relative mx-auto max-w-6xl">
           <Head center light lines={["Start free.", <Mint key="m">Grow when you are ready.</Mint>]} sub="Prices in Pakistani rupees. Pay for 3 or 12 months and save up to 20%." />
           <div className="mt-10">
-            <TxPricing href={download} plans={plans} />
+            <TxPricing href={TX.plansUrl} plans={plans} />
           </div>
         </div>
       </section>
