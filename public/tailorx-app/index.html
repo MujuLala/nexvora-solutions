@@ -31,6 +31,13 @@
         flex: 1;
       }
     </style>
+    <style id="tailorx-desktop">
+      /* On a computer the app sits in a 480px column (DesktopFrame). Popups (react-native-web Modal) open on <body>,
+         outside that column, so they are kept to the same column here. Matches COLUMN / WIDE in DesktopFrame.tsx. */
+      @media (min-width: 760px) {
+        [aria-modal="true"] { left: calc(50% - 240px) !important; right: calc(50% - 240px) !important; }
+      }
+    </style>
   <link rel="icon" href="/favicon.ico"/></head>
 
   <body>
