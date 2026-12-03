@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ArrowUpRight, Check } from "lucide-react";
+import type { TxPlan as Plan } from "@/lib/tailorxPlans";
 
-/* Packages as in the app (tailor-management: src/constants/plans.ts): monthly PKR price, 10% off for 3 months,
- * 20% off for 12 months. The big number is the price per month for the chosen period. */
+/* Packages come from the app (src/lib/tailorxPlans.ts reads them from the TailorX API): monthly PKR price, 10% off
+ * for 3 months, 20% off for 12 months. The big number is the price per month for the chosen period. */
 
 const DURATIONS = [
   { months: 1, label: "1 month", off: 0 },
@@ -13,26 +14,6 @@ const DURATIONS = [
   { months: 12, label: "12 months", off: 0.2 },
 ] as const;
 
-type Plan = { name: string; monthly: number; note: string; items: string[]; popular?: boolean; icon: "spool" | "machine" | "crown" };
-
-const PLANS: Plan[] = [
-  { name: "Free", monthly: 0, note: "Start small, try the app", icon: "spool", items: ["30 clients", "30 orders", "2 employees", "Customer invoice PDF"] },
-  {
-    name: "Standard",
-    monthly: 300,
-    note: "For a growing tailor shop",
-    popular: true,
-    icon: "machine",
-    items: ["300 clients", "500 orders", "6 employees", "Job sheet & invoice PDFs", "Digital invoice", "Reference pictures", "Staff hisaab & reports"],
-  },
-  {
-    name: "Premium",
-    monthly: 700,
-    note: "Unlimited, with full analysis",
-    icon: "crown",
-    items: ["Unlimited clients & orders", "Unlimited employees", "Everything in Standard", "Staff PDF, profile & ID card", "Data analysis dashboard", "Priority support"],
-  },
-];
 
 const fmt = (n: number) => n.toLocaleString("en-PK");
 
@@ -73,16 +54,16 @@ function PlanIcon({ kind, dark }: { kind: Plan["icon"]; dark: boolean }) {
   );
 }
 
-export function TxPricing({ href }: { href: string }) {
+export function TxPricing({ href, plans }: { href: string; plans: Plan[] }) {
   const [d, setD] = useState<(typeof DURATIONS)[number]>(DURATIONS[0]);
   const nums = useRef<(HTMLSpanElement | null)[]>([]);
-  const prev = useRef<number[]>(PLANS.map((p) => p.monthly));
+  const prev = useRef<number[]>(plans.map((p) => p.monthly));
   const pill = useRef<HTMLSpanElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // price count animation
   useEffect(() => {
-    PLANS.forEach((p, i) => {
+    plans.forEach((p, i) => {
       const el = nums.current[i];
       if (!el) return;
       const to = Math.round(p.monthly * (1 - d.off));
@@ -90,7 +71,7 @@ export function TxPricing({ href }: { href: string }) {
       gsap.to(o, { n: to, duration: 0.8, ease: "power3.out", onUpdate: () => (el.textContent = fmt(Math.round(o.n))) });
       prev.current[i] = to;
     });
-  }, [d]);
+  }, [d, plans]);
 
   // sliding pill behind the chosen period
   useEffect(() => {
@@ -127,7 +108,7 @@ export function TxPricing({ href }: { href: string }) {
       </div>
 
       <div className="mt-12 grid gap-5 md:grid-cols-3 md:items-stretch" data-stagger>
-        {PLANS.map((p, i) => {
+        {plans.map((p, i) => {
           const light = !!p.popular;
           const total = Math.round(p.monthly * d.months * (1 - d.off));
           return (

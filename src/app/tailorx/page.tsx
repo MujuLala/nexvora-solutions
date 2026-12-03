@@ -8,6 +8,7 @@ import { TxIntro } from "@/components/tailorx/TxIntro";
 import { TxMotion } from "@/components/tailorx/TxMotion";
 import { PdfStudio } from "@/components/tailorx/PdfStudio";
 import { TxPricing } from "@/components/tailorx/TxPricing";
+import { getTailorxPlans } from "@/lib/tailorxPlans";
 import { AppScene, AtelierScene, LanguageScene, SecureScene } from "@/components/tailorx/Scenes";
 import { SpotClients, SpotHisaab, SpotMeasure, SpotOrders, SpotPanel, SpotPdf } from "@/components/tailorx/Spots";
 import { TX, TX_ORG_ID, txDownloadUrl, txOrganization } from "@/lib/tailorx";
@@ -46,24 +47,7 @@ const SECURITY = [
   { icon: Trash2, title: "Your data, your call", text: "Ask for a copy or deletion of your data, any time." },
 ];
 
-const PLANS = [
-  { name: "Free", price: "0", note: "Start small, try the app", items: ["30 clients", "30 orders", "2 employees", "Customer invoice PDF"], cta: "Start free" },
-  {
-    name: "Standard",
-    price: "300",
-    note: "For a growing tailor shop",
-    popular: true,
-    items: ["300 clients", "500 orders", "6 employees", "Job sheet & invoice PDFs", "Digital invoice", "Reference pictures", "Employee hisaab & reports"],
-    cta: "Choose Standard",
-  },
-  {
-    name: "Premium",
-    price: "700",
-    note: "Unlimited, with full analysis",
-    items: ["Unlimited clients & orders", "Unlimited employees", "Everything in Standard", "Employee PDF, profile & ID card", "Data analysis dashboard", "Priority support"],
-    cta: "Choose Premium",
-  },
-];
+// packages and prices: the same as in the app, from the TailorX API (see src/lib/tailorxPlans.ts)
 
 const FAQS = [
   ["What is TailorX?", "TailorX is a tailor shop management app for Android, made in Pakistan. It keeps your clients, their measurements, stitching orders, payments, PDF invoices and employee hisaab in one place on your phone."],
@@ -135,7 +119,10 @@ const Green = ({ children }: { children: ReactNode }) => <span style={{ color: C
 /* ───────── page ───────── */
 
 export default async function TailorXPage() {
-  const cfg = await getSiteConfig();
+  const [cfg, plans] = await Promise.all([getSiteConfig(), getTailorxPlans()]);
+  // the free plan's limits, as set in the app, in the FAQ and the closing line
+  const free = plans[0]!;
+  const faqs = FAQS.map(([q, a]) => (q === "Is there a free plan?" ? [q, `Yes. The Free plan has ${free.items[0]}, ${free.items[1]} and ${free.items[2]} and does not expire. Upgrade when your shop grows.`] : [q, a]));
   const download = txDownloadUrl(cfg.apps.tailorxPlayStore); // Dashboard > SEO > TailorX: landing > App links
   const stores = [cfg.apps.tailorxPlayStore, cfg.apps.tailorxAppStore].filter(Boolean);
   // One graph: the app, its maker, the site and the page, so Google can show an app result with prices and FAQs.
@@ -166,7 +153,7 @@ export default async function TailorXPage() {
           "Employee daily work, advances and weekly hisaab",
           "Six languages: English, Urdu, Hindi, Arabic, Bengali and Turkish",
         ],
-        offers: PLANS.map((p) => ({ "@type": "Offer", name: `${p.name} package`, price: p.price, priceCurrency: "PKR", url: download })),
+        offers: plans.map((p) => ({ "@type": "Offer", name: `${p.name} package`, price: String(p.monthly), priceCurrency: "PKR", url: download })),
         ...(stores.length ? { downloadUrl: stores[0], installUrl: stores[0], sameAs: stores } : {}),
         publisher: { "@id": TX_ORG_ID },
         author: { "@id": TX_ORG_ID },
@@ -179,7 +166,7 @@ export default async function TailorXPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
 
   return (
@@ -499,7 +486,7 @@ export default async function TailorXPage() {
         <div className="relative mx-auto max-w-6xl">
           <Head center light lines={["Start free.", <Mint key="m">Grow when you are ready.</Mint>]} sub="Prices in Pakistani rupees. Pay for 3 or 12 months and save up to 20%." />
           <div className="mt-10">
-            <TxPricing href={download} />
+            <TxPricing href={download} plans={plans} />
           </div>
         </div>
       </section>
@@ -526,7 +513,7 @@ export default async function TailorXPage() {
             </p>
           </div>
           <div className="space-y-3" data-stagger>
-            {FAQS.map(([q, a], i) => (
+            {faqs.map(([q, a], i) => (
               <details key={q} open={i === 0} className="group rounded-2xl bg-white px-6 py-5 transition-shadow open:shadow-[0_20px_50px_-30px_rgb(17_51_43/0.4)]">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
                   {q}
@@ -555,7 +542,7 @@ export default async function TailorXPage() {
               </Line>
             </h2>
             <p data-fade className="mt-5 max-w-md text-white/75">
-              Start on the free plan today. Your first 30 clients are on us.
+              Start on the free plan today.{/^[0-9]/.test(free.items[0]!) ? ` Your first ${free.items[0]} are on us.` : ""}
             </p>
             <div data-fade className="mt-8 flex flex-wrap gap-3">
               <Cta href={download} tone="white">
