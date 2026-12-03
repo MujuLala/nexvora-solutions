@@ -44,7 +44,6 @@ export default function TailorXPrivacyPage() {
         }}
       />
       <section className="relative overflow-hidden" style={{ background: C.hero }}>
-        <div aria-hidden className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "radial-gradient(#fff 1px, transparent 1px)", backgroundSize: "22px 22px" }} />
         <div className="relative mx-auto max-w-4xl px-4 py-14 text-white sm:px-6 md:py-20 lg:max-w-6xl">
           <Link href={TX.url} data-hero-fade className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white">
             <ArrowLeft className="size-4" /> Back to TailorX

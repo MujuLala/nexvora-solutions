@@ -25,6 +25,7 @@ const nextConfig = {
         { source: "/privacy-policy", has: tailorx, destination: "/tailorx/privacy-policy" },
         { source: "/privacy", has: tailorx, destination: "/tailorx/privacy-policy" },
         { source: "/support", has: tailorx, destination: "/tailorx/support" },
+        { source: "/download/TailorX.apk", has: tailorx, destination: "/tailorx/TailorX.apk" },
         { source: "/delete-account", has: tailorx, destination: `${api}/legal/delete-account` },
         { source: "/api/auth/otp/:step(send|verify)", has: tailorx, destination: `${api}/auth/otp/:step` },
         { source: "/api/account/delete", has: tailorx, destination: `${api}/account/delete` },
@@ -58,6 +59,8 @@ const nextConfig = {
       { source: "/tailorx-app/index.html", headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "X-Robots-Tag", value: "noindex" }] },
       { source: "/_expo/:path*", has: [{ type: "host", value: "app.tailorx.nexvorasolutions.tech" }], headers: longCache },
       { source: "/:path((?!_expo/|assets/).*)", has: [{ type: "host", value: "app.tailorx.nexvorasolutions.tech" }], headers: [{ key: "Cache-Control", value: "no-cache" }, { key: "X-Robots-Tag", value: "noindex" }] },
+      // the Android app: downloads as a file (not shown as text), and a new upload is picked up within an hour
+      { source: "/:dir(download|tailorx)/TailorX.apk", headers: [{ key: "Content-Type", value: "application/vnd.android.package-archive" }, { key: "Content-Disposition", value: 'attachment; filename="TailorX.apk"' }, { key: "Cache-Control", value: "public, max-age=3600" }] },
       { source: "/favicon.png", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
     ];
   },

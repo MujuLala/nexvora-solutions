@@ -21,7 +21,11 @@ const TAPE = "#F7D774";
 const v = (o: Record<string, string>) => o as CSSProperties;
 
 function Twinkle({ x, y, s = 0.5, c = MINT, dl = "0s" }: { x: number; y: number; s?: number; c?: string; dl?: string }) {
-  return <path className="tx-twinkle" style={v({ "--dl": dl })} transform={`translate(${x} ${y}) scale(${s})`} d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4 Z" fill={c} />;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path className="tx-twinkle" style={v({ "--dl": dl })} d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4 Z" fill={c} />
+    </g>
+  );
 }
 
 function Frame({ children, label }: { children: ReactNode; label: string }) {

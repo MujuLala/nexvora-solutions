@@ -118,7 +118,6 @@ export function TxPricing({ href, plans }: { href: string; plans: Plan[] }) {
               className={`relative flex flex-col overflow-hidden rounded-3xl p-7 sm:p-8 ${light ? "md:-my-5 md:py-12" : ""}`}
               style={light ? { background: "#fff", color: "#16130E" } : { background: "rgb(255 255 255 / 0.06)", color: "#fff" }}
             >
-              {light && <span aria-hidden className="absolute -right-16 -top-16 size-44 rounded-full" style={{ background: "#E3F1EC" }} />}
               <div className="relative flex items-start justify-between gap-4">
                 <PlanIcon kind={p.icon} dark={light} />
                 {light && (

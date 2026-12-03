@@ -177,14 +177,11 @@ export default async function TailorXPage() {
 
       {/* ───────── Hero ───────── */}
       <section className="relative overflow-hidden" style={{ background: HERO }}>
-        <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
-        <div aria-hidden data-depth="-40" className="absolute -right-48 -top-48 size-[40rem] rounded-full" style={{ background: "rgb(42 157 134 / 0.13)" }} />
-        <div aria-hidden data-depth="30" className="absolute -bottom-64 -left-40 size-[34rem] rounded-full" style={{ background: "rgb(111 216 192 / 0.06)" }} />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-32 pt-12 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-16">
           <div className="text-white">
             <p data-hero-fade className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
-              Tailor shop management app · Pakistan
+              Tailor shop management app
             </p>
             <h1 data-lines="hero" className="text-[2.7rem] font-extrabold leading-[1.06] tracking-tight sm:text-6xl lg:text-[3.35rem]">
               <Line>Your tailor shop,</Line>
@@ -315,7 +312,6 @@ export default async function TailorXPage() {
               </ul>
             </div>
             <div className="relative overflow-hidden rounded-3xl p-7 text-white sm:p-9" style={{ background: C.primary }} data-fade>
-              <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.07]" />
               <p className="relative text-lg font-bold">With TailorX</p>
               <ul className="relative mt-6 space-y-5">
                 {[
@@ -341,8 +337,6 @@ export default async function TailorXPage() {
 
       {/* ───────── Video ───────── */}
       <section id="video" className="relative scroll-mt-16 overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
-        <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
-        <div aria-hidden data-parallax="60" className="absolute -left-32 top-10 size-80 rounded-full" style={{ background: "rgb(42 157 134 / 0.12)" }} />
         <div className="relative mx-auto max-w-5xl">
           <Head center light lines={[<>See TailorX in <Mint>two minutes</Mint></>]} sub="Watch a shop add a client, save measurements, book an order and share the PDF, all inside the real app." />
           <div className="mt-12" data-fade>
@@ -410,7 +404,6 @@ export default async function TailorXPage() {
       <section className="overflow-hidden px-4 py-14 sm:px-6 md:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1fr_1.05fr]">
           <div className="relative mx-auto w-full max-w-md lg:order-2">
-            <div aria-hidden data-parallax="30" className="absolute inset-6 -rotate-3 rounded-[2.5rem]" style={{ background: C.primary }} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img data-parallax="-40" src="/tailorx/pdf-invoice.webp" alt="TailorX invoice PDF" width={820} height={1160} loading="lazy" className="absolute left-0 top-10 w-[58%] -rotate-6 rounded-xl shadow-2xl" />
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -448,7 +441,6 @@ export default async function TailorXPage() {
 
       {/* ───────── Security ───────── */}
       <section className="relative overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
-        <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
         <div className="relative mx-auto max-w-6xl">
           <Head center light lines={["Your shop's data is", <Mint key="m">locked and safe.</Mint>]} sub="Client details and measurements are your business. We protect them like a bank protects money." />
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_1.05fr_1fr] lg:gap-8">
@@ -482,7 +474,6 @@ export default async function TailorXPage() {
             </div>
           </div>
           <div className="relative mx-auto w-full overflow-hidden rounded-3xl px-6 py-8" style={{ background: HERO }} data-fade>
-            <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
             <LanguageScene className="relative mx-auto block h-auto w-full max-w-sm" />
           </div>
         </div>
@@ -490,7 +481,6 @@ export default async function TailorXPage() {
 
       {/* ───────── Pricing ───────── */}
       <section className="relative overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
-        <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.05]" />
         <div className="relative mx-auto max-w-6xl">
           <Head center light lines={["Start free.", <Mint key="m">Grow when you are ready.</Mint>]} sub="Prices in Pakistani rupees. Pay for 3 or 12 months and save up to 20%." />
           <div className="mt-10">
@@ -541,7 +531,6 @@ export default async function TailorXPage() {
       {/* ───────── CTA ───────── */}
       <section className="px-4 pb-14 sm:px-6 md:pb-20">
         <div className="relative mx-auto grid max-w-6xl items-center gap-6 overflow-hidden rounded-[2rem] px-7 py-12 text-white sm:px-12 sm:py-14 lg:grid-cols-[1.1fr_0.9fr]" style={{ background: C.primary }}>
-          <div aria-hidden className="tx-dots absolute inset-0 opacity-[0.08]" />
           <div className="relative">
             <h2 data-lines className="text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-5xl">
               <Line>Put the register away.</Line>

@@ -23,13 +23,10 @@ const v = (o: Record<string, string>) => o as CSSProperties;
 
 function Star({ x, y, s = 1, c = MINT, d = "2.2s", dl = "0s" }: { x: number; y: number; s?: number; c?: string; d?: string; dl?: string }) {
   return (
-    <path
-      className="tx-twinkle"
-      style={v({ "--d": d, "--dl": dl })}
-      transform={`translate(${x} ${y}) scale(${s})`}
-      d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4 Z"
-      fill={c}
-    />
+    // (the twinkle animation sets the path's transform, so the position sits on the <g> around it)
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path className="tx-twinkle" style={v({ "--d": d, "--dl": dl })} d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4 Z" fill={c} />
+    </g>
   );
 }
 

@@ -44,25 +44,25 @@
 
 .tx details > summary::-webkit-details-marker { display: none; }
 
-/* ── TailorX opening (TxIntro): logo turns in, a stitched ring is sewn around it, name + line rise, curtain lifts ── */
+/* ── TailorX opening (TxIntro): the TX mark is sewn on (outline drawn, green fill, stitches one by one, a beat), then the curtain lifts ── */
 .tx-intro {
-  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  animation: tx-intro-out 0.6s cubic-bezier(0.7, 0, 0.2, 1) 1.75s forwards;
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  animation: tx-intro-out 0.6s cubic-bezier(0.7, 0, 0.2, 1) 2.25s forwards;
 }
-.tx-intro-mark { position: relative; width: 160px; height: 160px; display: grid; place-items: center; }
-.tx-intro-ring { position: absolute; inset: 0; transform: rotate(-90deg); }
-.tx-intro-ring .tx-intro-sew { stroke-dashoffset: 100; animation: tx-intro-sew 1.05s ease-in-out 0.35s forwards; }
-.tx-intro-logo {
-  width: 104px; height: 104px; border-radius: 28px; box-shadow: 0 22px 44px -18px rgb(17 51 43 / 0.55);
-  opacity: 0; transform: scale(0.55) rotate(-18deg);
-  animation: tx-intro-logo 0.75s cubic-bezier(0.2, 1.4, 0.4, 1) 0.05s forwards;
+.tx-intro-mark { width: 150px; height: auto; overflow: visible; transform-origin: 50% 50%; animation: tx-intro-beat 0.45s ease-in-out 1.75s; }
+.tx-intro-line {
+  fill: none; stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: tx-intro-draw 0.85s cubic-bezier(0.6, 0, 0.3, 1) 0.05s forwards, tx-intro-fade 0.3s ease 1.1s forwards;
 }
-.tx-intro-name {
-  margin-top: 18px; font-size: 40px; font-weight: 800; letter-spacing: -0.03em;
-  opacity: 0; transform: translateY(14px); animation: tx-intro-rise 0.55s ease-out 0.7s forwards;
+.tx-intro-line-x { animation-delay: 0.3s, 1.1s; }
+.tx-intro-fill { opacity: 0; animation: tx-intro-show 0.4s ease-out 0.95s forwards; }
+.tx-intro-stitch {
+  opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.2);
+  animation: tx-intro-stitch 0.28s cubic-bezier(0.2, 1.6, 0.4, 1) forwards; animation-delay: calc(1.2s + var(--i) * 65ms);
 }
-.tx-intro-line { margin-top: 4px; font-size: 15px; opacity: 0; transform: translateY(10px); animation: tx-intro-rise 0.55s ease-out 0.9s forwards; }
-@keyframes tx-intro-logo { to { opacity: 1; transform: scale(1) rotate(0deg); } }
-@keyframes tx-intro-sew { to { stroke-dashoffset: 0; } }
-@keyframes tx-intro-rise { to { opacity: 1; transform: translateY(0); } }
+@keyframes tx-intro-draw { to { stroke-dashoffset: 0; } }
+@keyframes tx-intro-fade { to { opacity: 0; } }
+@keyframes tx-intro-show { to { opacity: 1; } }
+@keyframes tx-intro-stitch { to { opacity: 1; transform: scale(1); } }
+@keyframes tx-intro-beat { 50% { transform: scale(1.07); } }
 @keyframes tx-intro-out { to { transform: translateY(-100%); visibility: hidden; pointer-events: none; } }
