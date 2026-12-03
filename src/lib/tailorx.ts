@@ -10,8 +10,8 @@ export const TX = {
   /** Google Play / App Store links. While empty, the download buttons download the APK instead. */
   playStoreUrl: "",
   appStoreUrl: "",
-  /** the Android APK for direct install, served by this site (file: public/tailorx/TailorX.apk; replace it to update) */
-  apkUrl: "https://tailorx.nexvorasolutions.tech/download/TailorX.apk",
+  /** the Android APK for direct install, kept on Google Drive (shared: anyone with the link) */
+  apkUrl: "https://drive.google.com/file/d/19FcZf6hgSoc1UyYrkhTCRIJV_Zhl80dW/view?usp=sharing",
   /** the packages page of the TailorX web app (the price cards' buttons open it) */
   plansUrl: "https://app.tailorx.nexvorasolutions.tech/plans",
   whatsapp: `${SITE.whatsapp}?text=${encodeURIComponent("Hi, I want to use the TailorX app for my tailor shop.")}`,
