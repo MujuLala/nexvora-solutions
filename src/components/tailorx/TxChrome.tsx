@@ -4,7 +4,7 @@ import { TX, txDownloadUrl } from "@/lib/tailorx";
 
 export function TxLogo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
   return (
-    <Link href={TX.url} className="flex items-center gap-2.5" aria-label="TailorX home">
+    <Link href={TX.url} className="flex shrink-0 items-center gap-2.5" aria-label="TailorX home">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/tailorx/logo.webp" alt="" width={40} height={40} className={small ? "size-8 rounded-[9px]" : "size-10 rounded-[11px]"} />
       <span className={`${small ? "text-lg" : "text-xl"} font-bold tracking-tight`} style={{ color: light ? "#fff" : TX.colors.ink }}>
@@ -15,21 +15,22 @@ export function TxLogo({ light = false, small = false }: { light?: boolean; smal
 }
 
 /** White bar: logo, Support and one button. No menu, on purpose. */
-/** downloadUrl: the Google Play link set in the dashboard (falls back to WhatsApp) */
+/** downloadUrl: the Google Play link set in the dashboard (falls back to the Android APK) */
 export function TxHeader({ downloadUrl }: { downloadUrl?: string }) {
   return (
     <header className="sticky top-0 z-50 bg-white/90 shadow-[0_10px_30px_-24px_rgb(17_51_43/0.5)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[4.5rem] sm:px-6">
         <TxLogo />
         <div className="flex items-center gap-2 sm:gap-4">
-        <Link href={`${TX.url}/support`} className="inline-flex h-10 items-center gap-1.5 rounded-xl px-3 text-sm font-semibold transition-colors hover:bg-black/5" style={{ color: TX.colors.ink }}>
-          <LifeBuoy className="size-4" style={{ color: TX.colors.primary }} /> Support
+        {/* on phones only the icon, so the logo and the button keep one line */}
+        <Link href={`${TX.url}/support`} aria-label="Support" className="inline-flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold transition-colors hover:bg-black/5 sm:px-3" style={{ color: TX.colors.ink }}>
+          <LifeBuoy className="size-5 sm:size-4" style={{ color: TX.colors.primary }} /> <span className="hidden sm:inline">Support</span>
         </Link>
         <a
           href={txDownloadUrl(downloadUrl)}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 sm:h-11 sm:px-5"
+          className="group inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 sm:h-11 sm:px-5"
           style={{ background: TX.colors.primary }}
         >
           Get the app <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />

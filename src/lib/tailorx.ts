@@ -7,9 +7,11 @@ export const TX = {
   path: "/tailorx",
   /** the public address: links, canonical URLs and the Play Console all use this (nexvorasolutions.tech/tailorx redirects here) */
   url: "https://tailorx.nexvorasolutions.tech",
-  /** Google Play / App Store links. While empty, the download buttons open WhatsApp instead. */
+  /** Google Play / App Store links. While empty, the download buttons download the APK instead. */
   playStoreUrl: "",
   appStoreUrl: "",
+  /** the Android APK for direct install: the latest GitHub release of this repo (upload a new TailorX.apk to a new release to update it) */
+  apkUrl: "https://github.com/MujuLala/nexvora-solutions/releases/latest/download/TailorX.apk",
   whatsapp: `${SITE.whatsapp}?text=${encodeURIComponent("Hi, I want to use the TailorX app for my tailor shop.")}`,
   email: "hussainmujahid3@gmail.com",
   colors: {
@@ -28,8 +30,8 @@ export const TX = {
   privacyUpdated: "3 December 2026",
 } as const;
 
-/** Where "Get the app" points: the Google Play link from Dashboard > SEO when set, otherwise a WhatsApp chat. */
-export const txDownloadUrl = (playStore?: string) => playStore?.trim() || TX.playStoreUrl || TX.whatsapp;
+/** Where "Get the app" points: the Google Play link from Dashboard > SEO when set, otherwise the Android APK. */
+export const txDownloadUrl = (playStore?: string) => playStore?.trim() || TX.playStoreUrl || TX.apkUrl || TX.whatsapp;
 
 /* ── structured data (JSON-LD) shared by the TailorX pages ── */
 export const TX_ORG_ID = `${SITE.url}/#organization`;

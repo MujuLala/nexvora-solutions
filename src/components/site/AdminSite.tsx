@@ -266,7 +266,7 @@ export function SeoTab() {
       </div>
 
       {tailorx ? (
-        <Section title="TailorX app links" hint="Where every “Get the app” button on the TailorX pages goes, and the download link in Google's app data. Leave empty to open WhatsApp instead.">
+        <Section title="TailorX app links" hint="Where every “Get the app” button on the TailorX pages goes, and the download link in Google's app data. Leave empty to download the Android APK instead.">
           <div className="grid gap-4 lg:grid-cols-2">
             <div>
               <Label>Google Play link</Label>

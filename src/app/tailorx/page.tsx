@@ -203,6 +203,14 @@ export default async function TailorXPage() {
                 <Play className="size-4 fill-current" /> Watch the video
               </Cta>
             </div>
+            {download !== TX.apkUrl && (
+              <p data-hero-fade className="mt-4 text-sm text-white/60">
+                Android phone?{" "}
+                <a href={TX.apkUrl} className="font-semibold underline underline-offset-4" style={{ color: C.mint }}>
+                  Download the APK
+                </a>
+              </p>
+            )}
             <ul data-hero-fade className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/70">
               {["Free plan, no card", "Urdu & English", "PDFs on WhatsApp"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
