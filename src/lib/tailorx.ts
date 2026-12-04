@@ -14,6 +14,8 @@ export const TX = {
   apkUrl: "https://drive.google.com/file/d/19FcZf6hgSoc1UyYrkhTCRIJV_Zhl80dW/view?usp=sharing",
   /** the packages page of the TailorX web app (the price cards' buttons open it) */
   plansUrl: "https://app.tailorx.nexvorasolutions.tech/plans",
+  /** the web app (same account and data as the phone app) */
+  webAppUrl: "https://app.tailorx.nexvorasolutions.tech/login",
   whatsapp: `${SITE.whatsapp}?text=${encodeURIComponent("Hi, I want to use the TailorX app for my tailor shop.")}`,
   email: "hussainmujahid3@gmail.com",
   colors: {

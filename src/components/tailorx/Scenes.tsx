@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { TxClockHands } from "./TxClock";
 
 /*
  * Free-standing vector scenes in the app's illustration style (flat emerald / mint / sand / paper, like the
@@ -20,15 +21,6 @@ const GOLD = "#C9962B";
 const TAPE = "#F7D774";
 
 const v = (o: Record<string, string>) => o as CSSProperties;
-
-function Star({ x, y, s = 1, c = MINT, d = "2.2s", dl = "0s" }: { x: number; y: number; s?: number; c?: string; d?: string; dl?: string }) {
-  return (
-    // (the twinkle animation sets the path's transform, so the position sits on the <g> around it)
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path className="tx-twinkle" style={v({ "--d": d, "--dl": dl })} d="M0 -10 L2.4 -2.4 L10 0 L2.4 2.4 L0 10 L-2.4 2.4 L-10 0 L-2.4 -2.4 Z" fill={c} />
-    </g>
-  );
-}
 
 function Btn({ x, y, r = 7, c = PAPER, hole = DEEP }: { x: number; y: number; r?: number; c?: string; hole?: string }) {
   const o = r * 0.32;
@@ -65,12 +57,6 @@ export function AtelierScene({ className = "" }: { className?: string }) {
   ];
   return (
     <svg viewBox="0 0 520 460" className={className} role="img" aria-label="Illustration of a tailor's atelier: clothes rail, dress form with a kameez and a sewing machine on a table">
-      {/* backdrop */}
-      <circle cx="270" cy="236" r="212" fill={EM} opacity="0.12" />
-      <circle cx="270" cy="236" r="160" fill={EM} opacity="0.1" />
-      <Anim cls="tx-spin" origin="270px 236px" vars={{ "--d": "80s" }}>
-        <circle cx="270" cy="236" r="188" fill="none" stroke={MINT} strokeWidth="1.6" strokeDasharray="2 11" strokeLinecap="round" opacity="0.45" />
-      </Anim>
       <ellipse cx="270" cy="424" rx="232" ry="13" fill="#000" opacity="0.2" />
 
       {/* pendant lamp + light */}
@@ -80,6 +66,17 @@ export function AtelierScene({ className = "" }: { className?: string }) {
       <path d="M272 62 L280 42 L304 42 L312 62 Z" fill={SAND} />
       <rect x="270" y="60" width="44" height="4" rx="2" fill={PAPER} />
       <circle cx="292" cy="66" r="4.5" fill="#FFF6D8" />
+      </g>
+
+      {/* wall clock: shows the visitor's own time */}
+      <g data-pop>
+      <circle cx="452" cy="76" r="22" fill={DEEP} />
+      <circle cx="452" cy="76" r="18" fill={PAPER} />
+      {[0, 90, 180, 270].map((a) => (
+        <rect key={a} x="451" y="60.5" width="2" height="4" rx="1" fill={P} transform={`rotate(${a} 452 76)`} />
+      ))}
+      <TxClockHands cx={452} cy={76} ink={INK} accent="#C0453D" />
+      <circle cx="452" cy="76" r="2" fill={INK} />
       </g>
 
       {/* clothes rail */}
@@ -239,21 +236,6 @@ export function AtelierScene({ className = "" }: { className?: string }) {
 
       </g>
 
-      {/* floating buttons + sparkles */}
-      <g data-pop>
-      <Anim cls="tx-float" vars={{ "--d": "3.6s" }}>
-        <Btn x={234} y={150} r={9} c={GOLD} hole={DEEP} />
-      </Anim>
-      <Anim cls="tx-float" vars={{ "--d": "4.2s", "--dl": "-2s" }}>
-        <Btn x={352} y={96} r={7} c={MINT} hole={DEEP} />
-      </Anim>
-      <Anim cls="tx-float" vars={{ "--d": "3.9s", "--dl": "-1s" }}>
-        <Btn x={238} y={300} r={6} c={PAPER} hole={DEEP} />
-      </Anim>
-      <Star x={214} y={70} s={1.1} c={MINT} />
-      <Star x={470} y={70} s={0.9} c={TAPE} d="2.6s" dl="-1s" />
-      <Star x={512} y={260} s={0.7} c={MINT} d="2.4s" dl="-1.6s" />
-      </g>
     </svg>
   );
 }
@@ -262,8 +244,6 @@ export function AtelierScene({ className = "" }: { className?: string }) {
 export function SecureScene({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 400 380" className={className} role="img" aria-label="Illustration of a safe with a shield, protecting the shop's clients, measurements, orders and payments">
-      <circle cx="200" cy="186" r="176" fill={EM} opacity="0.1" />
-      <circle cx="200" cy="186" r="124" fill={EM} opacity="0.12" />
       <ellipse cx="200" cy="356" rx="130" ry="10" fill="#000" opacity="0.25" />
 
       {/* orbit with the shop's records */}
@@ -325,9 +305,6 @@ export function SecureScene({ className = "" }: { className?: string }) {
         <circle cx="280" cy="122" r="20" fill={MINT} />
         <path d="M270 122 L277 129 L290 115" stroke={HERO} strokeWidth="3.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </g>
-      <Star x={92} y={66} s={0.8} c={TAPE} />
-      <Star x={326} y={316} s={0.7} c={MINT} d="2.6s" dl="-1s" />
-      <Star x={338} y={58} s={0.6} c={PAPER} d="2s" dl="-0.4s" />
     </svg>
   );
 }
@@ -344,11 +321,6 @@ export function LanguageScene({ className = "" }: { className?: string }) {
   ];
   return (
     <svg viewBox="0 0 360 320" className={className} role="img" aria-label="Illustration of the app in English, Urdu, Hindi, Arabic, Bangla and Turkish">
-      <circle cx="180" cy="160" r="150" fill={EM} opacity="0.12" />
-      <circle cx="180" cy="160" r="104" fill={EM} opacity="0.12" />
-      <Anim cls="tx-spin" origin="180px 160px" vars={{ "--d": "60s" }}>
-        <circle cx="180" cy="160" r="128" fill="none" stroke={MINT} strokeWidth="1.6" strokeDasharray="2 10" strokeLinecap="round" opacity="0.45" />
-      </Anim>
       <ellipse cx="180" cy="304" rx="70" ry="7" fill="#000" opacity="0.25" />
 
       {/* phone */}
@@ -397,8 +369,6 @@ export function LanguageScene({ className = "" }: { className?: string }) {
           </text>
         </Anim>
       ))}
-      <Star x={180} y={26} s={0.8} c={TAPE} />
-      <Star x={334} y={110} s={0.6} c={MINT} d="2.6s" dl="-1s" />
     </svg>
   );
 }
@@ -407,10 +377,6 @@ export function LanguageScene({ className = "" }: { className?: string }) {
 export function AppScene({ className = "" }: { className?: string }) {
   return (
     <svg viewBox="0 0 440 360" className={className} role="img" aria-label="Illustration of the TailorX app on a phone with a kurta, a measuring tape, a PDF and coins">
-      <circle cx="220" cy="180" r="158" fill="#fff" opacity="0.07" />
-      <Anim cls="tx-spin" origin="220px 180px" vars={{ "--d": "70s" }}>
-        <circle cx="220" cy="180" r="176" fill="none" stroke={MINT} strokeWidth="1.6" strokeDasharray="2 11" strokeLinecap="round" opacity="0.5" />
-      </Anim>
       <ellipse cx="220" cy="336" rx="120" ry="10" fill="#000" opacity="0.18" />
 
       {/* phone */}
@@ -509,9 +475,6 @@ export function AppScene({ className = "" }: { className?: string }) {
       <Anim cls="tx-float" vars={{ "--d": "4s", "--dl": "-2.4s" }}>
         <Btn x={128} y={40} r={9} c={GOLD} hole={DEEP} />
       </Anim>
-      <Star x={316} y={30} s={1} c="#fff" />
-      <Star x={30} y={180} s={0.8} c={MINT} d="2.6s" dl="-1s" />
-      <Star x={420} y={220} s={0.8} c={TAPE} d="2s" dl="-0.6s" />
     </svg>
   );
 }

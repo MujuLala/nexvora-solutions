@@ -1,74 +1,107 @@
 import Link from "next/link";
-import { ArrowUpRight, LifeBuoy, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { TX, txDownloadUrl } from "@/lib/tailorx";
+import { TX_MARK_BUTTON, TX_MARK_STITCHES, TX_MARK_T, TX_MARK_VIEWBOX, TX_MARK_X } from "@/lib/tx-mark";
+import { TxNav } from "./TxNav";
+
+/** The TX mark as a vector, nothing behind it: the stitches on the thread are cut out (transparent). */
+export function TxMark({ className = "", color = TX.colors.primary }: { className?: string; color?: string }) {
+  return (
+    <svg viewBox={TX_MARK_VIEWBOX} className={className} fill={color} aria-hidden>
+      <path d={TX_MARK_T} />
+      <path d={[TX_MARK_X, TX_MARK_BUTTON, ...TX_MARK_STITCHES].join(" ")} fillRule="evenodd" />
+    </svg>
+  );
+}
 
 export function TxLogo({ light = false, small = false }: { light?: boolean; small?: boolean }) {
   return (
-    <Link href={TX.url} className="flex shrink-0 items-center gap-2.5" aria-label="TailorX home">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/tailorx/logo.webp" alt="" width={40} height={40} className={small ? "size-8 rounded-[9px]" : "size-10 rounded-[11px]"} />
-      <span className={`${small ? "text-lg" : "text-xl"} font-bold tracking-tight`} style={{ color: light ? "#fff" : TX.colors.ink }}>
+    <Link href={TX.url} className="flex shrink-0 items-center gap-2" aria-label="TailorX home">
+      <TxMark className={small ? "h-6 w-auto" : "h-6 w-auto min-[360px]:h-7 sm:h-8"} color={light ? TX.colors.mint : TX.colors.primary} />
+      <span className={`${small ? "text-lg" : "text-lg min-[360px]:text-[1.2rem] sm:text-[1.35rem]"} font-bold tracking-tight`} style={{ color: light ? "#fff" : TX.colors.ink }}>
         TailorX
       </span>
     </Link>
   );
 }
 
-/** White bar: logo, Support and one button. No menu, on purpose. */
+/**
+ * A floating white pill, like a sewn-on clothing label: a dashed stitch runs just inside its edge. Logo, the page's
+ * sections (from tablet up, the one in view is marked), Support and one button.
+ */
 /** downloadUrl: the Google Play link set in the dashboard (falls back to the Android APK) */
 export function TxHeader({ downloadUrl }: { downloadUrl?: string }) {
   return (
-    <header className="sticky top-0 z-50 bg-white/90 shadow-[0_10px_30px_-24px_rgb(17_51_43/0.5)] backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:h-[4.5rem] sm:px-6">
+    <header className="pointer-events-none sticky top-0 z-50 px-2 pb-2 pt-2 min-[360px]:px-3 sm:px-5 sm:pt-3">
+      <div
+        className="pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 rounded-full bg-white pl-3.5 pr-1.5 shadow-[0_14px_40px_-18px_rgb(17_51_43/0.45)] min-[360px]:pl-4 sm:h-16 sm:pl-6 sm:pr-2"
+        style={{ outline: "1.5px dashed rgb(14 107 90 / 0.3)", outlineOffset: "-5px" }}
+      >
         <TxLogo />
-        <div className="flex items-center gap-2 sm:gap-4">
-        {/* on phones only the icon, so the logo and the button keep one line */}
-        <Link href={`${TX.url}/support`} aria-label="Support" className="inline-flex h-10 items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold transition-colors hover:bg-black/5 sm:px-3" style={{ color: TX.colors.ink }}>
-          <LifeBuoy className="size-5 sm:size-4" style={{ color: TX.colors.primary }} /> <span className="hidden sm:inline">Support</span>
-        </Link>
-        <a
-          href={txDownloadUrl(downloadUrl)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 sm:h-11 sm:px-5"
-          style={{ background: TX.colors.primary }}
-        >
-          Get the app <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
-        </a>
+        <TxNav />
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Link
+            href={`${TX.url}/support`}
+            className="inline-flex h-10 items-center rounded-full px-2 text-[13px] font-semibold transition-colors hover:bg-black/[0.05] min-[360px]:px-3 sm:px-4 sm:text-sm"
+            style={{ color: TX.colors.ink }}
+          >
+            Support
+          </Link>
+          <a
+            href={txDownloadUrl(downloadUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-[13px] font-semibold text-white transition-transform hover:-translate-y-0.5 min-[360px]:px-4 sm:px-5 sm:text-sm"
+            style={{ background: TX.colors.primary }}
+          >
+            {/* "Get app" on the smallest phones, so the bar keeps one line at 320px */}
+            <span>
+              Get<span className="hidden min-[360px]:inline"> the</span> app
+            </span>
+            <ArrowUpRight className="hidden size-4 transition-transform duration-300 group-hover:rotate-45 sm:block" />
+          </a>
         </div>
       </div>
     </header>
   );
 }
 
-/** Compact footer: logo, three links, copyright. */
+/** Compact footer: logo and links on one row, copyright under a hairline. */
 export function TxFooter() {
-  const link = "inline-flex items-center gap-1.5 transition-colors hover:text-white";
+  const link = "transition-colors hover:text-white";
   return (
     <footer className="text-white" style={{ background: "#0B241E" }}>
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-5 px-4 py-8 text-center sm:px-6 md:flex-row md:justify-between md:text-left">
-        <TxLogo light small />
-        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/65">
-          <Link href={`${TX.url}/support`} className={link}>
-            <LifeBuoy className="size-4" /> Support
-          </Link>
-          <Link href={`${TX.url}/privacy-policy`} className={link}>
-            <ShieldCheck className="size-4" /> Privacy policy
-          </Link>
-          <a href={`mailto:${TX.email}`} className={link}>
-            <Mail className="size-4" /> {TX.email}
-          </a>
-          <a href={TX.whatsapp} target="_blank" rel="noopener noreferrer" className={link}>
-            <MessageCircle className="size-4" /> WhatsApp
-          </a>
-        </nav>
-        <p className="text-xs text-white/45">
-          © 2026 TailorX · by{" "}
-          {/* absolute: on tailorx.nexvorasolutions.tech "/" is the TailorX page itself */}
-          <a href="https://nexvorasolutions.tech" className="text-white/70 transition-colors hover:text-white">
-            Nexvora Solutions
-          </a>
-        </p>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-col gap-6 py-9 md:flex-row md:items-center md:justify-between">
+          <div>
+            <TxLogo light small />
+            <p className="mt-2 text-sm text-white/55">The app for tailor shops and boutiques.</p>
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-2.5 text-sm text-white/70 sm:flex sm:flex-wrap sm:gap-x-7">
+            <Link href={`${TX.url}/support`} className={link}>
+              Support
+            </Link>
+            <Link href={`${TX.url}/privacy-policy`} className={link}>
+              Privacy policy
+            </Link>
+            <a href={TX.whatsapp} target="_blank" rel="noopener noreferrer" className={link}>
+              WhatsApp
+            </a>
+            <a href={`mailto:${TX.email}`} className={link}>
+              Email us
+            </a>
+          </nav>
+        </div>
+        <div className="flex flex-col gap-1 border-t border-white/10 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 TailorX. All rights reserved.</p>
+          <p>
+            Made by{" "}
+            {/* absolute: on tailorx.nexvorasolutions.tech "/" is the TailorX page itself */}
+            <a href="https://nexvorasolutions.tech" className="text-white/70 transition-colors hover:text-white">
+              Nexvora Solutions
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );

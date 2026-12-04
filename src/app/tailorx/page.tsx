@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, FileText, FileX2, KeyRound, Languages, Lock, MailCheck, NotebookPen, Palette, Play, Scissors, Server, ShieldCheck, Shirt, Store, Trash2, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, FileText, FileX2, KeyRound, Languages, Lock, MailCheck, MonitorSmartphone, NotebookPen, Palette, Play, Server, Shirt, Store, Trash2, X } from "lucide-react";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Line } from "@/components/site/Line";
 import { TxVideo } from "@/components/tailorx/TxVideo";
@@ -8,6 +8,7 @@ import { TxIntro } from "@/components/tailorx/TxIntro";
 import { TxMotion } from "@/components/tailorx/TxMotion";
 import { PdfStudio } from "@/components/tailorx/PdfStudio";
 import { TxPricing } from "@/components/tailorx/TxPricing";
+import { TxTape } from "@/components/tailorx/TxTape";
 import { getTailorxPlans } from "@/lib/tailorxPlans";
 import { AppScene, AtelierScene, LanguageScene, SecureScene } from "@/components/tailorx/Scenes";
 import { SpotClients, SpotHisaab, SpotMeasure, SpotOrders, SpotPanel, SpotPdf } from "@/components/tailorx/Spots";
@@ -64,11 +65,31 @@ const FAQS = [
 
 /* ───────── building blocks ───────── */
 
+/** A modern phone: titanium rim, thin black bezel, the Dynamic Island and side buttons, all CSS. */
 function Phone({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
-    <div className={`rounded-[2rem] p-[7px] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.5)] ${className}`} style={{ background: "#0E1110" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} width={560} height={1212} loading="lazy" decoding="async" className="block h-auto w-full rounded-[1.6rem]" />
+    <div className={`relative ${className}`}>
+      <span aria-hidden className="absolute -left-[2px] top-[17%] h-[5%] w-[3px] rounded-l-sm bg-[#9EA3A7]" />
+      <span aria-hidden className="absolute -left-[2px] top-[25%] h-[9%] w-[3px] rounded-l-sm bg-[#9EA3A7]" />
+      <span aria-hidden className="absolute -left-[2px] top-[36%] h-[9%] w-[3px] rounded-l-sm bg-[#9EA3A7]" />
+      <span aria-hidden className="absolute -right-[2px] top-[28%] h-[13%] w-[3px] rounded-r-sm bg-[#9EA3A7]" />
+      <div className="rounded-[2.6rem] p-[3px] shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)]" style={{ background: "linear-gradient(150deg, #E4E6E8 0%, #9A9FA3 30%, #D6D9DB 55%, #8C9195 80%, #CDD0D2 100%)" }}>
+        <div className="rounded-[2.45rem] bg-black p-[6px]">
+          {/* the screen: a status bar in the app header colour with the Dynamic Island, then the screenshot */}
+          <div className="overflow-hidden rounded-[2.05rem]" style={{ background: "#11322C" }}>
+            <div aria-hidden className="relative flex h-7 items-center justify-between px-6 text-[10px] font-semibold text-white">
+              <span>9:41</span>
+              <span className="absolute left-1/2 top-[6px] h-[18px] w-[34%] -translate-x-1/2 rounded-full bg-black" />
+              <span className="flex items-center gap-1">
+                <svg viewBox="0 0 16 10" className="h-2 w-auto" fill="currentColor"><rect x="0" y="6" width="3" height="4" rx="0.6" /><rect x="4.3" y="4" width="3" height="6" rx="0.6" /><rect x="8.6" y="2" width="3" height="8" rx="0.6" /><rect x="12.9" y="0" width="3" height="10" rx="0.6" /></svg>
+                <svg viewBox="0 0 24 11" className="h-2.5 w-auto"><rect x="0.5" y="0.5" width="20" height="10" rx="3" fill="none" stroke="currentColor" strokeOpacity="0.5" /><rect x="2" y="2" width="15" height="7" rx="1.6" fill="currentColor" /><rect x="21.5" y="3.5" width="1.6" height="4" rx="0.8" fill="currentColor" fillOpacity="0.5" /></svg>
+              </span>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt} width={560} height={1212} loading="lazy" decoding="async" className="block h-auto w-full" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -77,13 +98,13 @@ function Phone({ src, alt, className = "" }: { src: string; alt: string; classNa
 function Head({ lines, sub, center = false, light = false, as: Tag = "h2" }: { lines: ReactNode[]; sub?: ReactNode; center?: boolean; light?: boolean; as?: "h2" | "h3" }) {
   return (
     <div className={center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"}>
-      <Tag data-lines className="text-[2rem] font-bold leading-[1.12] tracking-tight sm:text-[2.7rem]" style={{ color: light ? "#fff" : C.ink }}>
+      <Tag data-lines className="text-[1.65rem] font-bold leading-[1.18] tracking-tight sm:text-[2.1rem] lg:text-[2.35rem]" style={{ color: light ? "#fff" : C.ink }}>
         {lines.map((l, i) => (
           <Line key={i}>{l}</Line>
         ))}
       </Tag>
       {sub && (
-        <p data-fade className="mt-5 text-base leading-relaxed sm:text-lg" style={{ color: light ? "rgb(255 255 255 / 0.68)" : C.inkSoft }}>
+        <p data-fade className="mt-4 text-[15px] leading-relaxed sm:text-base" style={{ color: light ? "rgb(255 255 255 / 0.68)" : C.inkSoft }}>
           {sub}
         </p>
       )}
@@ -113,8 +134,6 @@ function Cta({ children, href, tone = "mint", className = "" }: { children: Reac
   );
 }
 
-const Mint = ({ children }: { children: ReactNode }) => <span style={{ color: C.mint }}>{children}</span>;
-const Green = ({ children }: { children: ReactNode }) => <span style={{ color: C.primary }}>{children}</span>;
 
 /* ───────── page ───────── */
 
@@ -175,24 +194,22 @@ export default async function TailorXPage() {
       <TxIntro />
       <TxMotion />
 
-      {/* ───────── Hero ───────── */}
-      <section className="relative overflow-hidden" style={{ background: HERO }}>
+      {/* ───────── Hero (pulled up under the floating header, so the header pill sits on the dark green) ───────── */}
+      <section className="relative -mt-[72px] overflow-hidden pt-[72px] sm:-mt-[84px] sm:pt-[84px]" style={{ background: HERO }}>
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-32 pt-12 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-16">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-24 pt-10 sm:px-6 sm:pb-32 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-36 lg:pt-16">
           <div className="text-white">
             <p data-hero-fade className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/80">
               Tailor shop management app
             </p>
-            <h1 data-lines="hero" className="text-[2.7rem] font-extrabold leading-[1.06] tracking-tight sm:text-6xl lg:text-[3.35rem]">
+            <h1 data-lines="hero" className="text-[2.1rem] font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.15rem]">
               <Line>Your tailor shop,</Line>
-              <Line>
-                <Mint>now on your phone.</Mint>
-              </Line>
+              <Line>now on your phone.</Line>
             </h1>
-            <p data-hero-fade className="mt-7 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
+            <p data-hero-fade className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/70 sm:text-base">
               The tailor shop app for clients, measurements, stitching orders, PDF invoices and employee hisaab, in Urdu or English. No more lost registers, no more guessing who paid.
             </p>
-            <div data-hero-fade className="mt-9 flex flex-wrap gap-3">
+            <div data-hero-fade className="mt-8 flex flex-wrap gap-3">
               <Cta href={download}>
                 Get TailorX free <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:rotate-45" />
               </Cta>
@@ -208,7 +225,7 @@ export default async function TailorXPage() {
                 </a>
               </p>
             )}
-            <ul data-hero-fade className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/70">
+            <ul data-hero-fade className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm text-white/70">
               {["Free plan, no card", "Urdu & English", "PDFs on WhatsApp"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <span className="flex size-5 items-center justify-center rounded-full" style={{ background: "rgb(111 216 192 / 0.15)", color: C.mint }}>
@@ -228,7 +245,7 @@ export default async function TailorXPage() {
 
       {/* ───────── Stats ───────── */}
       <section className="relative z-10 -mt-14 px-4 sm:px-6">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 rounded-[1.75rem] bg-white p-3 shadow-[0_30px_70px_-40px_rgb(17_51_43/0.55)] md:grid-cols-4" data-stagger>
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 rounded-[1.75rem] bg-white p-3 shadow-[0_12px_30px_-22px_rgb(17_51_43/0.35)] md:grid-cols-4" data-stagger>
           {(
             [
               [Languages, 6, "", "App languages"],
@@ -236,17 +253,17 @@ export default async function TailorXPage() {
               [Palette, 12, "", "Colour sets"],
               [Shirt, 10, "+", "Garment types"],
             ] as const
-          ).map(([I, n, suf, l], i) => (
-            <div key={l} className="flex items-center gap-4 rounded-2xl px-4 py-4 sm:px-5 sm:py-5" style={{ background: i % 2 ? C.paper : "#EAF4F0" }}>
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-xl text-white sm:size-12" style={{ background: i % 2 ? C.gold : C.primary }}>
-                <I className="size-5" />
+          ).map(([I, n, suf, l]) => (
+            <div key={l} className="flex items-center gap-3 rounded-2xl px-3.5 py-4 sm:gap-4 sm:px-5 sm:py-5" style={{ background: "#EEF5F2" }}>
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl text-white sm:size-12" style={{ background: C.primary }}>
+                <I className="size-[18px] sm:size-5" />
               </span>
-              <span>
-                <span className="block text-2xl font-extrabold leading-none tracking-tight sm:text-3xl" style={{ color: C.ink }}>
+              <span className="flex min-w-0 flex-col justify-center">
+                <span className="block text-[1.4rem] font-extrabold leading-none tracking-tight sm:text-3xl" style={{ color: C.ink }}>
                   <span data-count={n}>{n}</span>
                   {suf}
                 </span>
-                <span className="mt-1 block text-xs font-medium sm:text-sm" style={{ color: C.inkSoft }}>
+                <span className="mt-1.5 block text-xs font-medium leading-tight sm:text-sm" style={{ color: C.inkSoft }}>
                   {l}
                 </span>
               </span>
@@ -255,28 +272,13 @@ export default async function TailorXPage() {
         </div>
       </section>
 
-      {/* ───────── Marquee: a tailor's measuring tape ───────── */}
-      <section aria-label="Garments TailorX measures" className="relative mt-10 overflow-hidden py-6 md:mt-12">
-        <div className="tx-tape -mx-4 -rotate-[1.5deg] py-5 shadow-[0_20px_40px_-25px_rgb(138_90_0/0.6)] sm:py-6">
-          <div data-marquee className="flex w-max whitespace-nowrap will-change-transform">
-            {[0, 1].map((k) => (
-              <div key={k} className="flex items-center" aria-hidden={k === 1}>
-                {[...GARMENTS, ...GARMENTS].map((g, i) => (
-                  <span key={`${g}-${i}`} className="flex items-center text-xl font-bold tracking-tight sm:text-3xl" style={{ color: "#3B2A00" }}>
-                    <span className="px-6 sm:px-9">{g}</span>
-                    <Scissors className="size-5 -rotate-90 sm:size-6" style={{ color: "#8A5A00" }} />
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* ───────── A tailor's measuring tape ───────── */}
+      <TxTape />
 
       {/* ───────── Before / after ───────── */}
       <section className="px-4 py-14 sm:px-6 md:py-20">
         <div className="mx-auto max-w-6xl">
-          <Head center lines={["Registers get lost. Slips get torn.", <Green key="g">TailorX keeps it all.</Green>]} sub="Most shops still run on paper. One wet register or a lost slip, and a client's measurements are gone." />
+          <Head center lines={["Registers get lost. Slips get torn.", "TailorX keeps it all."]} sub="Most shops still run on paper. One wet register or a lost slip, and a client's measurements are gone." />
           <div className="relative mt-12 grid gap-5 md:grid-cols-2 md:gap-8">
             <span aria-hidden className="absolute left-1/2 top-1/2 z-10 hidden size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full md:flex" style={{ background: C.paper }}>
               <span className="flex size-12 items-center justify-center rounded-full text-white" style={{ background: C.primary }}>
@@ -338,7 +340,7 @@ export default async function TailorXPage() {
       {/* ───────── Video ───────── */}
       <section id="video" className="relative scroll-mt-16 overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
         <div className="relative mx-auto max-w-5xl">
-          <Head center light lines={[<>See TailorX in <Mint>two minutes</Mint></>]} sub="Watch a shop add a client, save measurements, book an order and share the PDF, all inside the real app." />
+          <Head center light lines={["See TailorX in two minutes"]} sub="Watch a shop add a client, save measurements, book an order and share the PDF, all inside the real app." />
           <div className="mt-12" data-fade>
             <TxVideo />
           </div>
@@ -346,15 +348,15 @@ export default async function TailorXPage() {
       </section>
 
       {/* ───────── Features (bento) ───────── */}
-      <section className="px-4 py-14 sm:px-6 md:py-20">
+      <section id="features" className="scroll-mt-20 px-4 py-14 sm:px-6 md:py-20">
         <div className="mx-auto max-w-6xl">
-          <Head center lines={["Everything your shop needs.", <Green key="g">Nothing it doesn&apos;t.</Green>]} sub="Made for the way a tailor shop really works: by client, by suit, by week." />
+          <Head center lines={["Everything your shop needs.", "Nothing it doesn’t."]} sub="Made for the way a tailor shop really works: by client, by suit, by week." />
 
           <div className="mt-12 grid gap-5 lg:grid-cols-3" data-stagger>
             <article data-tilt className="grid items-center gap-6 rounded-3xl bg-white p-7 sm:grid-cols-[1fr_0.9fr] sm:p-9 lg:col-span-2">
               <div>
-                <h3 className="text-2xl font-bold tracking-tight">Measurements for every garment</h3>
-                <p className="mt-3 leading-relaxed" style={{ color: C.inkSoft }}>
+                <h3 className="text-xl font-bold tracking-tight sm:text-2xl">Measurements for every garment</h3>
+                <p className="mt-3 text-sm leading-relaxed sm:text-[15px]" style={{ color: C.inkSoft }}>
                   Ready forms with the names tailors use, in inches. Add your own fields and notes like &ldquo;shirt thori loose&rdquo;.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
@@ -377,22 +379,26 @@ export default async function TailorXPage() {
         </div>
       </section>
 
+      {/* ───────── Web app ───────── */}
+      <WebAppSection />
+
       {/* ───────── How it works ───────── */}
-      <section className="relative overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: C.paperDeep }}>
+      <section className="px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
         <div className="mx-auto max-w-6xl">
-          <Head center lines={["From first visit to delivery", <Green key="g">in three steps</Green>]} sub="No training needed. If you can use WhatsApp, you can use TailorX." />
-          <ol className="mt-12 grid gap-14 sm:grid-cols-3 sm:gap-6 lg:gap-10" data-stagger>
+          <Head center light lines={["From first visit to delivery in three steps"]} sub="No training needed. If you can use WhatsApp, you can use TailorX." />
+          <ol className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-3 lg:gap-6" data-stagger>
             {STEPS.map((s, i) => (
-              <li key={s.title} className="text-center">
-                <span className="mx-auto flex size-12 items-center justify-center rounded-full text-lg font-bold text-white" style={{ background: C.primary }}>
-                  {i + 1}
-                </span>
-                <h3 className="mt-6 text-xl font-bold tracking-tight">{s.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed" style={{ color: C.inkSoft }}>
-                  {s.text}
-                </p>
-                <div data-parallax={String(14 + i * 14)}>
-                  <Phone src={s.src} alt={`TailorX: ${s.title}`} className="mx-auto mt-8 w-[min(15rem,70%)] sm:w-[88%] lg:w-[15rem]" />
+              <li key={s.title} className="flex flex-col overflow-hidden rounded-3xl" style={{ background: "#173E35" }}>
+                <div className="px-6 pt-6 sm:px-7 sm:pt-7">
+                  <span className="text-sm font-bold tabular-nums tracking-[0.2em]" style={{ color: C.mint }}>
+                    STEP {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 text-lg font-bold tracking-tight text-white sm:text-xl">{s.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">{s.text}</p>
+                </div>
+                {/* the phone rises out of the card's bottom edge */}
+                <div className="mt-auto h-[19rem] overflow-hidden px-6 pt-8 sm:h-[20rem]">
+                  <Phone src={s.src} alt={`TailorX: ${s.title}`} className="mx-auto w-[13.5rem] sm:w-[14.5rem]" />
                 </div>
               </li>
             ))}
@@ -410,7 +416,7 @@ export default async function TailorXPage() {
             <img data-fade src="/tailorx/pdf-suit.webp" alt="TailorX suit job sheet PDF with structure drawing" width={820} height={1160} loading="lazy" className="relative ml-auto w-[76%] rotate-2 rounded-xl shadow-2xl" />
           </div>
           <div className="lg:order-1">
-            <Head lines={["The karigar sees the drawing.", <Green key="g">The client gets the bill.</Green>]} sub="Every suit gets its own job sheet with a structure drawing, measurements, styles and stitching instructions. Invoices carry your logo and colours." />
+            <Head lines={["The karigar sees the drawing.", "The client gets the bill."]} sub="Every suit gets its own job sheet with a structure drawing, measurements, styles and stitching instructions. Invoices carry your logo and colours." />
             <ul className="mt-8 grid gap-3 sm:grid-cols-2" data-stagger>
               {["Job sheet for every suit", "Structure drawing", "Measurement PDF per person", "Share, save or print"].map((t) => (
                 <li key={t} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 text-sm font-semibold">
@@ -430,7 +436,7 @@ export default async function TailorXPage() {
         <div className="mx-auto max-w-6xl">
           <Head
             center
-            lines={["Your PDFs, in your", <Green key="g">shop&apos;s own colours.</Green>]}
+            lines={["Your PDFs, in your", "shop’s own colours."]}
             sub="Pick one of 10 templates and 12 colour sets, or type your own colour codes. Add your logo, a footer note and your invoice terms. Every PDF the app makes follows your design. Try it:"
           />
           <div className="mt-10">
@@ -442,7 +448,7 @@ export default async function TailorXPage() {
       {/* ───────── Security ───────── */}
       <section className="relative overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
         <div className="relative mx-auto max-w-6xl">
-          <Head center light lines={["Your shop's data is", <Mint key="m">locked and safe.</Mint>]} sub="Client details and measurements are your business. We protect them like a bank protects money." />
+          <Head center light lines={["Your shop's data is", "locked and safe."]} sub="Client details and measurements are your business. We protect them like a bank protects money." />
           <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1fr_1.05fr_1fr] lg:gap-8">
             <SecurityList items={SECURITY.slice(0, 3)} align="right" />
             <div className="mx-auto w-full max-w-sm lg:max-w-none" data-fade>
@@ -457,7 +463,7 @@ export default async function TailorXPage() {
       <section className="px-4 py-14 sm:px-6 md:py-20">
         <div className="mx-auto grid max-w-6xl items-center gap-10 rounded-[2rem] bg-white p-7 sm:p-12 lg:grid-cols-2">
           <div>
-            <Head lines={["Speak to your team", <Green key="g">in their language.</Green>]} sub="Switch the whole app in one tap. Your currency follows your country automatically." />
+            <Head lines={["Speak to your team", "in their language."]} sub="Switch the whole app in one tap. Your currency follows your country automatically." />
             <div className="mt-7 flex flex-wrap gap-2" data-stagger>
               {[
                 ["English", "en"],
@@ -480,9 +486,9 @@ export default async function TailorXPage() {
       </section>
 
       {/* ───────── Pricing ───────── */}
-      <section className="relative overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
+      <section id="pricing" className="relative scroll-mt-20 overflow-hidden px-4 py-14 sm:px-6 md:py-20" style={{ background: HERO }}>
         <div className="relative mx-auto max-w-6xl">
-          <Head center light lines={["Start free.", <Mint key="m">Grow when you are ready.</Mint>]} sub="Prices in Pakistani rupees. Pay for 3 or 12 months and save up to 20%." />
+          <Head center light lines={["Start free.", "Grow when you are ready."]} sub="Prices in Pakistani rupees. Pay for 3 or 12 months and save up to 20%." />
           <div className="mt-10">
             <TxPricing href={TX.plansUrl} plans={plans} />
           </div>
@@ -490,36 +496,38 @@ export default async function TailorXPage() {
       </section>
 
       {/* ───────── FAQ ───────── */}
-      <section className="px-4 py-14 sm:px-6 md:py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <Head lines={["Questions", <Green key="g">tailors ask us</Green>]} sub="Still unsure about something? Send us a message on WhatsApp." />
-            <div className="mt-7" data-fade>
-              <Cta href={TX.whatsapp} tone="primary" className="!h-12">
-                Ask on WhatsApp <ArrowUpRight className="size-4" />
-              </Cta>
-            </div>
-            <p className="mt-7 flex items-start gap-2 text-sm leading-relaxed" style={{ color: C.inkSoft }} data-fade>
-              <ShieldCheck className="mt-0.5 size-4 shrink-0" style={{ color: C.primary }} />
-              <span>
-                Read our{" "}
-                <a href={`${TX.url}/privacy-policy`} className="font-semibold" style={{ color: C.primary }}>
-                  privacy policy
+      <section id="faq" className="scroll-mt-24 px-4 py-14 sm:px-6 md:py-20">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+          <div className="lg:sticky lg:top-28">
+            <Head lines={["Questions tailors ask us"]} sub="The short answers. Anything else, ask us on WhatsApp and a real person replies." />
+            <div className="mt-8 rounded-3xl p-6 text-white sm:p-7" style={{ background: HERO }} data-fade>
+              <p className="text-lg font-bold">Still have a question?</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/65">Our Lahore team answers in Urdu or English.</p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+                <Cta href={TX.whatsapp} className="!h-11 !px-5 !text-sm">
+                  Ask on WhatsApp
+                </Cta>
+                <a href={`${TX.url}/privacy-policy`} className="text-sm font-semibold text-white/80 underline-offset-4 hover:underline">
+                  Privacy policy
                 </a>
-                .
-              </span>
-            </p>
+              </div>
+            </div>
           </div>
-          <div className="space-y-3" data-stagger>
+          <div className="divide-y divide-black/[0.07] rounded-3xl bg-white px-5 sm:px-8" data-stagger>
             {faqs.map(([q, a], i) => (
-              <details key={q} open={i === 0} className="group rounded-2xl bg-white px-6 py-5 transition-shadow open:shadow-[0_20px_50px_-30px_rgb(17_51_43/0.4)]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-                  {q}
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#F4F1EA] text-[#0E6B5A] transition-colors duration-300 group-open:bg-[#0E6B5A] group-open:text-white">
-                    <ChevronDown className="size-4 transition-transform duration-300 group-open:rotate-180" />
+              <details key={q} open={i === 0} className="tx-faq group py-1">
+                <summary className="flex cursor-pointer list-none items-center gap-4 py-4 sm:gap-5 sm:py-5">
+                  <span className="w-6 shrink-0 text-xs font-bold tabular-nums" style={{ color: "#2A9D86" }}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="flex-1 text-[15px] font-semibold leading-snug transition-colors group-open:text-[#0E6B5A] sm:text-base">{q}</span>
+                  {/* plus that turns into a minus */}
+                  <span aria-hidden className="relative size-9 shrink-0 rounded-full bg-[#F1EEE6] transition-colors duration-300 group-open:bg-[#0E6B5A]">
+                    <span className="absolute left-1/2 top-1/2 h-0.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0E6B5A] transition-colors group-open:bg-white" />
+                    <span className="absolute left-1/2 top-1/2 h-3.5 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0E6B5A] transition-transform duration-300 group-open:rotate-90 group-open:bg-white" />
                   </span>
                 </summary>
-                <p className="mt-3 pr-10 text-sm leading-relaxed" style={{ color: C.inkSoft }}>
+                <p className="pb-5 pl-10 pr-2 text-sm leading-relaxed sm:pl-11 sm:pr-12" style={{ color: C.inkSoft }}>
                   {a}
                 </p>
               </details>
@@ -532,13 +540,11 @@ export default async function TailorXPage() {
       <section className="px-4 pb-14 sm:px-6 md:pb-20">
         <div className="relative mx-auto grid max-w-6xl items-center gap-6 overflow-hidden rounded-[2rem] px-7 py-12 text-white sm:px-12 sm:py-14 lg:grid-cols-[1.1fr_0.9fr]" style={{ background: C.primary }}>
           <div className="relative">
-            <h2 data-lines className="text-[2rem] font-bold leading-[1.1] tracking-tight sm:text-5xl">
+            <h2 data-lines className="text-[1.7rem] font-bold leading-[1.15] tracking-tight sm:text-4xl">
               <Line>Put the register away.</Line>
-              <Line>
-                <Mint>Open TailorX.</Mint>
-              </Line>
+              <Line>Open TailorX.</Line>
             </h2>
-            <p data-fade className="mt-5 max-w-md text-white/75">
+            <p data-fade className="mt-4 max-w-md text-[15px] text-white/75 sm:text-base">
               Start on the free plan today.{/^[0-9]/.test(free.items[0]!) ? ` Your first ${free.items[0]} are on us.` : ""}
             </p>
             <div data-fade className="mt-8 flex flex-wrap gap-3">
@@ -587,5 +593,52 @@ function Feature({ spot, title, text }: { spot: ReactNode; title: string; text: 
         {text}
       </p>
     </article>
+  );
+}
+
+/** The web app: the same shop in a browser, shown in a browser window with the real dashboard. */
+function WebAppSection() {
+  return (
+    <section id="web-app" className="scroll-mt-20 bg-white px-4 py-14 sm:px-6 md:py-20">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
+        <div>
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: C.primary }}>
+            <MonitorSmartphone className="size-4" /> Web application
+          </span>
+          <div className="mt-4">
+            <Head lines={["Your shop on the computer too"]} sub="Open TailorX in any browser on your laptop or shop computer. Log in with the same account and every client, order and payment is already there." />
+          </div>
+          <ul className="mt-7 grid gap-3 text-sm font-medium sm:grid-cols-2 lg:grid-cols-1" data-stagger>
+            {["Same account as the phone app", "Big screen with a sidebar", "Print invoices from your PC", "Nothing to install"].map((t) => (
+              <li key={t} className="flex items-center gap-3">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-full" style={{ background: "#E3F1EC", color: C.primary }}>
+                  <Check className="size-3.5" />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8" data-fade>
+            <Cta href={TX.webAppUrl} tone="primary" className="!h-12">
+              Open the web app <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
+            </Cta>
+          </div>
+        </div>
+        <div data-fade className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_40px_80px_-40px_rgb(17_51_43/0.45)]">
+          <div className="flex items-center gap-3 border-b border-black/[0.06] px-4 py-3" style={{ background: "#F3F4F3" }}>
+            <span className="flex gap-1.5" aria-hidden>
+              <span className="size-2.5 rounded-full bg-[#FF5F57]" />
+              <span className="size-2.5 rounded-full bg-[#FEBC2E]" />
+              <span className="size-2.5 rounded-full bg-[#28C840]" />
+            </span>
+            <span className="min-w-0 flex-1 truncate rounded-md bg-white px-3 py-1 text-center text-[11px] font-medium sm:text-xs" style={{ color: C.inkSoft }}>
+              app.tailorx.nexvorasolutions.tech
+            </span>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/tailorx/web-app.webp" alt="TailorX web app: the shop dashboard in a browser" width={1600} height={1000} loading="lazy" decoding="async" className="block h-auto w-full" />
+        </div>
+      </div>
+    </section>
   );
 }

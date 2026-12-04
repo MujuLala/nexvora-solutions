@@ -44,6 +44,11 @@
 
 .tx details > summary::-webkit-details-marker { display: none; }
 
+/* FAQ: answers slide open where the browser can animate <details> (others just open) */
+.tx { interpolate-size: allow-keywords; }
+.tx-faq::details-content { block-size: 0; overflow: hidden; transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete; }
+.tx-faq[open]::details-content { block-size: auto; }
+
 /* ── TailorX opening (TxIntro): the TX mark is sewn on (outline drawn, green fill, stitches one by one, a beat), then the curtain lifts ── */
 .tx-intro {
   position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;

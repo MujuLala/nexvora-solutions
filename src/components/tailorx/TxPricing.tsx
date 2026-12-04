@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { ArrowUpRight, Check } from "lucide-react";
 import type { TxPlan as Plan } from "@/lib/tailorxPlans";
 
 /* Packages come from the app (src/lib/tailorxPlans.ts reads them from the TailorX API): monthly PKR price, 10% off
@@ -16,43 +15,6 @@ const DURATIONS = [
 
 
 const fmt = (n: number) => n.toLocaleString("en-PK");
-
-function PlanIcon({ kind, dark }: { kind: Plan["icon"]; dark: boolean }) {
-  const a = dark ? "#0E6B5A" : "#6FD8C0";
-  const b = dark ? "#E3F1EC" : "rgb(111 216 192 / 0.14)";
-  return (
-    <span className="flex size-14 items-center justify-center rounded-2xl" style={{ background: b }}>
-      <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
-        {kind === "spool" && (
-          <>
-            <rect x="9" y="6" width="14" height="3" rx="1.5" fill={a} />
-            <rect x="9" y="23" width="14" height="3" rx="1.5" fill={a} />
-            <rect x="11" y="9" width="10" height="14" rx="1" fill="#C9962B" />
-            <path d="M11 13 L21 13 M11 17 L21 17 M11 21 L21 21" stroke="#8A5A00" strokeWidth="0.8" opacity="0.5" />
-            <path d="M21 14 Q28 18 25 27" stroke="#C9962B" strokeWidth="1.2" fill="none" />
-          </>
-        )}
-        {kind === "machine" && (
-          <>
-            <rect x="4" y="23" width="24" height="4" rx="1.5" fill={a} />
-            <path d="M22 23 L22 9 Q22 6 19 6 L9 6 Q7 6 7 8 L7 13 L12 13 L12 10 L17 10 L17 23 Z" fill={a} />
-            <rect x="8.5" y="13" width="2" height="7" rx="0.8" fill="#C9962B" />
-            <circle cx="24.5" cy="13" r="3" fill="#C9962B" />
-          </>
-        )}
-        {kind === "crown" && (
-          <>
-            <path d="M5 11 L10 17 L16 8 L22 17 L27 11 L25 24 L7 24 Z" fill="#C9962B" />
-            <rect x="7" y="24" width="18" height="3" rx="1.5" fill={a} />
-            <circle cx="5" cy="11" r="2" fill={a} />
-            <circle cx="16" cy="8" r="2" fill={a} />
-            <circle cx="27" cy="11" r="2" fill={a} />
-          </>
-        )}
-      </svg>
-    </span>
-  );
-}
 
 export function TxPricing({ href, plans }: { href: string; plans: Plan[] }) {
   const [d, setD] = useState<(typeof DURATIONS)[number]>(DURATIONS[0]);
@@ -118,15 +80,14 @@ export function TxPricing({ href, plans }: { href: string; plans: Plan[] }) {
               className={`relative flex flex-col overflow-hidden rounded-3xl p-7 sm:p-8 ${light ? "md:-my-5 md:py-12" : ""}`}
               style={light ? { background: "#fff", color: "#16130E" } : { background: "rgb(255 255 255 / 0.06)", color: "#fff" }}
             >
-              <div className="relative flex items-start justify-between gap-4">
-                <PlanIcon kind={p.icon} dark={light} />
+              <div className="relative flex items-center justify-between gap-4">
+                <p className="text-xl font-bold">{p.name}</p>
                 {light && (
                   <span className="rounded-full px-3 py-1 text-xs font-bold text-white" style={{ background: "#0E6B5A" }}>
                     Most popular
                   </span>
                 )}
               </div>
-              <p className="relative mt-6 text-xl font-bold">{p.name}</p>
               <p className="relative mt-1 text-sm" style={{ color: light ? "#948C7C" : "rgb(255 255 255 / 0.6)" }}>
                 {p.note}
               </p>
@@ -145,12 +106,10 @@ export function TxPricing({ href, plans }: { href: string; plans: Plan[] }) {
               <p className="relative mt-1 h-5 text-xs" style={{ color: light ? "#0E6B5A" : "#6FD8C0" }}>
                 {p.monthly > 0 && d.months > 1 ? `Rs. ${fmt(total)} for ${d.label}` : p.monthly === 0 ? "Free forever" : "Billed monthly"}
               </p>
-              <ul className="relative mt-6 flex-1 space-y-3 text-sm">
+              {/* plain rows split by hairlines, no icons */}
+              <ul className={`relative mt-6 flex-1 divide-y text-sm ${light ? "divide-black/[0.07]" : "divide-white/10"}`}>
                 {p.items.map((it) => (
-                  <li key={it} className="flex items-start gap-2.5">
-                    <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full" style={{ background: light ? "#E3F1EC" : "rgb(111 216 192 / 0.15)" }}>
-                      <Check className="size-3" style={{ color: light ? "#0E6B5A" : "#6FD8C0" }} />
-                    </span>
+                  <li key={it} className="py-2.5">
                     {it}
                   </li>
                 ))}
@@ -159,11 +118,10 @@ export function TxPricing({ href, plans }: { href: string; plans: Plan[] }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-xl text-[15px] font-semibold transition-transform duration-300 hover:-translate-y-0.5"
+                className="relative mt-7 inline-flex h-12 items-center justify-center rounded-xl text-[15px] font-semibold transition-transform duration-300 hover:-translate-y-0.5"
                 style={light ? { background: "#0E6B5A", color: "#fff" } : { background: "#6FD8C0", color: "#11332B" }}
               >
                 {p.monthly === 0 ? "Start free" : `Choose ${p.name}`}
-                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
               </a>
             </div>
           );
