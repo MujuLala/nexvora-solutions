@@ -13,7 +13,7 @@ type Msg = { role: "user" | "assistant"; content: string; cta?: { label: string;
 
 const GREETING: Msg = {
   role: "assistant",
-  content: "Hi, I'm Nex, the Nexvora assistant. Ask me about our services, pricing, the process, or how to reach our Lahore team.",
+  content: "Hi, I'm Nex, the Nexvora assistant. Ask me about our services, pricing, the process, or how to reach our team.",
 };
 const QUICK = ["What services do you offer?", "How much does a website cost?", "Where are you based?", "I want a quote"];
 

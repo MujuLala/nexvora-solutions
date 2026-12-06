@@ -68,7 +68,7 @@ export function Contact() {
             </Line>
           </h2>
           <p data-fade className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
-            Tell us what you are planning. A senior member of our Lahore team replies within one working day.
+            Tell us what you are planning. A senior member of our team replies within one working day.
           </p>
           <div className="mt-10">
             <ContactDetails />

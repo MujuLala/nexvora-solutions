@@ -10,7 +10,7 @@ export const DEFAULT_TEMPLATES: Template[] = [
     subject: "Thanks for contacting Nexvora Solutions, {{name}}",
     builtIn: true,
     body: `<h2 style="margin:0 0 16px;font-size:22px">Hi {{name}}, thank you for reaching out.</h2>
-<p>We have received your {{kind}} and a senior member of our Lahore team is reviewing it now.</p>
+<p>We have received your {{kind}} and a senior member of our team is reviewing it now.</p>
 <p><strong>What you asked for:</strong><br>{{services}}</p>
 <p><strong>What happens next</strong></p>
 <ol style="padding-left:18px"><li>We review your brief and prepare questions, if any.</li><li>We reply with next steps or a tailored proposal within 48 hours.</li></ol>

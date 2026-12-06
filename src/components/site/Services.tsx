@@ -18,7 +18,7 @@ const SERVICES = [
   { slug: "cms-development", title: "CMS Development", blurb: "WordPress, Shopify or custom content systems your team owns.", items: ["WordPress", "Shopify", "Headless CMS"] },
   { slug: "digital-marketing", title: "Digital Marketing", blurb: "Meta Ads and campaigns that bring qualified leads.", items: ["Meta Ads", "Social media", "Lead generation"] },
   { slug: "ui-ux-design", title: "UI/UX Design", blurb: "Interfaces designed for clarity, speed and conversion.", items: ["Website design", "App interfaces", "Prototypes"] },
-  { slug: "seo-growth", title: "SEO & Growth", blurb: "Technical and local SEO to rank higher in Lahore and beyond.", items: ["Technical SEO", "Local SEO", "Performance"] },
+  { slug: "seo-growth", title: "SEO & Growth", blurb: "Technical and local SEO to rank higher in every market you serve.", items: ["Technical SEO", "Local SEO", "Performance"] },
 ];
 
 const SHADES = ["#141414", "#171717", "#1a1a1a", "#1d1d1d", "#202020", "#232323"];

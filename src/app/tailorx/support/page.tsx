@@ -34,7 +34,7 @@ export default function TailorXSupportPage() {
       <p className="text-sm font-semibold uppercase tracking-[0.2em]" style={{ color: C.primary }}>Support</p>
       <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">How can we help?</h1>
       <p className="mt-3 max-w-2xl text-lg" style={{ color: C.inkSoft }}>
-        Write to us about anything in the TailorX app. A real person from our Lahore team reads every message.
+        Write to us about anything in the TailorX app. A real person from our team reads every message.
       </p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.6fr_1fr]">

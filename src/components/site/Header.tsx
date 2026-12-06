@@ -78,7 +78,7 @@ function MegaMenu({ open, onNavigate }: { open: boolean; onNavigate: () => void 
             <span className="mono-label flex items-center gap-2">
               <span className="size-2 rounded-full bg-primary" /> Open for new projects
             </span>
-            <p className="display-md mt-4">Talk to our team in Lahore.</p>
+            <p className="display-md mt-4">Talk to our team, wherever you are.</p>
           </div>
           <div className="space-y-3 text-sm">
             <a href={`tel:${business.phone}`} tabIndex={tab} className="flex items-center gap-3 transition-colors hover:text-primary">
@@ -88,7 +88,7 @@ function MegaMenu({ open, onNavigate }: { open: boolean; onNavigate: () => void 
               <Mail className="size-4" /> {business.email}
             </a>
             <p className="flex items-center gap-3 text-muted-foreground">
-              <MapPin className="size-4" /> Lahore, Pakistan
+              <MapPin className="size-4" /> Serving clients worldwide
             </p>
             <Link
               href="/get-quote"

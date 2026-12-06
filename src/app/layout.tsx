@@ -6,6 +6,7 @@ import "./globals.css";
 import { SiteShell } from "@/components/site/SiteShell";
 import { ContentProvider } from "@/components/site/ContentProvider";
 import { JsonLd } from "@/components/site/JsonLd";
+import { MetaPixel } from "@/components/site/MetaPixel";
 import { SITE } from "@/lib/site";
 import { getSiteConfig } from "@/lib/server/store";
 import { customSchema, siteSchema } from "@/lib/server/seo";
@@ -46,7 +47,6 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     category: "technology",
     icons: { icon: favicon, apple: favicon },
-    other: { "geo.region": "PK-PB", "geo.placename": "Lahore", "geo.position": "31.5204;74.3587", ICBM: "31.5204, 74.3587" },
   };
 }
 
@@ -70,6 +70,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <ContentProvider config={cfg}>
           <SiteShell productHost={productHost}>{children}</SiteShell>
+          {/* Meta Pixel (Dashboard > SEO & social): the agency site only, not the TailorX pages */}
+          {productHost ? null : <MetaPixel id={cfg.tracking.metaPixelId} />}
         </ContentProvider>
       </body>
     </html>

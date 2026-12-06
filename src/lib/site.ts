@@ -3,16 +3,16 @@ export const SITE = {
   name: "Nexvora Solutions",
   url: "https://nexvorasolutions.tech",
   domain: "nexvorasolutions.tech",
-  tagline: "Web development, web apps & digital marketing agency in Lahore",
+  tagline: "Web development, web apps & digital marketing agency serving clients worldwide",
   phone: "+923111141995",
   phoneDisplay: "+92 311 1141995",
   whatsapp: "https://wa.me/923111141995",
-  email: "hello@nexvorasolutions.tech",
+  email: "nexvora2027@gmail.com",
   city: "Lahore",
   region: "Punjab",
   country: "Pakistan",
   countryCode: "PK",
-  hq: "Head Office · Lahore, Pakistan",
+  hq: "Serving clients worldwide",
   geo: { lat: 31.5204, lng: 74.3587 },
   timezone: "Asia/Karachi",
 } as const;
@@ -23,13 +23,13 @@ export const SERVICE_LINKS = [
   { slug: "cms-development", title: "CMS Development", desc: "WordPress, Shopify and headless CMS you own.", icon: "file" },
   { slug: "digital-marketing", title: "Digital Marketing", desc: "Meta Ads and campaigns that bring leads.", icon: "trend" },
   { slug: "ui-ux-design", title: "UI/UX Design", desc: "Interfaces designed for clarity and conversion.", icon: "pen" },
-  { slug: "seo-growth", title: "SEO & Growth", desc: "Rank higher in Lahore and beyond.", icon: "chart" },
+  { slug: "seo-growth", title: "SEO & Growth", desc: "Rank higher in every market you serve.", icon: "chart" },
 ] as const;
 
 export const FAQS: ReadonlyArray<readonly [string, string]> = [
   [
-    "Where is Nexvora Solutions located?",
-    "Our head office is in Lahore, Pakistan. We work with clients across Pakistan, the Middle East, the UK and North America, with calls and weekly updates handled remotely.",
+    "Do you work with clients outside Pakistan?",
+    "Yes. We work with clients all over the world, including the Middle East, the UK, Europe and North America, with calls and weekly updates handled online in your time zone.",
   ],
   [
     "What services does Nexvora Solutions offer?",

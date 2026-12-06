@@ -17,7 +17,7 @@ export const TX = {
   /** the web app (same account and data as the phone app) */
   webAppUrl: "https://app.tailorx.nexvorasolutions.tech/login",
   whatsapp: `${SITE.whatsapp}?text=${encodeURIComponent("Hi, I want to use the TailorX app for my tailor shop.")}`,
-  email: "hussainmujahid3@gmail.com",
+  email: "nexvora2027@gmail.com",
   colors: {
     primary: "#0E6B5A",
     primaryLight: "#2A9D86",

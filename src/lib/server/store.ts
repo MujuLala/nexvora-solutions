@@ -157,7 +157,7 @@ export type ChatEntry = { id: string; question: string; keywords: string[]; answ
 export type ChatConfig = { enabled: boolean; greeting: string; quick: string[]; fallback: string; entries: ChatEntry[] };
 export const DEFAULT_CHAT: ChatConfig = {
   enabled: true,
-  greeting: "Hi, I am Nex, the Nexvora assistant. Ask me about our services, pricing, the process, or how to reach our Lahore team.",
+  greeting: "Hi, I am Nex, the Nexvora assistant. Ask me about our services, pricing, the process, or how to reach our team.",
   quick: ["What services do you offer?", "How much does a website cost?", "Where are you based?", "I want a quote"],
   fallback: "I may not have the full answer to that. Our team can help directly on +92 311 1141995, or send us your project details for a proposal.",
   entries: [],

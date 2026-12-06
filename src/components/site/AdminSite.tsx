@@ -280,6 +280,16 @@ export function SeoTab() {
         </Section>
       ) : null}
 
+      <Section title="Meta Pixel (Facebook & Instagram ads)" hint="Paste the Pixel ID from Meta Events Manager (numbers only), then Save. Every page view is counted, and each sent quote form (/get-quote) is counted as a Lead. It loads only for visitors who accept cookies. Leave empty to turn it off.">
+        <div className="grid gap-4 lg:grid-cols-2">
+          <div>
+            <Label>Pixel ID</Label>
+            <input className={inp} inputMode="numeric" value={cfg.tracking.metaPixelId} placeholder="e.g. 123456789012345" onChange={(e) => setCfg({ ...cfg, tracking: { metaPixelId: e.target.value.replace(/D/g, "").slice(0, 20) } })} />
+          </div>
+          <p className="self-end pb-3 text-sm text-muted-foreground">{cfg.tracking.metaPixelId ? "On: the pixel is added to the website after you save." : "Off: no pixel on the website."}</p>
+        </div>
+      </Section>
+
       <Section title={`${SEO_PAGES.find((x) => x.key === page)!.label}: meta tags`} hint="What Google shows in results and what appears when the page is shared on WhatsApp, Facebook, LinkedIn or X.">
         <div className="grid gap-6 lg:grid-cols-2">
           <div className="space-y-4">

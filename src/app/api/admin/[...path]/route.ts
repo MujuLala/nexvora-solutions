@@ -73,6 +73,8 @@ const siteSchema = z.object({
       tailorxAppStore: z.string().trim().max(500).refine((v) => v === "" || /^https:\/\/\S+$/.test(v), "Use a full https:// link"),
     })
     .default({ tailorxPlayStore: "", tailorxAppStore: "" }),
+  // Meta Pixel ID: digits only (empty = off)
+  tracking: z.object({ metaPixelId: z.string().trim().regex(/^\d{0,20}$/, "Pixel ID is numbers only") }).default({ metaPixelId: "" }),
 });
 
 async function handle(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {

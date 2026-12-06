@@ -169,7 +169,7 @@ export function CmsOrbit() {
 
       <ul className="sr-only">
         {CMS_ICONS.map((c) => (
-          <li key={c.name}>{c.name} development in Lahore</li>
+          <li key={c.name}>{c.name} development for clients worldwide</li>
         ))}
       </ul>
 

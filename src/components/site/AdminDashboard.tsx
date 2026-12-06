@@ -41,7 +41,7 @@ async function leadsPdf(leads: Lead[], single: boolean) {
 
   const header = (title: string, sub: string) => {
     doc.setFont("helvetica", "bold").setFontSize(15).setTextColor(...INK).text("Nexvora Solutions", M, y);
-    doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(...MUTE).text("Lahore, Pakistan  |  +92 311 1141995  |  nexvorasolutions.tech", W - M, y, { align: "right" });
+    doc.setFont("helvetica", "normal").setFontSize(9).setTextColor(...MUTE).text("Serving clients worldwide  |  +92 311 1141995  |  nexvorasolutions.tech", W - M, y, { align: "right" });
     y += 14;
     doc.setDrawColor(...RULE).setLineWidth(0.8).line(M, y, W - M, y);
     y += 34;

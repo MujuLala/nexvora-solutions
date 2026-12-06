@@ -25,16 +25,16 @@ export const PAGE_LABELS: Record<string, string> = {
 export const FIELDS: Field[] = [
   /* homepage */
   F("home", "hero.title", "Hero headline", "heading", "We build digital\nexperiences that *move*\n~businesses forward.~"),
-  F("home", "hero.sub", "Hero paragraph", "text", "Nexvora Solutions is a Lahore-based web development, web app and digital marketing agency. We design, build and grow websites, CMS platforms and Meta Ads campaigns for brands that refuse to stand still."),
+  F("home", "hero.sub", "Hero paragraph", "text", "Nexvora Solutions is a web development, web app and digital marketing agency serving clients worldwide. We design, build and grow websites, CMS platforms and Meta Ads campaigns for brands that refuse to stand still."),
   F("home", "hero.cta", "Hero main button", "line", "Start a project"),
   F("home", "services.title", "Services headline", "heading", "Six disciplines.\n~One obsession:~\nyour *growth.*"),
-  F("home", "services.sub", "Services paragraph", "text", "Web development, web apps, CMS, digital marketing, UI/UX and SEO under one roof in Lahore. One team, one plan, one accountable partner."),
+  F("home", "services.sub", "Services paragraph", "text", "Web development, web apps, CMS, digital marketing, UI/UX and SEO under one roof, for clients worldwide. One team, one plan, one accountable partner."),
   F("home", "cms.title", "CMS headline", "heading", "Every CMS.\nOne *expert* team."),
-  F("home", "cms.sub", "CMS paragraph", "text", "WordPress, Shopify, Webflow, Strapi and more. Our Lahore developers build, migrate and manage the platform your team can run without us."),
+  F("home", "cms.sub", "CMS paragraph", "text", "WordPress, Shopify, Webflow, Strapi and more. Our developers build, migrate and manage the platform your team can run without us."),
   F("home", "work.title", "Case studies headline", "heading", "Case studies\nthat *refuse* to blend in"),
   F("home", "work.cta", "Case studies button", "line", "View all work"),
   F("home", "why.title", "Why us headline", "heading", "More than\ndigital services.\n~A~ *partner* ~in your progress.~"),
-  F("home", "why.sub", "Why us paragraph", "text", "We are a small senior team in Lahore that treats your business like our own. We plan before we build, show our work as we go, and stay close after launch, so what we make keeps earning its place long after the first release."),
+  F("home", "why.sub", "Why us paragraph", "text", "We are a small senior team, working with clients worldwide, that treats your business like our own. We plan before we build, show our work as we go, and stay close after launch, so what we make keeps earning its place long after the first release."),
   F("home", "process.title", "Process headline", "heading", "From first call\nto *compound*\n~growth.~"),
   F("home", "process.sub", "Process paragraph", "text", "Five clear steps. No black boxes. You see real progress every week and always know what happens next."),
   F("home", "stack.title", "Tools headline", "heading", "Modern tools.\n*Zero* ~compromise.~"),
@@ -79,8 +79,8 @@ export const FIELDS: Field[] = [
 
   /* footer */
   F("footer", "cta.title", "Top call-to-action", "heading", "Have a project in mind? *Let's talk.*"),
-  F("footer", "tagline", "Footer tagline", "heading", "Websites, software and growth, *built in Lahore for what's next.*"),
-  F("footer", "copyright", "Copyright line (year is added automatically)", "line", "Nexvora Solutions, Lahore. All rights reserved."),
+  F("footer", "tagline", "Footer tagline", "heading", "Websites, software and growth, *built for clients worldwide.*"),
+  F("footer", "copyright", "Copyright line (year is added automatically)", "line", "Nexvora Solutions. All rights reserved."),
 ];
 
 export const FIELD_MAP: Record<string, Field> = Object.fromEntries(FIELDS.map((f) => [f.key, f]));
@@ -90,6 +90,7 @@ export type NavLink = { label: string; href: string; mega?: boolean };
 export const DEFAULT_NAV: NavLink[] = [
   { label: "Services", href: "/services", mega: true },
   { label: "Portfolio", href: "/portfolio" },
+  { label: "Products", href: "/products" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -103,6 +104,7 @@ export const SEO_PAGES: { key: string; label: string; path: string; brand?: "tai
   { key: "home", label: "Homepage", path: "/" },
   { key: "services", label: "Services", path: "/services" },
   { key: "portfolio", label: "Portfolio", path: "/portfolio" },
+  { key: "products", label: "Products", path: "/products" },
   { key: "about", label: "About", path: "/about" },
   { key: "contact", label: "Contact", path: "/contact" },
   { key: "quote", label: "Get a quote", path: "/get-quote" },
@@ -112,32 +114,38 @@ export const SEO_PAGES: { key: string; label: string; path: string; brand?: "tai
 ];
 export const SEO_DEFAULTS: Record<string, PageSeo> = {
   home: {
-    title: "Nexvora Solutions | Web Development & Digital Marketing Agency in Lahore",
-    description: "Nexvora Solutions is a Lahore-based creative technology studio. Custom websites, web apps, CMS development, Meta Ads, UI/UX design and SEO for brands that want to grow. Call +92 311 1141995.",
+    title: "Nexvora Solutions | Web Development & Digital Marketing Agency, Worldwide",
+    description: "Nexvora Solutions is a creative technology studio serving clients worldwide. Custom websites, web apps, CMS development, Meta Ads, UI/UX design and SEO for brands that want to grow. Call +92 311 1141995.",
     ogImage: "",
     noindex: false,
   },
   services: {
-    title: "Web Development, CMS, Marketing & SEO Services in Lahore",
-    description: "Web development, web applications, CMS development, digital marketing, UI/UX design and SEO from Nexvora Solutions in Lahore, Pakistan.",
+    title: "Web Development, CMS, Marketing & SEO Services Worldwide",
+    description: "Web development, web applications, CMS development, digital marketing, UI/UX design and SEO from Nexvora Solutions, for clients worldwide.",
     ogImage: "",
     noindex: false,
   },
   portfolio: {
     title: "Portfolio & Case Studies",
-    description: "Case studies from Nexvora Solutions, Lahore: SaaS platforms, e-commerce storefronts, CMS websites and Meta Ads campaigns designed, built and grown for ambitious brands.",
+    description: "Case studies from Nexvora Solutions: SaaS platforms, e-commerce storefronts, CMS websites and Meta Ads campaigns designed, built and grown for ambitious brands.",
+    ogImage: "",
+    noindex: false,
+  },
+  products: {
+    title: "Our Products: TailorX and More",
+    description: "Software built and run by Nexvora Solutions, starting with TailorX, the app for tailor shops and boutiques. Android and web, free to start.",
     ogImage: "",
     noindex: false,
   },
   about: {
-    title: "About Nexvora Solutions, Web & Marketing Studio in Lahore",
-    description: "Nexvora is a lean creative technology studio in Lahore building websites, web apps and growth campaigns that move businesses forward.",
+    title: "About Nexvora Solutions, Web & Marketing Studio",
+    description: "Nexvora is a lean creative technology studio building websites, web apps and growth campaigns that move businesses forward.",
     ogImage: "",
     noindex: false,
   },
   contact: {
-    title: "Contact Us, Lahore Head Office",
-    description: `Contact Nexvora Solutions in Lahore, Pakistan. Call or WhatsApp ${SITE.phoneDisplay} or send us your project details. We reply within one working day.`,
+    title: "Contact Us",
+    description: `Contact Nexvora Solutions from anywhere in the world. Call or WhatsApp ${SITE.phoneDisplay} or send us your project details. We reply within one working day.`,
     ogImage: "",
     noindex: false,
   },
@@ -150,7 +158,7 @@ export const SEO_DEFAULTS: Record<string, PageSeo> = {
   },
   tailorxSupport: {
     title: "TailorX Support: Help With the Tailor Shop App",
-    description: "Need help with TailorX? Send us a message, chat on WhatsApp or email our Lahore team. We usually reply within one working day.",
+    description: "Need help with TailorX? Send us a message, chat on WhatsApp or email our team. We usually reply within one working day.",
     ogImage: "",
     noindex: false,
   },
@@ -162,7 +170,7 @@ export const SEO_DEFAULTS: Record<string, PageSeo> = {
   },
   quote: {
     title: "Get a Free Quote",
-    description: `Tell us about your project and get a tailored proposal from our Lahore team within 48 hours. Call ${SITE.phoneDisplay}.`,
+    description: `Tell us about your project and get a tailored proposal from our team within 48 hours. Call ${SITE.phoneDisplay}.`,
     ogImage: "",
     noindex: false,
   },
@@ -192,6 +200,8 @@ export type SiteConfig = {
   faqs: { q: string; a: string }[];
   /** TailorX store links, set in Dashboard > SEO (TailorX pages). Empty = "Get the app" opens WhatsApp. */
   apps: { tailorxPlayStore: string; tailorxAppStore: string };
+  /** ad tracking, set in Dashboard > SEO & social. Empty = no pixel on the site. */
+  tracking: { metaPixelId: string };
 };
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
@@ -203,11 +213,11 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   text: {},
   seo: {
     siteName: SITE.name,
-    titleTemplate: "%s | Nexvora Solutions, Lahore",
+    titleTemplate: "%s | Nexvora Solutions",
     defaultOgImage: "",
     twitterHandle: "",
     keywords:
-      "web development company in Lahore, web design Lahore, digital marketing agency Lahore, SEO services Lahore, CMS development Pakistan, WordPress developers Lahore, Meta Ads agency Pakistan, UI UX design Lahore, Nexvora Solutions",
+      "web development company, custom software development, web design agency, digital marketing agency, SEO services, CMS development, WordPress developers, Meta Ads agency, UI UX design, Nexvora Solutions",
     sameAs: [],
     priceRange: "$$",
     customSchema: "",
@@ -215,6 +225,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   },
   faqs: [],
   apps: { tailorxPlayStore: "", tailorxAppStore: "" },
+  tracking: { metaPixelId: "" },
 };
 
 /** Merge saved (possibly partial / old) config over the defaults. */
@@ -233,6 +244,7 @@ export function mergeSiteConfig(saved: Partial<SiteConfig> | null | undefined): 
     seo: { ...d.seo, ...(s.seo ?? {}), pages },
     faqs: s.faqs ?? [],
     apps: { ...d.apps, ...(s.apps ?? {}) },
+    tracking: { metaPixelId: String(s.tracking?.metaPixelId ?? "").replace(/D/g, "").slice(0, 20) },
   };
 }
 

@@ -17,16 +17,16 @@ function ruleBased(q: string, fallback?: string): Reply {
   if (has("hello", "hi ", "hey", "salam", "assalam") || s.trim() === "hi")
     return { reply: "Hello! I'm Nex. I can tell you about our services, pricing, process or contact details. What do you need?" };
   if (has("phone", "call", "number", "whatsapp", "contact", "email", "reach"))
-    return { reply: `You can call or WhatsApp us on ${SITE.phoneDisplay} or email ${SITE.email}. Our head office is in Lahore, Pakistan.` };
+    return { reply: `You can call or WhatsApp us on ${SITE.phoneDisplay} or email ${SITE.email}. We work with clients all over the world.` };
   if (has("where", "location", "address", "office", "lahore", "based"))
-    return { reply: "Our head office is in Lahore, Pakistan. We work with clients across Pakistan and internationally, with calls and updates handled remotely." };
+    return { reply: "We are a remote-first team and work with clients all over the world, with calls and updates handled online." };
   if (has("price", "cost", "how much", "budget", "quote", "rate", "charges", "estimate"))
     return {
       reply: "Pricing depends on scope. Websites start from around $1,200, web apps from $4,500, and marketing and SEO retainers from $700 to $900 a month. Share your project and we will send a tailored proposal within 48 hours.",
       cta: QUOTE,
     };
   if (has("seo", "rank", "google", "search"))
-    return { reply: "Our SEO and growth service covers technical audits, keyword research, on-page work, local SEO for Lahore and monthly reporting.", cta: { label: "See SEO & Growth", href: "/services#seo-growth" } };
+    return { reply: "Our SEO and growth service covers technical audits, keyword research, on-page work, local SEO for any city or market, and monthly reporting.", cta: { label: "See SEO & Growth", href: "/services#seo-growth" } };
   if (has("wordpress", "shopify", "cms", "webflow", "strapi", "woocommerce"))
     return { reply: "We build on WordPress, WooCommerce, Shopify, Webflow, Strapi, Contentful, Sanity and more, or create a custom CMS your team can run without a developer.", cta: { label: "CMS development", href: "/services#cms-development" } };
   if (has("meta", "facebook", "instagram", "ads", "marketing", "campaign", "lead"))
@@ -52,7 +52,7 @@ function ruleBased(q: string, fallback?: string): Reply {
   };
 }
 
-const SYSTEM = `You are Nex, the friendly website assistant for ${SITE.name}, a creative technology studio with its head office in Lahore, Pakistan (${SITE.domain}).
+const SYSTEM = `You are Nex, the friendly website assistant for ${SITE.name}, a creative technology studio that serves clients worldwide (${SITE.domain}).
 Services: ${SERVICE_LINKS.map((s) => `${s.title} (${s.desc})`).join("; ")}.
 Contact: phone/WhatsApp ${SITE.phoneDisplay}, email ${SITE.email}. Quotes are answered within 48 hours via /get-quote.
 Indicative pricing: websites from $1,200, web apps from $4,500, CMS from $1,800, marketing from $900/month, design from $2,000, SEO from $700/month.

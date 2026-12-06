@@ -1,5 +1,6 @@
 "use client";
 
+import { metaLead } from "./MetaPixel";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
@@ -208,6 +209,7 @@ export function MultiStepForm() {
       });
       const data = (await res.json()) as { ok: boolean; error?: string };
       if (!data.ok) throw new Error(data.error);
+      metaLead({ content_name: "Get a quote", content_category: v.services.join(", ") });
       setDone(true);
     } catch (e) {
       toast.error(e instanceof Error && e.message ? e.message : `Something went wrong. Please call ${SITE.phoneDisplay}.`);

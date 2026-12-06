@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const cfg = await getSiteConfig();
   return buildMetadata(cfg, {
     title: p.seoTitle || `${p.title}: ${p.type} Case Study`,
-    description: p.seoDescription || `${p.overview} A Nexvora Solutions case study from Lahore.`,
+    description: p.seoDescription || `${p.overview} A Nexvora Solutions case study.`,
     path: `/portfolio/${p.slug}`,
     ogImage: p.ogImage || p.image,
     type: "article",
@@ -69,7 +69,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
               ["Type", p.type],
               ["Category", p.category],
               ["Services", p.services.join(", ")],
-              ["Studio", "Nexvora, Lahore"],
+              ["Studio", "Nexvora Solutions"],
             ].map(([k, v]) => (
               <div key={k}>
                 <dt className="mono-label">{k}</dt>

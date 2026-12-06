@@ -63,7 +63,7 @@ export function ContactForm({ className }: { className?: string }) {
         </span>
         <h3 data-done className="display-md">Thank you. Message received.</h3>
         <p data-done className="max-w-md text-muted-foreground">
-          Our Lahore team will reply within one working day. In a hurry? Call us on {SITE.phoneDisplay}.
+          Our team will reply within one working day. In a hurry? Call us on {SITE.phoneDisplay}.
         </p>
       </div>
     );

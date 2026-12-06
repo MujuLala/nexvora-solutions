@@ -502,7 +502,7 @@ export default async function TailorXPage() {
             <Head lines={["Questions tailors ask us"]} sub="The short answers. Anything else, ask us on WhatsApp and a real person replies." />
             <div className="mt-8 rounded-3xl p-6 text-white sm:p-7" style={{ background: HERO }} data-fade>
               <p className="text-lg font-bold">Still have a question?</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-white/65">Our Lahore team answers in Urdu or English.</p>
+              <p className="mt-1.5 text-sm leading-relaxed text-white/65">Our team answers in Urdu or English.</p>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <Cta href={TX.whatsapp} className="!h-11 !px-5 !text-sm">
                   Ask on WhatsApp

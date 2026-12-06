@@ -23,9 +23,9 @@ export function layout(inner: string): string {
   return `<!doctype html><html><body style="margin:0;background:#f2f2f0;font-family:Arial,Helvetica,sans-serif;color:#141414">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f0;padding:28px 12px"><tr><td align="center">
 <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:18px;overflow:hidden">
-<tr><td style="background:#0a0a0a;padding:22px 32px"><span style="color:#ffffff;font-size:22px;font-weight:700;letter-spacing:-0.5px">nexvora</span><span style="color:#F5ED00;font-size:22px;font-weight:700">.</span><span style="color:#9a9a9f;font-size:12px;margin-left:10px">Solutions · Lahore</span></td></tr>
+<tr><td style="background:#0a0a0a;padding:22px 32px"><span style="color:#ffffff;font-size:22px;font-weight:700;letter-spacing:-0.5px">nexvora</span><span style="color:#F5ED00;font-size:22px;font-weight:700">.</span><span style="color:#9a9a9f;font-size:12px;margin-left:10px">Solutions</span></td></tr>
 <tr><td style="padding:32px;font-size:15px;line-height:1.65">${inner}</td></tr>
-<tr><td style="background:#f7f7f5;padding:20px 32px;font-size:12px;color:#6b6b70">Nexvora Solutions · Lahore, Pakistan · <a href="tel:${SITE.phone}" style="color:#6b6b70">${SITE.phoneDisplay}</a> · <a href="${SITE.url}" style="color:#6b6b70">${SITE.domain}</a></td></tr>
+<tr><td style="background:#f7f7f5;padding:20px 32px;font-size:12px;color:#6b6b70">Nexvora Solutions · Serving clients worldwide · <a href="tel:${SITE.phone}" style="color:#6b6b70">${SITE.phoneDisplay}</a> · <a href="${SITE.url}" style="color:#6b6b70">${SITE.domain}</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
