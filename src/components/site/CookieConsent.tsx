@@ -54,24 +54,25 @@ export function CookieConsent() {
       role="dialog"
       aria-live="polite"
       aria-label="Cookie preferences"
-      className="fixed bottom-4 left-4 z-[65] w-[min(26rem,calc(100vw-2rem))] rounded-[1.5rem] bg-charcoal p-5 opacity-0 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.95)] max-sm:bottom-3 max-sm:left-3 max-sm:w-[calc(100vw-1.5rem)]"
+      // phones: a card pinned between the two side margins (inset-x) so it is always centred; from sm up it sits bottom-left
+      className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[65] rounded-[1.5rem] bg-charcoal p-4 opacity-0 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.95)] sm:inset-x-auto sm:bottom-4 sm:left-4 sm:w-[26rem] sm:p-5"
     >
       <div className="flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-graphite text-primary">
-          <Cookie className="size-5" />
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-graphite text-primary sm:size-10">
+          <Cookie className="size-[18px] sm:size-5" />
         </span>
-        <div>
+        <div className="min-w-0">
           <p className="font-medium leading-tight">We use cookies</p>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground sm:mt-1.5 sm:text-sm">
             Necessary cookies keep the site working. With your OK we also use cookies to understand how the site is used and to improve it.
           </p>
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button onClick={() => choose("all")} className="flex-1 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-white">
-          Accept all cookies
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <button onClick={() => choose("all")} className="whitespace-nowrap rounded-full bg-primary px-3 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-white sm:px-5">
+          Accept <span className="hidden min-[400px]:inline">all </span>cookies
         </button>
-        <button onClick={() => choose("necessary")} className="flex-1 rounded-full bg-graphite px-5 py-2.5 text-sm font-semibold transition-colors hover:bg-[#2a2a2a] hover:text-primary">
+        <button onClick={() => choose("necessary")} className="whitespace-nowrap rounded-full bg-graphite px-3 py-2.5 text-sm font-semibold transition-colors hover:bg-[#2a2a2a] hover:text-primary sm:px-5">
           Necessary only
         </button>
       </div>

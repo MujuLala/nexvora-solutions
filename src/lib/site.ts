@@ -60,3 +60,9 @@ export const FAQS: ReadonlyArray<readonly [string, string]> = [
     `Use the quote form or call us on ${"+92 311 1141995"}. We reply with a tailored proposal within 48 hours.`,
   ],
 ];
+
+/**
+ * Added to favicon URLs (?v=…) so browsers fetch the new icon after a deploy instead of showing the old cached one.
+ * On Vercel it is the short commit id, so it changes with every deploy.
+ */
+export const ICON_VERSION = (process.env["VERCEL_GIT_COMMIT_SHA"] ?? "dev").slice(0, 7);

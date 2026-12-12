@@ -6,6 +6,7 @@ import { useGSAP } from "@gsap/react";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 import { CtaButton } from "./CtaButton";
+import { Txt } from "./ContentProvider";
 import { SERVICE_LINKS, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -115,9 +116,11 @@ export function ContactForm({ className }: { className?: string }) {
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0 opacity-0" />
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <p className="mono-label max-w-xs">We reply within one working day. No spam, ever.</p>
+        <p className="mono-label max-w-xs">
+          <Txt k="contact.form.note" />
+        </p>
         <CtaButton type="submit" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : "Send message"}
+          {status === "sending" ? "Sending…" : <Txt k="contact.form.submit" />}
         </CtaButton>
       </div>
     </form>

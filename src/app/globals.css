@@ -77,7 +77,9 @@
 
 @layer base {
   * { border-color: transparent; }
-  html { background: var(--color-background); }
+  /* overflow-x: clip on the root: nothing can make the page wider than the screen, so phones never widen their layout
+     viewport (which pushed fixed elements, like the cookie card, off the right edge). clip, unlike hidden, keeps sticky working. */
+  html { background: var(--color-background); overflow-x: clip; }
   html.lenis, html.lenis body { height: auto; }
   .lenis.lenis-smooth { scroll-behavior: auto !important; }
   body {
@@ -85,7 +87,7 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   ::selection { background: #f5f5f4; color: #0a0a0a; }
   button, a { -webkit-tap-highlight-color: transparent; }
@@ -179,6 +181,13 @@
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
 @keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes scroll-cue { 0% { transform: translateY(-100%); } 100% { transform: translateY(200%); } }
+/* dashboard: tabs fade up, dialogs and the backdrop ease in */
+@keyframes adm-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes adm-pop { from { opacity: 0; transform: translateY(16px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes adm-fade { from { opacity: 0; } to { opacity: 1; } }
+.adm-in { animation: adm-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.adm-pop { animation: adm-pop 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.adm-fade { animation: adm-fade 0.25s ease-out both; }
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes dash-flow { to { stroke-dashoffset: -40; } }
 @keyframes bar-grow { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }

@@ -3,12 +3,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import {
-  AlertTriangle, ArrowDown, ArrowUp, Bot, Check, ChevronRight, Download, ExternalLink, Eye, EyeOff, FileText, FolderKanban, Inbox, KeyRound,
+  Activity, AlertTriangle, ArrowDown, ArrowUp, Bot, Check, ChevronRight, Download, ExternalLink, Eye, EyeOff, FileText, FolderKanban, Inbox, KeyRound,
   FileEdit, Gauge, MousePointerClick, LayoutDashboard, LogOut, Palette, Globe2, Mail, Menu, MessageSquare, Pencil, Plus, Search, Send, Settings as SettingsIcon, Trash2, Upload, UserCog, Users, X,
 } from "lucide-react";
 import { Logo } from "./Logo";
 import { VisualEditor } from "./VisualEditor";
-import { BrandingTab, CacheCard, ContentTab, SeoTab } from "./AdminSite";
+import { AnalyticsTab } from "./AdminAnalytics";
+import { BrandingTab, CacheCard, ContentTab, ImageField, SeoTab } from "./AdminSite";
 import { api, fail, inp, btn, btnPrimary, btnGhost, Label, Card, Section, Avatar, Switch, Modal } from "./admin-ui";
 import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
@@ -376,53 +377,58 @@ function Portfolio({ projects, reload }: { projects: Project[]; reload: () => vo
   );
 }
 
+/** A text field or textarea. Defined at module level: a component created inside the editor would be a new type on every
+ *  keystroke, React would remount the input and it would lose focus after each letter. */
+function PField({ label, value, onChange, rows }: { label: string; value: string; onChange: (v: string) => void; rows?: number }) {
+  return (
+    <div>
+      <Label>{label}</Label>
+      {rows ? <textarea rows={rows} className={cn(inp, "resize-y")} value={value} onChange={(e) => onChange(e.target.value)} /> : <input className={inp} value={value} onChange={(e) => onChange(e.target.value)} />}
+    </div>
+  );
+}
+
 function ProjectEditor({ project, onClose, done }: { project: Project | null; onClose: () => void; done: () => void }) {
   const [f, setF] = useState(() => ({
-    title: project?.title ?? "", slug: project?.slug ?? "", category: project?.category ?? "Web Apps", type: project?.type ?? "", tagline: project?.tagline ?? "", image: project?.image ?? "",
+    title: project?.title ?? "", slug: project?.slug ?? "", category: project?.category ?? "Web Apps", type: project?.type ?? "", tagline: project?.tagline ?? "", image: project?.image ?? "", detailImage: project?.detailImage ?? "", liveUrl: project?.liveUrl ?? "",
     overview: project?.overview ?? "", challenge: project?.challenge ?? "", solution: project?.solution ?? "", services: (project?.services ?? []).join(", "), stack: (project?.stack ?? []).join(", "),
     highlights: (project?.highlights ?? []).join("\n"), outcomes: (project?.outcomes ?? []).join("\n"), published: project?.published ?? true,
     seoTitle: project?.seoTitle ?? "", seoDescription: project?.seoDescription ?? "", ogImage: project?.ogImage ?? "",
   }));
   const [busy, setBusy] = useState(false);
-  const file = useRef<HTMLInputElement>(null);
   const set = (k: keyof typeof f, v: string | boolean) => setF((s) => ({ ...s, [k]: v, ...(k === "title" && !project && typeof v === "string" ? { slug: slugify(v) } : {}) }));
-  const upload = async (file: File) => {
-    const form = new FormData();
-    form.set("file", file);
-    try { set("image", (await api<{ url: string }>("upload", { form })).url); } catch (e) { fail(e); }
-  };
   const save = async () => {
     setBusy(true);
     try {
-      const body = { slug: f.slug, title: f.title, category: f.category, type: f.type, tagline: f.tagline, image: f.image, overview: f.overview, challenge: f.challenge, solution: f.solution, services: csvList(f.services), stack: csvList(f.stack), highlights: lines(f.highlights), outcomes: lines(f.outcomes), published: f.published, seoTitle: f.seoTitle, seoDescription: f.seoDescription, ogImage: f.ogImage };
+      const body = { slug: f.slug, title: f.title, category: f.category, type: f.type, tagline: f.tagline, image: f.image, detailImage: f.detailImage, liveUrl: f.liveUrl, overview: f.overview, challenge: f.challenge, solution: f.solution, services: csvList(f.services), stack: csvList(f.stack), highlights: lines(f.highlights), outcomes: lines(f.outcomes), published: f.published, seoTitle: f.seoTitle, seoDescription: f.seoDescription, ogImage: f.ogImage };
       await (project ? api(`projects/${project.id}`, { method: "PUT", body }) : api("projects", { body }));
       toast.success("Project saved");
       done();
     } catch (e) { fail(e); } finally { setBusy(false); }
   };
-  const T = ({ k, label, rows }: { k: keyof typeof f; label: string; rows?: number }) => (<div><Label>{label}</Label>{rows ? <textarea rows={rows} className={cn(inp, "resize-y")} value={f[k] as string} onChange={(e) => set(k, e.target.value)} /> : <input className={inp} value={f[k] as string} onChange={(e) => set(k, e.target.value)} />}</div>);
+  const T = ({ k, label, rows }: { k: keyof typeof f; label: string; rows?: number }) => <PField label={label} value={f[k] as string} onChange={(v) => set(k, v)} rows={rows} />;
   return (
     <Modal title={project ? "Edit project" : "Add project"} onClose={onClose} wide>
       <div className="grid gap-4 md:grid-cols-2">
-        <T k="title" label="Title" /><T k="slug" label="URL slug" /><T k="category" label="Category (filter)" /><T k="type" label="Type (e.g. SaaS platform)" />
-        <div className="md:col-span-2"><T k="tagline" label="Tagline" /></div>
+        {/* T is only a thin wrapper around the module-level PField, called as a function (not as <T/>) so inputs keep focus */}
+        {T({ k: "title", label: "Title" })}{T({ k: "slug", label: "URL slug" })}{T({ k: "category", label: "Category (filter)" })}{T({ k: "type", label: "Type (e.g. SaaS platform)" })}
+        <div className="md:col-span-2">{T({ k: "tagline", label: "Tagline" })}</div>
         <div className="md:col-span-2">
-          <Label>Cover image</Label>
-          <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {f.image && <img src={f.image} alt="" className="h-16 w-24 rounded-xl object-cover" />}
-            <input className={inp} placeholder="Image URL or upload" value={f.image} onChange={(e) => set("image", e.target.value)} />
-            <input ref={file} type="file" accept="image/*" hidden onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
-            <button type="button" className={btnGhost} onClick={() => file.current?.click()}><Upload className="size-4" /> Upload</button>
-          </div>
+          {T({ k: "liveUrl", label: "Website link (optional): adds a “Visit website” button on the project page" })}
+          <p className="mt-1.5 text-xs text-muted-foreground">Example: https://stackline.com . Leave empty to hide the button.</p>
         </div>
-        <div className="md:col-span-2"><T k="overview" label="Overview" rows={2} /></div>
-        <T k="challenge" label="Challenge" rows={4} /><T k="solution" label="Solution" rows={4} />
-        <T k="services" label="Services (comma separated)" /><T k="stack" label="Built with (comma separated)" />
-        <T k="highlights" label="Highlights (one per line)" rows={4} /><T k="outcomes" label="What it delivers (one per line)" rows={4} />
+        <div className="md:col-span-2 grid gap-4 md:grid-cols-2">
+          <ImageField label="Card image (portfolio list and homepage)" value={f.image} onChange={(v) => set("image", v)} hint="Shown on the portfolio cards. 4:5 or 16:10 both work." />
+          <ImageField label="Project page image (the big image on the case study page)" value={f.detailImage} onChange={(v) => set("detailImage", v)} hint="Best size 1600 × 900. Leave empty to reuse the card image." />
+        </div>
+        <div className="md:col-span-2">{T({ k: "overview", label: "Overview", rows: 2 })}</div>
+        {T({ k: "challenge", label: "Challenge", rows: 4 })}{T({ k: "solution", label: "Solution", rows: 4 })}
+        {T({ k: "services", label: "Services (comma separated)" })}{T({ k: "stack", label: "Built with (comma separated)" })}
+        {T({ k: "highlights", label: "Highlights (one per line)", rows: 4 })}{T({ k: "outcomes", label: "What it delivers (one per line)", rows: 4 })}
         <div className="md:col-span-2"><p className="mb-1 mt-2 text-sm font-semibold">SEO &amp; social sharing (optional)</p><p className="text-xs text-muted-foreground">Leave empty to generate them from the project details.</p></div>
-        <T k="seoTitle" label="Meta title" /><T k="ogImage" label="Social thumbnail URL (defaults to the cover image)" />
-        <div className="md:col-span-2"><T k="seoDescription" label="Meta description" rows={2} /></div>
+        {T({ k: "seoTitle", label: "Meta title" })}
+        <ImageField label="Social thumbnail (defaults to the card image)" value={f.ogImage} onChange={(v) => set("ogImage", v)} hint="Best size 1200 × 630." />
+        <div className="md:col-span-2">{T({ k: "seoDescription", label: "Meta description", rows: 2 })}</div>
         <div className="md:col-span-2"><Switch on={f.published} onChange={(v) => set("published", v)} label="Published on the website" /></div>
       </div>
       <div className="mt-6 flex justify-end gap-2"><button className={btnGhost} onClick={onClose}>Cancel</button><button className={btnPrimary} disabled={busy} onClick={save}>{busy ? "Saving…" : "Save project"}</button></div>
@@ -648,6 +654,7 @@ function Account({ me, reload }: { me: PUser; reload: () => void }) {
 const TABS = [
   { id: "overview", label: "Overview", icon: LayoutDashboard, desc: "What needs your attention today" },
   { id: "leads", label: "Leads", icon: Inbox, desc: "Enquiries and quote requests from the website" },
+  { id: "analytics", label: "Visitors", icon: Activity, desc: "Who visits the site, which pages they open and where they come from", admin: true },
   { id: "portfolio", label: "Portfolio", icon: FolderKanban, desc: "Case studies shown on the website" },
   { id: "visual", label: "Edit with Visual", icon: MousePointerClick, desc: "Click text on the real page and edit it live" },
   { id: "content", label: "Content & menu", icon: FileEdit, desc: "Edit the text of every page, the menu, footer links and business details" },
@@ -730,14 +737,18 @@ export function AdminDashboard() {
           {me.mustChangePassword && tab !== "settings" && (
             <button onClick={() => go("settings", "account")} className="mb-5 flex w-full items-center gap-3 rounded-2xl bg-primary/12 px-5 py-4 text-left text-sm text-primary"><AlertTriangle className="size-5 shrink-0" /> You are using a temporary password. Change it now.</button>
           )}
-          {tab === "overview" && <Overview me={me} leads={leads} projects={projects} users={users} settings={settings} chat={chat} go={go} />}
-          {tab === "leads" && <Leads leads={leads} templates={templates} reload={reload} />}
-          {tab === "portfolio" && <Portfolio projects={projects} reload={reload} />}
-          {tab === "content" && <ContentTab />}
-          {tab === "seo" && <SeoTab />}
-          {tab === "branding" && <BrandingTab />}
-          {tab === "users" && me.role === "admin" && <UsersTab me={me} users={users} reload={reload} />}
-          {tab === "settings" && <SettingsTab me={me} settings={settings} templates={templates} chat={chat} sub={sub} setSub={setSub} reload={reload} />}
+          {/* each tab fades up when opened */}
+          <div key={tab} className="adm-in">
+            {tab === "overview" && <Overview me={me} leads={leads} projects={projects} users={users} settings={settings} chat={chat} go={go} />}
+            {tab === "leads" && <Leads leads={leads} templates={templates} reload={reload} />}
+            {tab === "analytics" && me.role === "admin" && <AnalyticsTab />}
+            {tab === "portfolio" && <Portfolio projects={projects} reload={reload} />}
+            {tab === "content" && <ContentTab />}
+            {tab === "seo" && <SeoTab />}
+            {tab === "branding" && <BrandingTab />}
+            {tab === "users" && me.role === "admin" && <UsersTab me={me} users={users} reload={reload} />}
+            {tab === "settings" && <SettingsTab me={me} settings={settings} templates={templates} chat={chat} sub={sub} setSub={setSub} reload={reload} />}
+          </div>
         </main>
       </div>
 

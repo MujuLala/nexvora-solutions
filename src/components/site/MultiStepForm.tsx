@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, BarChart2, Check, FileText, Globe, Layout, Pen, Send, TrendingUp } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { Txt } from "./ContentProvider";
 
 /* ─── Storage (read by /admin) ─────────────────────────────────────────── */
 export interface Submission {
@@ -425,15 +426,15 @@ export function MultiStepForm() {
 
         <div className="mt-8 flex items-center justify-between">
           <button type="button" onClick={() => go(step - 1)} disabled={step === 0} className="flex items-center gap-2 rounded-full bg-graphite px-5 py-3 text-sm font-medium transition-colors hover:bg-[#262626] disabled:invisible">
-            <ArrowLeft className="size-4" /> Back
+            <ArrowLeft className="size-4" /> <Txt k="quote.form.back" />
           </button>
           {step < STEPS.length - 1 ? (
             <button type="button" onClick={next} className="flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background transition-colors hover:bg-white">
-              Continue <ArrowRight className="size-4" />
+              <Txt k="quote.form.next" /> <ArrowRight className="size-4" />
             </button>
           ) : (
             <button type="button" onClick={submit} disabled={busy} className="flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-semibold text-background transition-colors hover:bg-white disabled:opacity-60">
-              {busy ? "Sending…" : "Send request"} <Send className="size-4" />
+              {busy ? "Sending…" : <Txt k="quote.form.submit" />} <Send className="size-4" />
             </button>
           )}
         </div>

@@ -45,6 +45,8 @@ const nextConfig = {
     const to = "https://tailorx.nexvorasolutions.tech";
     const TX_APK = "https://drive.google.com/file/d/19FcZf6hgSoc1UyYrkhTCRIJV_Zhl80dW/view?usp=sharing";
     return [
+      // the Products page was removed: send old links home
+      { source: "/products", has: main, destination: "/", permanent: true },
       // the Android APK now lives on Google Drive: old download links still work
       { source: "/:dir(download|tailorx)/TailorX.apk", destination: TX_APK, permanent: false },
       { source: "/tailorx", has: main, destination: `${to}/`, permanent: true },

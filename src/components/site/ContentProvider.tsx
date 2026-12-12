@@ -51,6 +51,37 @@ export function Txt({ k }: { k: string }) {
   );
 }
 
+/**
+ * Editable picture (key kind "image"). Shows `fallback` (e.g. initials) while no image is set; in the Visual editor an
+ * empty slot is still a clickable box, so it can be filled from the side panel.
+ */
+export function Pic({ k, alt, className, initialsOf }: { k: string; alt: string; className?: string; initialsOf?: string }) {
+  const site = useSite();
+  const src = textOf(site, k);
+  const editing = useEditMode();
+  if (!src) {
+    const initials = initialsOf
+      ? textOf(site, initialsOf)
+          .split(/\s+/)
+          .map((w) => w[0] ?? "")
+          .join("")
+          .replace(/[^\p{L}]/gu, "")
+          .slice(0, 2)
+          .toUpperCase()
+      : "";
+    return (
+      <span data-edit-key={k} data-edit-label={FIELD_MAP[k]?.label} className={cn("flex select-none items-center justify-center", className)}>
+        <span aria-hidden className="display-xl text-muted-foreground/30">
+          {initials}
+        </span>
+        {editing && <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground">Click to add a photo</span>}
+      </span>
+    );
+  }
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img data-edit-key={k} data-edit-label={FIELD_MAP[k]?.label} src={src} alt={alt} loading="lazy" decoding="async" className={className} />;
+}
+
 /** Editable heading: one <Line> per row; *word* = accent, ~word~ = muted. GSAP reveals it via data-lines. */
 export function Heading({ k, as: Tag = "h2", className, lines = "" }: { k: string; as?: ElementType; className?: string; lines?: string }) {
   const raw = textOf(useSite(), k);

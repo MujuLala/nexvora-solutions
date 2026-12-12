@@ -15,10 +15,12 @@ type Props = {
   cursor?: string;
   type?: "button" | "submit";
   disabled?: boolean;
+  /** opens href in a new tab (for links to other websites) */
+  external?: boolean;
 };
 
 /** Pill button with a GSAP magnetic pull: the button and its label follow the pointer, then spring back. */
-export function CtaButton({ children, variant = "solid", href, onClick, className, cursor, type = "button", disabled }: Props) {
+export function CtaButton({ children, variant = "solid", href, onClick, className, cursor, type = "button", disabled, external }: Props) {
   const el = useRef<HTMLElement | null>(null);
   const inner = useRef<HTMLSpanElement>(null);
   const solid = variant === "solid";
@@ -70,6 +72,13 @@ export function CtaButton({ children, variant = "solid", href, onClick, classNam
   );
 
   const cls = cn("group btn-base", solid ? "btn-solid" : "btn-outline", disabled && "pointer-events-none opacity-50", className);
+  if (href && external) {
+    return (
+      <a ref={(n) => { el.current = n; }} href={href} target="_blank" rel="noopener noreferrer" data-cursor={cursor} className={cls}>
+        {body}
+      </a>
+    );
+  }
   if (href) {
     return (
       <Link ref={(n) => { el.current = n; }} href={href} data-cursor={cursor} className={cls}>

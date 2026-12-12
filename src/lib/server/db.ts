@@ -11,7 +11,8 @@ import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 let client: NeonQueryFunction<false, false> | null = null;
 let ready: Promise<void> | null = null;
 
-export const hasDb = () => Boolean(process.env["DATABASE_URL"]);
+// a real connection string only: DATABASE_URL=off (or anything else) keeps the JSON files, so local tests can never touch the live database
+export const hasDb = () => /^postgres(ql)?:\/\//i.test(process.env["DATABASE_URL"] ?? "");
 
 export async function db(): Promise<NeonQueryFunction<false, false>> {
   if (!client) client = neon(process.env["DATABASE_URL"]!);

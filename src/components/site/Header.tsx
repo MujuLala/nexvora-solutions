@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowRight, ArrowUpRight, BarChart2, FileText, Globe, Layout, Mail, MapPin, Pen, Phone, TrendingUp } from "lucide-react";
 import { Logo } from "./Logo";
 import { Roll } from "./Roll";
-import { useSite } from "./ContentProvider";
+import { Txt, useSite } from "./ContentProvider";
 import { CtaButton } from "./CtaButton";
 import { scrollToId } from "@/lib/smooth-scroll";
 import { SERVICE_LINKS, SITE } from "@/lib/site";
@@ -253,7 +253,7 @@ export function Header() {
                 <Phone className="size-4" /> {business.phoneDisplay}
               </a>
               <CtaButton href="/get-quote" className="hidden !h-11 !pl-5 !text-sm sm:inline-flex">
-                Get a Quote
+                <Txt k="footer.header.cta" />
               </CtaButton>
               <button
                 onClick={() => setOpen((o) => !o)}

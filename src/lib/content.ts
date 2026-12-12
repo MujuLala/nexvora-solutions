@@ -7,7 +7,8 @@
  */
 import { SITE } from "./site";
 
-export type FieldKind = "heading" | "text" | "line";
+/** image: the value is an image URL (uploaded from the dashboard or the Visual editor) */
+export type FieldKind = "heading" | "text" | "line" | "image";
 export type Field = { key: string; page: string; label: string; kind: FieldKind; def: string };
 
 const F = (page: string, key: string, label: string, kind: FieldKind, def: string): Field => ({ key: `${page}.${key}`, page, label, kind, def });
@@ -33,6 +34,9 @@ export const FIELDS: Field[] = [
   F("home", "cms.sub", "CMS paragraph", "text", "WordPress, Shopify, Webflow, Strapi and more. Our developers build, migrate and manage the platform your team can run without us."),
   F("home", "work.title", "Case studies headline", "heading", "Case studies\nthat *refuse* to blend in"),
   F("home", "work.cta", "Case studies button", "line", "View all work"),
+  F("home", "cms.cta", "CMS section main button", "line", "Plan your CMS build"),
+  F("home", "cms.call", "CMS section call button (the phone number follows)", "line", "Call"),
+  F("home", "process.cta", "Process section button", "line", "Start with a call"),
   F("home", "why.title", "Why us headline", "heading", "More than\ndigital services.\n~A~ *partner* ~in your progress.~"),
   F("home", "why.sub", "Why us paragraph", "text", "We are a small senior team, working with clients worldwide, that treats your business like our own. We plan before we build, show our work as we go, and stay close after launch, so what we make keeps earning its place long after the first release."),
   F("home", "process.title", "Process headline", "heading", "From first call\nto *compound*\n~growth.~"),
@@ -53,6 +57,11 @@ export const FIELDS: Field[] = [
   F("portfolio", "hero.sub", "Page intro", "text", "A look at the kind of products, stores and campaigns we design, build and grow. Open any project for the full story."),
   F("portfolio", "cta.title", "Bottom call-to-action", "heading", "Your project\ncould be *next.*"),
   F("portfolio", "cta.button", "Bottom button", "line", "Start a project"),
+  F("portfolio", "case.back", "Project page: back link", "line", "← All case studies"),
+  F("portfolio", "case.next", "Project page: next label", "line", "Next case study"),
+  F("portfolio", "case.visit", "Project page: website button", "line", "Visit website"),
+  F("portfolio", "case.cta.title", "Project page: call-to-action", "line", "Want a result like this?"),
+  F("portfolio", "case.cta.button", "Project page: button", "line", "Get a free quote"),
 
   /* about */
   F("about", "hero.label", "Small label", "line", "About Nexvora"),
@@ -64,6 +73,31 @@ export const FIELDS: Field[] = [
   F("about", "studio.title", "Studio headline", "heading", "Lean team.\n*Big output.*"),
   F("about", "studio.p1", "Studio paragraph 1", "text", "A lean team of designers, developers and marketers who refuse to settle for average. No layers of management, no account handlers, no handoffs to juniors — just senior people doing the work."),
   F("about", "studio.p2", "Studio paragraph 2", "text", "We're small by design. It means every client gets our full attention, faster decisions, and a team that's genuinely invested in the outcome. When you work with Nexvora, you're working directly with the people building your product."),
+  F("about", "mission.label", "Mission label", "line", "Our mission"),
+  F("about", "values.label", "Values label", "line", "What we stand for"),
+  F("about", "value.1.title", "Value 1: title", "line", "Innovation"),
+  F("about", "value.1.text", "Value 1: text", "text", "We stay ahead of the curve — experimenting with emerging technologies and design patterns so our clients always benefit from what's next, not what's comfortable."),
+  F("about", "value.2.title", "Value 2: title", "line", "Transparency"),
+  F("about", "value.2.text", "Value 2: text", "text", "No black boxes. You see the work, the reasoning, and the results at every step. We write in plain language, report in real numbers, and have honest conversations when things need to change."),
+  F("about", "value.3.title", "Value 3: title", "line", "Results"),
+  F("about", "value.3.text", "Value 3: text", "text", "Beautiful work that doesn't perform is decoration. Every project is defined by clear goals and measured against them — traffic, conversions, revenue. We win when you win."),
+  F("about", "studio.label", "Studio label", "line", "The studio"),
+  F("about", "stat.1.value", "Stat 1: number", "line", "50+"),
+  F("about", "stat.1.label", "Stat 1: label", "line", "Projects delivered"),
+  F("about", "stat.2.value", "Stat 2: number", "line", "98%"),
+  F("about", "stat.2.label", "Stat 2: label", "line", "Client satisfaction"),
+  F("about", "stat.3.value", "Stat 3: number", "line", "5★"),
+  F("about", "stat.3.label", "Stat 3: label", "line", "Average rating"),
+  F("about", "team.title", "Team headline", "heading", "The people\n*behind Nexvora.*"),
+  F("about", "team.sub", "Team paragraph", "text", "Two people, one standard: you talk directly to the ones who build your project."),
+  F("about", "team.1.image", "Team card 1: photo (Mujahid H.)", "image", "/images/team-mujahid.webp"),
+  F("about", "team.1.name", "Team card 1: name", "line", "Mujahid H."),
+  F("about", "team.1.role", "Team card 1: role", "line", "Co-founder"),
+  F("about", "team.1.bio", "Team card 1: short bio", "text", "Leads development: websites, web apps and the products we build and run ourselves, like TailorX."),
+  F("about", "team.2.image", "Team card 2: photo (Ahmed Meer)", "image", ""),
+  F("about", "team.2.name", "Team card 2: name", "line", "Ahmed Meer"),
+  F("about", "team.2.role", "Team card 2: role", "line", "Co-founder"),
+  F("about", "team.2.bio", "Team card 2: short bio", "text", "Works with clients on planning, design and growth, from the first call to launch day."),
   F("about", "cta.title", "Bottom call-to-action", "heading", "Let's build\n*something great.*"),
   F("about", "cta.button", "Bottom button", "line", "Work with us"),
 
@@ -71,13 +105,19 @@ export const FIELDS: Field[] = [
   F("contact", "hero.label", "Small label", "line", "Contact"),
   F("contact", "hero.title", "Page headline", "heading", "Let's talk\n*about it.*"),
   F("contact", "hero.sub", "Page intro", "text", "Questions, ideas or a full brief: send it over. Prefer to talk? Call or WhatsApp us any working day."),
+  F("contact", "form.note", "Form note next to the button", "line", "We reply within one working day. No spam, ever."),
+  F("contact", "form.submit", "Form button", "line", "Send message"),
 
   /* quote */
   F("quote", "hero.label", "Small label", "line", "Start a project"),
   F("quote", "hero.title", "Page headline", "heading", "Let's build *something great*"),
   F("quote", "hero.sub", "Page intro", "text", "Tell us about your company and goals. We'll craft a tailored proposal within 48 hours."),
+  F("quote", "form.back", "Form: Back button", "line", "Back"),
+  F("quote", "form.next", "Form: Continue button", "line", "Continue"),
+  F("quote", "form.submit", "Form: Send button", "line", "Send request"),
 
   /* footer */
+  F("footer", "header.cta", "Header button", "line", "Get a Quote"),
   F("footer", "cta.title", "Top call-to-action", "heading", "Have a project in mind? *Let's talk.*"),
   F("footer", "tagline", "Footer tagline", "heading", "Websites, software and growth, *built for clients worldwide.*"),
   F("footer", "copyright", "Copyright line (year is added automatically)", "line", "Nexvora Solutions. All rights reserved."),
@@ -90,7 +130,6 @@ export type NavLink = { label: string; href: string; mega?: boolean };
 export const DEFAULT_NAV: NavLink[] = [
   { label: "Services", href: "/services", mega: true },
   { label: "Portfolio", href: "/portfolio" },
-  { label: "Products", href: "/products" },
   { label: "Process", href: "/#process" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -104,7 +143,6 @@ export const SEO_PAGES: { key: string; label: string; path: string; brand?: "tai
   { key: "home", label: "Homepage", path: "/" },
   { key: "services", label: "Services", path: "/services" },
   { key: "portfolio", label: "Portfolio", path: "/portfolio" },
-  { key: "products", label: "Products", path: "/products" },
   { key: "about", label: "About", path: "/about" },
   { key: "contact", label: "Contact", path: "/contact" },
   { key: "quote", label: "Get a quote", path: "/get-quote" },
@@ -128,12 +166,6 @@ export const SEO_DEFAULTS: Record<string, PageSeo> = {
   portfolio: {
     title: "Portfolio & Case Studies",
     description: "Case studies from Nexvora Solutions: SaaS platforms, e-commerce storefronts, CMS websites and Meta Ads campaigns designed, built and grown for ambitious brands.",
-    ogImage: "",
-    noindex: false,
-  },
-  products: {
-    title: "Our Products: TailorX and More",
-    description: "Software built and run by Nexvora Solutions, starting with TailorX, the app for tailor shops and boutiques. Android and web, free to start.",
     ogImage: "",
     noindex: false,
   },
@@ -238,8 +270,9 @@ export function mergeSiteConfig(saved: Partial<SiteConfig> | null | undefined): 
     logoUrl: s.logoUrl ?? d.logoUrl,
     faviconUrl: s.faviconUrl ?? d.faviconUrl,
     business: { ...d.business, ...(s.business ?? {}) },
-    nav: s.nav?.length ? s.nav : d.nav,
-    footerLinks: s.footerLinks ?? d.footerLinks,
+    // the Products page was removed: drop its link from a menu saved before that
+    nav: s.nav?.length ? s.nav.filter((l) => l.href !== "/products") : d.nav,
+    footerLinks: (s.footerLinks ?? d.footerLinks).filter((l) => l.href !== "/products"),
     text: s.text ?? {},
     seo: { ...d.seo, ...(s.seo ?? {}), pages },
     faqs: s.faqs ?? [],

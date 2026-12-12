@@ -157,7 +157,9 @@ export function ContentTab() {
                       </button>
                     )}
                   </div>
-                  {f.kind === "line" ? (
+                  {f.kind === "image" ? (
+                    <ImageField label="" value={v} onChange={(x) => setText(f.key, x)} hint="Portrait photo, best 800 × 1000. Uploads are converted to WebP automatically." />
+                  ) : f.kind === "line" ? (
                     <input className={inp} value={v} onChange={(e) => setText(f.key, e.target.value)} />
                   ) : (
                     <textarea rows={f.kind === "heading" ? Math.max(2, v.split("\n").length) : 4} className={cn(inp, "resize-y")} value={v} onChange={(e) => setText(f.key, e.target.value)} />

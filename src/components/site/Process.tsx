@@ -80,7 +80,9 @@ export function Process() {
               <span className="mono-label pb-2">/ 05</span>
             </div>
             <div data-fade className="mt-8">
-              <CtaButton href="/get-quote">Start with a call</CtaButton>
+              <CtaButton href="/get-quote">
+                <Txt k="home.process.cta" />
+              </CtaButton>
             </div>
           </div>
         </div>

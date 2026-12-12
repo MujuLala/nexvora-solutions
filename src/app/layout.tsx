@@ -7,7 +7,8 @@ import { SiteShell } from "@/components/site/SiteShell";
 import { ContentProvider } from "@/components/site/ContentProvider";
 import { JsonLd } from "@/components/site/JsonLd";
 import { MetaPixel } from "@/components/site/MetaPixel";
-import { SITE } from "@/lib/site";
+import { Analytics } from "@/components/site/Analytics";
+import { ICON_VERSION, SITE } from "@/lib/site";
 import { getSiteConfig } from "@/lib/server/store";
 import { customSchema, siteSchema } from "@/lib/server/seo";
 
@@ -27,7 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const home = cfg.seo.pages["home"]!;
   const tw = cfg.seo.twitterHandle.trim();
   const og = cfg.seo.pages["home"]!.ogImage || cfg.seo.defaultOgImage || "/images/nexvora-logo-transparent.png";
-  const favicon = cfg.faviconUrl || "/favicon.png";
+  // uploaded icons already have a unique file name; the bundled one gets ?v=<deploy> so a new icon is not hidden by the browser cache
+  const base = cfg.faviconUrl || "/favicon.png";
+  const favicon = base.startsWith("/api/media/") || base.includes("?") ? base : `${base}?v=${ICON_VERSION}`;
   return {
     metadataBase: new URL(SITE.url),
     title: { default: home.title, template: cfg.seo.titleTemplate },
@@ -46,7 +49,7 @@ export async function generateMetadata(): Promise<Metadata> {
       googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
     },
     category: "technology",
-    icons: { icon: favicon, apple: favicon },
+    icons: { icon: [{ url: favicon }], shortcut: [{ url: favicon }], apple: [{ url: favicon }] },
   };
 }
 
@@ -70,6 +73,8 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <ContentProvider config={cfg}>
           <SiteShell productHost={productHost}>{children}</SiteShell>
+          {/* page views for Dashboard > Visitors (first-party; the dashboard and editor preview are skipped) */}
+          <Analytics />
           {/* Meta Pixel (Dashboard > SEO & social): the agency site only, not the TailorX pages */}
           {productHost ? null : <MetaPixel id={cfg.tracking.metaPixelId} />}
         </ContentProvider>

@@ -174,9 +174,11 @@ export function CmsOrbit() {
       </ul>
 
       <div data-fade className="mx-auto mt-10 flex max-w-[1440px] flex-wrap items-center gap-4">
-        <CtaButton href="/get-quote">Plan your CMS build</CtaButton>
+        <CtaButton href="/get-quote">
+          <Txt k="home.cms.cta" />
+        </CtaButton>
         <CtaButton variant="outline" href={`tel:${SITE.phone}`}>
-          Call {SITE.phoneDisplay}
+          <Txt k="home.cms.call" /> {SITE.phoneDisplay}
         </CtaButton>
       </div>
     </section>

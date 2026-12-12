@@ -3,6 +3,7 @@ import { z } from "zod";
 import { SITE } from "@/lib/site";
 import { createLead } from "@/lib/server/leads";
 import { throttle } from "@/lib/server/auth";
+import { setIdentity } from "@/lib/server/store";
 
 export const runtime = "nodejs";
 
@@ -32,6 +33,9 @@ export async function POST(req: Request) {
 
   try {
     await createLead({ kind: data.kind, name: data.name, email: data.email, phone: data.phone, message: data.message, services: data.services, details: data.details });
+    // a visitor who accepted cookies is now a known person: Dashboard > Visitors shows their name on everything they viewed
+    const vid = /(?:^|;\s*)nx_vid=([\w-]{8,64})/.exec(req.headers.get("cookie") ?? "")?.[1];
+    if (vid) await setIdentity(vid, { name: data.name, email: data.email, at: new Date().toISOString() }).catch(() => {});
   } catch (err) {
     console.error("[contact] could not save lead", err);
     return NextResponse.json({ ok: false, error: `We could not save that just now. Please call ${SITE.phoneDisplay}.` }, { status: 500 });

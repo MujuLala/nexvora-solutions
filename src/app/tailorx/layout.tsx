@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Poppins } from "next/font/google";
 import { TxHeader, TxFooter } from "@/components/tailorx/TxChrome";
 import { TX } from "@/lib/tailorx";
+import { ICON_VERSION } from "@/lib/site";
 import { getSiteConfig } from "@/lib/server/store";
 import "./tailorx.css";
 
@@ -10,7 +11,7 @@ import "./tailorx.css";
 const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], display: "swap", variable: "--font-tx" });
 
 export const metadata: Metadata = {
-  icons: { icon: "/tailorx/icon.png", apple: "/tailorx/icon.png" },
+  icons: { icon: [{ url: `/tailorx/icon.png?v=${ICON_VERSION}` }], shortcut: [{ url: `/tailorx/icon.png?v=${ICON_VERSION}` }], apple: [{ url: `/tailorx/icon.png?v=${ICON_VERSION}` }] },
   applicationName: TX.fullName,
 };
 

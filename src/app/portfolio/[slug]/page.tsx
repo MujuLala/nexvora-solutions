@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Line } from "@/components/site/Line";
 import { CtaButton } from "@/components/site/CtaButton";
+import { Txt } from "@/components/site/ContentProvider";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/server/store";
 
 export const dynamic = "force-dynamic";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     title: p.seoTitle || `${p.title}: ${p.type} Case Study`,
     description: p.seoDescription || `${p.overview} A Nexvora Solutions case study.`,
     path: `/portfolio/${p.slug}`,
-    ogImage: p.ogImage || p.image,
+    ogImage: p.ogImage || p.detailImage || p.image,
     type: "article",
   });
 }
@@ -56,7 +57,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       <section className="px-5 pb-10 pt-36 md:px-10 md:pt-44">
         <div className="mx-auto max-w-[1440px]">
           <Link href="/portfolio" data-hero-fade className="mono-label transition-colors hover:text-foreground">
-            ← All case studies
+            <Txt k="portfolio.case.back" />
           </Link>
           <h1 data-lines="hero" className="display-xl mt-6 max-w-5xl">
             <Line>{p.title}</Line>
@@ -77,12 +78,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
               </div>
             ))}
           </dl>
+          {p.liveUrl && (
+            <div data-hero-fade className="mt-10">
+              <CtaButton href={p.liveUrl} external>
+                <Txt k="portfolio.case.visit" />
+              </CtaButton>
+            </div>
+          )}
         </div>
       </section>
 
       <section className="px-5 md:px-10">
         <div data-fade className="relative mx-auto aspect-[16/9] max-w-[1440px] overflow-hidden rounded-[2rem] bg-charcoal">
-          <Image src={p.image || "/images/work-saas.webp"} alt={`${p.title} ${p.type} case study`} fill priority sizes="100vw" className="object-cover" />
+          <Image src={p.detailImage || p.image || "/images/work-saas.webp"} alt={`${p.title} ${p.type} case study`} fill priority sizes="100vw" className="object-cover" />
         </div>
       </section>
 
@@ -133,15 +141,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <div className="mx-auto grid max-w-[1440px] gap-4 md:grid-cols-2">
           <Link href={`/portfolio/${next.slug}`} data-cursor="Next" className="group flex items-center justify-between gap-6 rounded-[2rem] bg-charcoal p-8 transition-colors hover:bg-graphite md:p-12">
             <span>
-              <span className="mono-label">Next case study</span>
+              <span className="mono-label"><Txt k="portfolio.case.next" /></span>
               <span className="display-md mt-2 block">{next.title}</span>
             </span>
             <ArrowUpRight className="size-8 shrink-0" />
           </Link>
           <div className="flex flex-col items-start justify-between gap-6 rounded-[2rem] bg-foreground p-8 text-background md:p-12">
-            <p className="display-md">Want a result like this?</p>
+            <p className="display-md"><Txt k="portfolio.case.cta.title" /></p>
             <CtaButton href="/get-quote" className="!bg-background !text-foreground">
-              Get a free quote
+              <Txt k="portfolio.case.cta.button" />
             </CtaButton>
           </div>
         </div>

@@ -14,6 +14,7 @@ import {
 } from "@/lib/server/store";
 import { baseVars, renderTemplate, sendMail } from "@/lib/server/mailer";
 import { leadVars } from "@/lib/server/leads";
+import { analytics } from "@/lib/server/analytics";
 import { FIELD_MAP, mergeSiteConfig } from "@/lib/content";
 import sharp from "sharp";
 
@@ -32,6 +33,15 @@ const projectSchema = z.object({
   type: z.string().trim().max(120).default(""),
   tagline: z.string().trim().max(200).default(""),
   image: z.string().trim().max(500).default(""),
+  detailImage: z.string().trim().max(500).default(""),
+  // empty, or a full http(s) link: "example.com" is completed to https://example.com
+  liveUrl: z
+    .string()
+    .trim()
+    .max(300)
+    .default("")
+    .transform((v) => (v && !/^https?:\/\//i.test(v) ? `https://${v}` : v))
+    .refine((v) => !v || /^https?:\/\/[^\s.]+\.[^\s]+$/i.test(v), "Website link must look like https://example.com"),
   services: z.array(z.string().trim().max(80)).max(20).default([]),
   stack: z.array(z.string().trim().max(60)).max(30).default([]),
   overview: z.string().trim().max(2000).default(""),
@@ -107,6 +117,14 @@ async function handle(req: NextRequest, ctx: { params: Promise<{ path: string[] 
   const adminOnly = () => (isAdmin ? null : bad("Admins only", 403));
 
   if (root === "me" && method === "GET") return json({ user: toPublic(me) });
+
+  /* ── visitor analytics (admins only: it contains IP addresses) ── */
+  if (root === "analytics" && method === "GET") {
+    const deny = adminOnly();
+    if (deny) return deny;
+    const days = Math.min(90, Math.max(1, Number(new URL(req.url).searchParams.get("days") ?? 7) || 7));
+    return json(await analytics(days));
+  }
 
   if (root === "password" && method === "POST") {
     const b = z.object({ current: z.string(), next: z.string().min(8, "Use at least 8 characters").max(100) }).safeParse(await req.json().catch(() => ({})));

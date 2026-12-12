@@ -218,7 +218,7 @@ export function VisualEditor({ onClose }: { onClose: () => void }) {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="font-semibold">{sel.label}</p>
-                      <p className="text-xs text-muted-foreground">{sel.kind === "heading" ? "Heading" : sel.kind === "line" ? "Button / label" : "Paragraph"}</p>
+                      <p className="text-xs text-muted-foreground">{sel.kind === "heading" ? "Heading" : sel.kind === "line" ? "Button / label" : sel.kind === "image" ? "Photo" : "Paragraph"}</p>
                     </div>
                     {changed && (
                       <button onClick={() => restore(selected)} className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary">
@@ -226,7 +226,9 @@ export function VisualEditor({ onClose }: { onClose: () => void }) {
                       </button>
                     )}
                   </div>
-                  {sel.kind === "line" ? (
+                  {sel.kind === "image" ? (
+                    <ImageField label="" value={value} onChange={(v) => edit(selected, v)} hint="Upload a photo or paste an image URL. Best 800 × 1000." />
+                  ) : sel.kind === "line" ? (
                     <input className={inp} value={value} onChange={(e) => edit(selected, e.target.value)} autoFocus />
                   ) : (
                     <textarea rows={sel.kind === "heading" ? Math.max(3, value.split("\n").length + 1) : 8} className={cn(inp, "resize-y")} value={value} onChange={(e) => edit(selected, e.target.value)} autoFocus />

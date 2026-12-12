@@ -48,8 +48,8 @@ export const DEFAULT_SETTINGS: Settings = {
   fromEmail: "hello@nexvorasolutions.tech",
   notifyTo: "hello@nexvorasolutions.tech",
   autoReply: true,
-  autoReplyTemplateId: "tpl-lead-ack",
-  notifyTemplateId: "tpl-lead-notify",
+  autoReplyTemplateId: "tpl-lead-ack-v2",
+  notifyTemplateId: "tpl-lead-notify-v2",
   smtp: { host: "", port: 587, secure: false, user: "", pass: "" },
   resendApiKey: "",
 };
@@ -127,6 +127,16 @@ export async function updateLead(id: string, fn: (l: Lead) => void) {
   });
 }
 
+/* ── visitor identities: who a tracked visitor turned out to be (set when they send a form) ── */
+export type Identity = { name: string; email: string; at: string };
+export const getIdentities = () => readJson<Record<string, Identity>>("identities", {});
+export const setIdentity = (vid: string, who: Identity) =>
+  withLock("identities", async () => {
+    const all = await readJson<Record<string, Identity>>("identities", {});
+    all[vid] = who;
+    await writeJson("identities", all);
+  });
+
 /* ── projects (portfolio CMS) ── */
 export async function getAllProjects(): Promise<Project[]> {
   const p = await readJson<Project[] | null>("projects", null);
@@ -139,16 +149,24 @@ export const getProjectBySlug = async (slug: string) => (await getPublishedProje
 export const saveProjects = (p: Project[]) => withLock("projects", () => writeJson("projects", p));
 
 /* ── settings + templates ── */
+/** the built-in templates that replaced older ones: settings still pointing at an old default move to the new one */
+const TEMPLATE_UPGRADES: Record<string, string> = { "tpl-lead-ack": "tpl-lead-ack-v2", "tpl-lead-notify": "tpl-lead-notify-v2" };
+
 export async function getSettings(): Promise<Settings> {
   const s = await readJson<Partial<Settings>>("settings", {});
-  return { ...DEFAULT_SETTINGS, ...s, smtp: { ...DEFAULT_SETTINGS.smtp, ...(s.smtp ?? {}) } };
+  const merged = { ...DEFAULT_SETTINGS, ...s, smtp: { ...DEFAULT_SETTINGS.smtp, ...(s.smtp ?? {}) } };
+  merged.autoReplyTemplateId = TEMPLATE_UPGRADES[merged.autoReplyTemplateId] ?? merged.autoReplyTemplateId;
+  merged.notifyTemplateId = TEMPLATE_UPGRADES[merged.notifyTemplateId] ?? merged.notifyTemplateId;
+  return merged;
 }
 export const saveSettings = (s: Settings) => withLock("settings", () => writeJson("settings", s));
 
 export async function getTemplates(): Promise<Template[]> {
   const saved = await readJson<Template[] | null>("templates", null);
-  if (saved) return saved;
-  return DEFAULT_TEMPLATES;
+  if (!saved) return DEFAULT_TEMPLATES;
+  // built-in templates added later (new designs) appear for everyone; edited or custom ones are left as they are
+  const have = new Set(saved.map((t) => t.id));
+  return [...saved, ...DEFAULT_TEMPLATES.filter((t) => !have.has(t.id))];
 }
 export const saveTemplates = (t: Template[]) => withLock("templates", () => writeJson("templates", t));
 

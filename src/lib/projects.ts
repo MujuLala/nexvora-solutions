@@ -7,6 +7,10 @@ export type Project = {
   tagline: string;
   /** public URL: /images/... (bundled) or /api/media/... (uploaded from the dashboard) */
   image: string;
+  /** the big image on the project's own page; empty = use `image` */
+  detailImage?: string;
+  /** link to the live website of this project (shown as a "Visit website" button on its page); empty = none */
+  liveUrl?: string;
   services: string[];
   stack: string[];
   overview: string;

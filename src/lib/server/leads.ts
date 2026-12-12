@@ -1,9 +1,10 @@
 import { randomUUID } from "crypto";
 import { addLead, getSettings, getTemplates, updateLead, type Lead } from "./store";
-import { renderTemplate, sendMail } from "./mailer";
+import { effectiveSettings, renderTemplate, sendMail } from "./mailer";
 
 export const leadVars = (l: Pick<Lead, "name" | "email" | "phone" | "message" | "services" | "kind" | "details">) => ({
   name: l.name,
+  firstName: l.name.trim().split(/\s+/)[0] ?? l.name,
   email: l.email,
   phone: l.phone || "-",
   company: l.details["Company"] ?? "-",
@@ -17,7 +18,8 @@ export async function createLead(input: Omit<Lead, "id" | "createdAt" | "status"
   const lead: Lead = { ...input, id: randomUUID(), createdAt: new Date().toISOString(), status: "new", emailLog: [] };
   await addLead(lead);
 
-  const [settings, templates] = await Promise.all([getSettings(), getTemplates()]);
+  const [saved, templates] = await Promise.all([getSettings(), getTemplates()]);
+  const settings = effectiveSettings(saved); // SMTP_* environment variables win over the dashboard
   if (settings.provider === "none") return lead;
   const log: string[] = [];
   const vars = leadVars(lead);
@@ -31,7 +33,8 @@ export async function createLead(input: Omit<Lead, "id" | "createdAt" | "status"
   const ack = templates.find((t) => t.id === settings.autoReplyTemplateId);
   if (settings.autoReply && ack) {
     const m = renderTemplate(ack, vars);
-    const r = await sendMail({ to: lead.email, subject: m.subject, html: m.html });
+    // replies go to the team inbox, not to the no-reply style sender address
+    const r = await sendMail({ to: lead.email, subject: m.subject, html: m.html, replyTo: settings.notifyTo || settings.fromEmail, auto: true });
     log.push(r.ok ? "Auto-reply sent" : `Auto-reply failed: ${r.error}`);
   }
   if (log.length) await updateLead(lead.id, (l) => void (l.emailLog = log));

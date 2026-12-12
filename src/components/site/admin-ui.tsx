@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { toast } from "sonner";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -43,14 +43,17 @@ export const Switch = ({ on, onChange, label }: { on: boolean; onChange: (v: boo
 );
 
 export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
+  const closeRef = useRef(onClose);
+  closeRef.current = onClose;
   useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    // the latest onClose is read through a ref, so typing (which re-renders the dialog) never re-binds the listener
+    const k = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [onClose]);
+  }, []);
   return (
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div className={cn("flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-charcoal sm:rounded-3xl", wide ? "max-w-4xl" : "max-w-xl")} data-lenis-prevent>
+    <div className="adm-fade fixed inset-0 z-[90] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className={cn("adm-pop flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-charcoal sm:rounded-3xl", wide ? "max-w-4xl" : "max-w-xl")} data-lenis-prevent>
         <div className="flex items-center justify-between px-6 py-4">
           <h3 className="text-lg font-semibold">{title}</h3>
           <button onClick={onClose} aria-label="Close" className="flex size-9 items-center justify-center rounded-full bg-graphite hover:bg-[#2a2a2a]"><X className="size-4" /></button>
